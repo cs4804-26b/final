@@ -17,16 +17,43 @@ const onClicks = new Set();
 /** @type {number[]?} */
 let mouseDownPos = null;
 
-const nodes = [
-  { name: "a", r: 50, x: 100, y: 50 },
-  { name: "b", r: 30, x: 50, y: 50 },
-  { name: "c", r: 30, x: 100, y: 100 },
-];
-const links = [
-  { source: 0, target: 1, strength: 5 },
-  { source: 0, target: 2, strength: 10 },
-];
+
+
+const EDGES_FILE = "edges-placeholder.csv" // Path to precomputed edges file
+const NODE_RADIUS = 20; //TO DO: have node radius correspond to movie popularity (setting a default radius for now) */
+const NO_COLLECTION_COLOR = "#999999"; //color of nodes and links not part of a collection
+
+
+/** Maps a collection id to a distinct color @type {d3.ScaleOrdinal} */
+const collectionColor = d3.scaleOrdinal(d3.schemeCategory10);
+/** Maps link weight to link length (higher weight -> shorter link length) @type {d3.ScaleContinuous} */
+let distanceScale;
+/** maps link weight to spring length (higher weight -> stronger pull) @type {d3.ScaleContinuous}*/
+let strengthScale;
+/** Maps a link weight to a line width @type {d3.ScaleContinuous}*/
+let widthScale;
+
+// TO REPLACE?
+// const nodes = [
+//   { name: "a", r: 50, x: 100, y: 50 },
+//   { name: "b", r: 30, x: 50, y: 50 },
+//   { name: "c", r: 30, x: 100, y: 100 },
+// ];
+// const links = [
+//   { source: 0, target: 1, strength: 5 },
+//   { source: 0, target: 2, strength: 10 },
+// ];
+// const points = [];
+
+//Info about nodes, links, and points
+/** @type {{id: number, r: number, collection: number?}[]} */
+const nodes = [];
+/** @type {{source: number|Object, target: number|Object, weight: number, collection: number?}[]} */
+const links = [];
 const points = [];
+
+
+
 
 /**
  * Gets the squared distance between two points.
@@ -37,6 +64,58 @@ const points = [];
  * @returns {number}
  */
 const dist2 = (x1, y1, x2, y2) => (x1 - x2) ** 2 + (y1 - y2) ** 2;
+
+
+/**
+ * Loads the edges file, and builds the nodes and links arrays from it. 
+ * A node is created for every movie id that appears in the file. 
+ * A node belongs to a collection if any of its edges has a collection id.
+ * @param file {string} Path to the edges CSV
+ * @returns {Promise<void>}
+ */
+const loadEdges = async file => {
+  const rows = await d3.csv(file, d3.autoType); //parses CSV and waits until finished. Turns numbers into numbers and empty cells into null
+  const nodesById = new Map(); //lookup table from movie ID to node object
+
+  /**
+   * Gets the node with the given id, creating it if it does not exist yet
+   * @param id {number} Movie id.
+   * @returns {Object}
+   */
+  const getNode = id => {
+    if (!nodesById.has(id)) { //if node doesn't exist
+      const node = { id: id, r: NODE_RADIUS, collection: null }; // build the node object {id, r (radius), collection}
+      nodesById.set(id, node); //save node in lookup table
+      nodes.push(node); //appends node to end of 'nodes' array
+    }
+    return nodesById.get(id);
+  };
+
+  for (const row of rows) { //loop over every each
+    const source = getNode(row.source);
+    const target = getNode(row.target);
+    if (row.collection != null) { 
+      //put collectionID on both nodes if row.collection is not null
+      source.collection = row.collection;
+      target.collection = row.collection;
+    }
+    // source and target stay as ids here. forceLink swaps them for the nodes
+    links.push({ //add the edge to the 'links' array
+      source: row.source,
+      target: row.target,
+      weight: row.weight,
+      collection: row.collection,
+    });
+  }
+};
+
+/**
+ * Gets the color for a collection id.
+ * @param collection {number?} Collection id, or null if there is none.
+ * @returns {string}
+ */
+const colorOf = collection =>
+  collection == null ? NO_COLLECTION_COLOR : collectionColor(collection);
 
 /**
  * Converts a point to canvas space.
@@ -146,7 +225,7 @@ const mapWheel = event => {
 export const onClick = listener => onClicks.add(listener);
 
 /** Sets up the map on the canvas with id="map". */
-export const init = _ => {
+export const init = async _ => { //async to wait for CSV to finish loading
   canvas = document.getElementById("map");
   context = canvas.getContext("2d");
   if (context == null) {
@@ -154,14 +233,32 @@ export const init = _ => {
     return;
   }
 
+  await loadEdges(EDGES_FILE);
+
+
+  /** Scale and weight calculations */
+
+  //scales calculated/built after loading, since they depend on the largest weight in the file
+  const maxWeight = d3.max(links, link => link.weight); //returns largest weight in thr array
+  distanceScale = d3.scaleSqrt().domain([0, maxWeight]).range([300, 40]); //sqrt for length makes small weights look short enough
+  strengthScale = d3.scaleLinear().domain([0, maxWeight]).range([0.05, 1]);
+  widthScale = d3.scaleLinear().domain([0, maxWeight]).range([1, 8]);
+
+
+
   fillScreenWithCanvas();
   window.addEventListener("resize", fillScreenWithCanvas);
 
+  /** Start physics */
   simulation = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).distance(100))
-    .force("charge", d3.forceManyBody())
-    .force("center", d3.forceCenter())
-    .on("tick", draw);
+    .force("link", d3.forceLink(links) //springs between connected nodes
+      .id(node => node.id) //match numbers in source/target to nodes
+      .distance(link => distanceScale(link.weight)) //resting length
+      .strength(link => strengthScale(link.weight))) //how hard it pulls to the length
+    .force("charge", d3.forceManyBody()) //force that makes every node repel every other node
+    .force("collide", d3.forceCollide(node => node.r + 5)) //circles of radius r+5 can't overlap
+    .force("center", d3.forceCenter()) //keep whole graph centered at (0,0)
+    .on("tick", draw); //every physics step moves the nodes and then calls draw
 
   canvas.addEventListener("mousedown", mapMouseDown);
   canvas.addEventListener("mouseup", mapMouseUp);
