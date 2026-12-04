@@ -21,11 +21,11 @@ let mouseDownPos = null;
 
 const EDGES_FILE = "edges-placeholder.csv" // Path to precomputed edges file
 const NODE_RADIUS = 20; //TO DO: have node radius correspond to movie popularity (setting a default radius for now) */
-const NO_COLLECTION_COLOR = "#999999"; //color of nodes and links not part of a collection
+const NO_COLLECTION_COLOR = "#e2b18b"; //color of nodes and links not part of a collection
 
 
 /** Maps a collection id to a distinct color @type {d3.ScaleOrdinal} */
-const collectionColor = d3.scaleOrdinal(d3.schemeCategory10);
+const collectionColor = d3.scaleOrdinal(d3.schemeSet3); //change scheme category to change collection colors
 /** Maps link weight to link length (higher weight -> shorter link length) @type {d3.ScaleContinuous} */
 let distanceScale;
 /** maps link weight to spring length (higher weight -> stronger pull) @type {d3.ScaleContinuous}*/
@@ -118,6 +118,15 @@ const colorOf = collection =>
   collection == null ? NO_COLLECTION_COLOR : collectionColor(collection);
 
 /**
+ * Gets a color with a different opacity. Used for drawLink
+ * @param color {string} Any CSS color.
+ * @param opacity {number} Opacity from 0 to 1.
+ * @returns {string} The color as a CSS rgba string.
+ */
+const withAlpha = (color, opacity) =>
+  d3.color(color).copy({ opacity: opacity }).formatRgb();
+
+/**
  * Converts a point to canvas space.
  * @param x {number} X-coordinate of the point.
  * @param y {number} Y-coordinate of the point.
@@ -140,8 +149,9 @@ const drawNode = node => {
   context.beginPath();
   context.moveTo(x, y);
   context.arc(x, y, r, 0, Math.PI * 2, false);
-  context.fillStyle = "#ff0000";
+  context.fillStyle = colorOf(node.collection);
   context.fill();
+  context.fillStyle = "#000000";
   points.push({...node, x: x, y: y, r: r});
 };
 
@@ -156,6 +166,10 @@ const drawLink = link => {
   context.moveTo(sx, sy);
   context.lineTo(dx, dy);
   context.lineWidth = link.strength * scale;
+  context.strokeStyle = link.collection == null //set link color to white
+    ? "rgba(255, 255, 255, 1)"
+    : withAlpha(colorOf(link.collection), 0.8);
+  context.lineWidth = widthScale(link.weight) * scale;
   context.stroke();
 };
 
