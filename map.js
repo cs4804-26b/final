@@ -23,22 +23,40 @@ const nodes = [
   { name: "c", r: 30, x: 100, y: 100 },
 ];
 const links = [
-  { source: 0, target: 1, width: 5 },
-  { source: 0, target: 2, width: 10 },
+  { source: 0, target: 1, strength: 5 },
+  { source: 0, target: 2, strength: 10 },
 ];
 const points = [];
 
+/**
+ * Gets the squared distance between two points.
+ * @param x1 {number} X-coordinate of the first point.
+ * @param y1 {number} Y-coordinate of the first point.
+ * @param x2 {number} X-coordinate of the second point.
+ * @param y2 {number} Y-coordinate of the second point.
+ * @returns {number}
+ */
 const dist2 = (x1, y1, x2, y2) => (x1 - x2) ** 2 + (y1 - y2) ** 2;
 
-const toCanvas = point => {
+/**
+ * Converts a point to canvas space.
+ * @param x {number} X-coordinate of the point.
+ * @param y {number} Y-coordinate of the point.
+ * @returns {number[]} Array of x and y positions.
+ */
+const toCanvas = (x, y) => {
   return [
-    point[0] * scale - position[0] + canvas.width / 2,
-    point[1] * scale - position[1] + canvas.height / 2,
+    x * scale - position[0] + canvas.width / 2,
+    y * scale - position[1] + canvas.height / 2,
   ];
 };
 
+/**
+ * Draws a node on the canvas.
+ * @param node {{x: number, y: number, r: number}} The node to draw.
+ */
 const drawNode = node => {
-  const [x, y] = toCanvas([node.x, node.y]);
+  const [x, y] = toCanvas(node.x, node.y);
   const r = node.r * scale;
   context.beginPath();
   context.moveTo(x, y);
@@ -48,16 +66,21 @@ const drawNode = node => {
   points.push({...node, x: x, y: y, r: r});
 };
 
+/**
+ * Draws a link on the canvas.
+ * @param link {{source: {x: number, y: number}, target: {x: number, y: number}, strength: number}} The link to draw.
+ */
 const drawLink = link => {
-  const [sx, sy] = toCanvas([link.source.x, link.source.y]);
-  const [dx, dy] = toCanvas([link.target.x, link.target.y]);
+  const [sx, sy] = toCanvas(link.source.x, link.source.y);
+  const [dx, dy] = toCanvas(link.target.x, link.target.y);
   context.beginPath();
   context.moveTo(sx, sy);
   context.lineTo(dx, dy);
-  context.lineWidth = link.width * scale;
+  context.lineWidth = link.strength * scale;
   context.stroke();
 };
 
+/** Draws the nodes and links in the graph on the map canvas. */
 const draw = _ => {
   context.clearRect(0, 0, canvas.width, canvas.height);
   points.splice(0, points.length);
@@ -67,6 +90,7 @@ const draw = _ => {
     drawNode(node);
 };
 
+/** Corrects the canvas rendering size to the actual visual size. */
 const fillScreenWithCanvas = _ => {
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
@@ -121,6 +145,7 @@ const mapWheel = event => {
  */
 export const onClick = listener => onClicks.add(listener);
 
+/** Sets up the map on the canvas with id="map". */
 export const init = _ => {
   canvas = document.getElementById("map");
   context = canvas.getContext("2d");
