@@ -54,7 +54,7 @@ const drawLink = link => {
   context.beginPath();
   context.moveTo(sx, sy);
   context.lineTo(dx, dy);
-  context.lineWidth = link.width;
+  context.lineWidth = link.width * scale;
   context.stroke();
 };
 
@@ -86,7 +86,6 @@ const mapMouseUp = event => {
       const d2 = (point.x - event.clientX) ** 2 + (point.y - event.clientY) ** 2;
       if (d2 < point.r ** 2) return d2;
     });
-    console.log("clicked!", point);
     if (point) {
       for (const listener of onClicks)
         listener(point);
@@ -98,10 +97,16 @@ const mapMouseUp = event => {
 /** @param event {MouseEvent} */
 const mapMouseMove = event => {
   if (event.buttons & 1) {
-    position[0] -= event.movementX / scale;
-    position[1] -= event.movementY / scale;
+    position[0] -= event.movementX;
+    position[1] -= event.movementY;
     draw();
   }
+};
+
+/** @param event {WheelEvent} */
+const mapWheel = event => {
+  scale = Math.max(0.1, Math.min(10, scale + event.deltaY / 100));
+  draw();
 };
 
 /**
@@ -136,4 +141,5 @@ export const init = _ => {
   canvas.addEventListener("mousedown", mapMouseDown);
   canvas.addEventListener("mouseup", mapMouseUp);
   canvas.addEventListener("mousemove", mapMouseMove);
+  window.addEventListener("wheel", mapWheel);
 };
