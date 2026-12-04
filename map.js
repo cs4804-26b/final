@@ -61,8 +61,8 @@ const drawNode = node => {
   context.beginPath();
   context.moveTo(x, y);
   context.arc(x, y, r, 0, Math.PI * 2, false);
-  context.fill();
   context.fillStyle = "#ff0000";
+  context.fill();
   points.push({...node, x: x, y: y, r: r});
 };
 
