@@ -7,52 +7,88 @@
     <style>
         body {background-color: #7f75ae;} /*Set background color*/
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
 <body>
+
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-    <svg viewBox="0 0 1000 300" width="100%">
-        
-        <g id="TV">
-            <rect x="400" y="40" width="150" height="100" fill="#000" stroke="#aba9b2"/>
-        </g>
-        
-        <g id="person">
-            <defs>
-                <g id="person-shape">
-                    <circle cx="90" cy="90" r="15" fill="#000"/>
-                    <circle cx="90" cy="125" r="25" fill="#000"/>
-                    <rect x="65" y="125" width="50" height="50" fill="#000"/>
-                    <rect x="70" y="130" width="17" height="90" fill="#000"/>
-                    <rect x="90" y="130" width="17" height="90" fill="#000"/>
-                    <rect x="78" y="83" width="9" height="7" fill="black" stroke="white" stroke-width="1"/>
-                    <rect x="90" y="83" width="9" height="7" fill="black" stroke="white" stroke-width="1"/>
-                </g>
-            </defs>
-            <use href="#person-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
-            <use href="#person-shape" fill="#000"/>
-        </g>
-        
+    <svg viewBox="0 0 1000 400" width="100%">
+        <g transform="translate(100, 120)">
+            <g id="TV">
+                <rect x="400" y="40" width="150" height="100" fill="#000" stroke="#aba9b2"/>
+            </g>
+            
+            <g id="person">
+                <defs>
+                    <g id="person-shape">
+                        <circle cx="90" cy="90" r="15" fill="#000"/>
+                        <circle cx="90" cy="125" r="25" fill="#000"/>
+                        <rect x="65" y="125" width="50" height="50" fill="#000"/>
+                        <rect x="70" y="130" width="17" height="90" fill="#000"/>
+                        <rect x="90" y="130" width="17" height="90" fill="#000"/>
+                        <rect x="78" y="83" width="9" height="7" fill="black" stroke="white" stroke-width="1"/>
+                        <rect x="90" y="83" width="9" height="7" fill="black" stroke="white" stroke-width="1"/>
+                    </g>
+                </defs>
+                <use href="#person-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
+                <use href="#person-shape" fill="#000"/>
+            </g>
+            <g id="person-back" opacity="0" transform="translate(310, 0)">
+                <defs>
+                    <g id="person-back-shape">
+                        <circle cx="90" cy="90" r="15" fill="#000"/>
+                        <circle cx="90" cy="125" r="25" fill="#000"/>
+                        <rect x="65" y="125" width="50" height="40" fill="#000"/>
+                        
+                    </g>
+                </defs>
+                <use href="#person-back-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
+                <use href="#person-back-shape" fill="#000"/>
+            </g>
+            
 
-        <g id="couch">
-            <defs>
-                <g id="couch-shape">
-                    <path d="M300,220 V135 Q300,120 315,120 H485 Q500,120 500,135 V220 Z" fill="#000"/>
-                    <circle cx="290" cy="170" r="15" fill="#000"/>
-                    <circle cx="510" cy="170" r="15" fill="#000"/>
-                    <rect x="285" y="180" width="30" height="40"/>
-                    <rect x="490" y="180" width="30" height="40"/>
-                </g>
-            </defs>
-            <use href="#couch-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
-            <use href="#couch-shape" fill="#000"/>
+            <g id="couch">
+                <defs>
+                    <g id="couch-shape">
+                        <path d="M300,220 V135 Q300,120 315,120 H485 Q500,120 500,135 V220 Z" fill="#000"/>
+                        <circle cx="290" cy="170" r="15" fill="#000"/>
+                        <circle cx="510" cy="170" r="15" fill="#000"/>
+                        <rect x="285" y="180" width="30" height="40"/>
+                        <rect x="490" y="180" width="30" height="40"/>
+                    </g>
+                </defs>
+                <use href="#couch-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
+                <use href="#couch-shape" fill="#000"/>
+            </g>
         </g>
+
+        <text id="caption1" x="50" y="50" text-anchor="left"
+        font-family="'Bebas Neue', sans-serif" font-size="35" fill="#fff">Lane gets home from a hard day at work,</text>
+
+        <text id="caption2" x="70" y="90" text-anchor="left"
+        font-family="'Bebas Neue', sans-serif" font-size="35" fill="#fff">Excited to watch his favorite show: Freaks and Geeks.</text>
+
+        <text id="caption3" x="500" y="500" text-anchor="right"
+        font-family="'Bebas Neue', sans-serif" font-size="35" fill="#ff0000">Only to find that it has been canceled!!</text>
 
     </svg>
     <script>
+        /** To do:
+         * Animate third caption
+         * Animate remote coming up
+         * animate remote click
+         * create canceled img
+         * sad emoji above lane
+         * */
         
-        gsap.to("#person", {x:320, duration: 4});
+        gsap.timeline()
+            .to("#person", {x:320, duration: 4, delay: 2}) //moving to couch
+            .set("#person", {opacity:0}) //hide front
+            .set("#person-back", {opacity:1}) // show back
+            .from("#person-back", {y:-25, duration: 0.8, ease:"bounce.out"}) //sit
+            .from("#caption1", { x: -400, opacity: 0, duration: 2, ease: "power3.out" }, 1)
+            .from("#caption2", { x: 400, opacity: 0, duration: 2, ease: "power3.out" });
     </script>
 </body>
 </html>
-
