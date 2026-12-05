@@ -1,7 +1,15 @@
 # COVID-19 Data Pipeline
-Removed terriroties 
 
-## Running the Pipeline
+This data pipeline was developed in Rust to process historical
+COVID-19 data for our interactive data visual simulation model
+
+The pipeline takes raw datasets, cleans and standardizes their
+contents, calculates additional measurements, and exports the
+processed data in CSV and JSON formats.
+
+Rust was chosen for its speed and saftey as well as just an oppurtunity to practice/gain more experience with the language. Sorry you have to read my messy Rust code!
+
+### Running the Pipeline
 Running the pipeline requires Rust and Cargo to be installed.
 From the root of the repository, run:
 ```bash
@@ -9,8 +17,42 @@ cd data-pipeline
 cargo run
 ```
 
+### Data Processing
 
+The following steps were performed
+
+1. Load and deserialize the original CSV dataset
+2. Group observations by their FIPS code
+3. Sort each regions observations by chronological order
+4. Remove the 5 U.S. territories included in the dataset
+5. Standardize all regional timelines to begin on 2020-01-21
+6. Calculate daily changes in cumulative cases and deaths (Done by subtractice)
+7. Identify and flag negative reporting corrections
+8. Calculate seven-day averages for cases and deaths
+9. Export the processed dataset in CSV and JSON formats
+
+
+### Data Processing Decisions
+
+- **Daily cases and deaths calculations:** Calculated by subtracting the previous day's cumulative count from the current day's cumulative count.
+
+- **Rolling averages:** Seven-day trailing averages were calculated to reduce daily reporting fluctuations. Averages include inferred records and reporting corrections.
+
+Note: The first six days of each region's timeline do not have sufficient observations to calculate an average.
+
+- **Missing dates:** Unexpected gaps within a region's historical timeline are rejected/skipped during processing
+
+  
 ### Rust libraries used:
+
+| Library | Purpose |
+|---|---|
+| `csv` | Reading and writing CSV files |
+| `serde` | Serialization and deserialization |
+| `serde_json` | Exporting JSON files |
+| `chrono` | Date parsing and manipulation |
+| `anyhow` | Debugging and Error handling |
+
 
 ### Sources used:
 'Starter' code/main source used for how to read csv in rust - https://github.com/BurntSushi/rust-csv
@@ -18,15 +60,6 @@ cargo run
 https://serde.rs
 https://docs.rs/chrono/latest/chrono/
 https://docs.rs/anyhow/latest/anyhow/
-
-
-Sorry for forcing yall to read my rust code, I want to practice my rust and thought this would be a nice place to do so. I was wrong.
-
-Update: I made a mistake I should have used python, I will never get those hours back of my life, all because I chose to write in rust!
-
-New Update: It works!
-
-
 
 # Inspection results (From prior testing)
 C:\Users\jim\zHomeworkClass\CS4804\Final\final-Creative-Team-Name\data-pipeline>cargo run
