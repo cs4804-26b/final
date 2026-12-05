@@ -4,7 +4,7 @@ import { createApp, ref } from 'vue'
 createApp({
   setup() {
     console.log("d3 version -", d3.version)
-    const message = ref('Hello vue!')
+    const message = ref('Hello from Github Pages!')
     return {
       message
     }
