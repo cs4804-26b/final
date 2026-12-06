@@ -1,6 +1,7 @@
 mod cases;
 mod config;
 mod export;
+mod population;
 mod types;
 use anyhow::Result;
 
@@ -17,8 +18,15 @@ fn main() -> Result<()> {
 
     cases::calculate_rolling_averages(&mut processed_records);
 
+    let population_path = config::raw_population_path();
+    let population_records = population::load_population(&population_path)?;
+    let processed_population = population::process_population(&population_records)?;
+
+    cases::normalize_cases(&mut processed_records, &processed_population)?;
+
     let output_directory = config::processed_data_path();
     export::export_cases(&processed_records, &output_directory)?;
+    export::export_population(&processed_population, &output_directory)?;
 
     Ok(())
 }

@@ -1,10 +1,12 @@
 # COVID-19 Data Pipeline
+*NOTE - THIS WILL PROBABLY ALL BE MOVED TO THE PROCESS BOOK AFTERWARDS*
 
 This data pipeline was developed in Rust to process historical
-COVID-19 data for our interactive data visual simulation model
+COVID-19 data and U.S. population data for our interactive data visual simulation model
 
 The pipeline takes raw datasets, cleans and standardizes their
-contents, calculates additional measurements, and exports the
+contents, calculates additional measurements, normalizes
+historical cases and deaths based on population, and exports the
 processed data in CSV and JSON formats.
 
 Rust was chosen for its speed and saftey as well as just an oppurtunity to practice/gain more experience with the language. Sorry you have to read my messy Rust code!
@@ -16,11 +18,17 @@ From the root of the repository, run:
 cd data-pipeline
 cargo run
 ```
+The processed datasets are exported to the **data/processed/** directory.
+
+Rust and Cargo are only required to regenerate the processed datasets.
+They are not required to use the already exported CSV and JSON files.
+
+For team: So do not worry about having to read Rust or download rust, just use the already provided csv/json files
 
 ### Data Processing
-
 The following steps were performed
 
+#### COVID-19 Data
 1. Load and deserialize the original CSV dataset
 2. Group observations by their FIPS code
 3. Sort each regions observations by chronological order
@@ -29,19 +37,43 @@ The following steps were performed
 6. Calculate daily changes in cumulative cases and deaths (Done by subtractice)
 7. Identify and flag negative reporting corrections
 8. Calculate seven-day averages for cases and deaths
-9. Export the processed dataset in CSV and JSON formats
 
+#### Population Data
+
+1. Load and deserialize the original U.S. Census CSV dataset
+2. Extract the relevant population and geographic fields
+3. Filter the dataset to retain state-level records
+4. Remove Puerto Rico to match the COVID dataset
+5. Validate population values and geographic identifiers
+6. Sort the population records by their FIPS codes
+
+#### Data Integration and Export
+
+1. Match historical COVID-19 records with population records using their FIPS codes
+2. Calculate cumulative, daily, and seven-day average cases and deaths per 100,000 residents
+3. Export both datasets in CSV and JSON formats
 
 ### Data Processing Decisions
 
 - **Daily cases and deaths calculations:** Calculated by subtracting the previous day's cumulative count from the current day's cumulative count.
 
+- **FIPS codes:** Geographic identifiers are stored as strings to preserve leading zeros.
+
+- **Reporting corrections:** Negative daily changes are preserved and flagged rather than removed or replaced with zero/interpreted.
+
 - **Rolling averages:** Seven-day trailing averages were calculated to reduce daily reporting fluctuations. Averages include inferred records and reporting corrections.
 
 Note: The first six days of each region's timeline do not have sufficient observations to calculate an average.
 
+- **Inferred records:** Records preceding a region's first reported observation are initialized with zero reported cases/deaths. These records are flagged as inferred and do not necessarily indicate an absence of infections!
+
 - **Missing dates:** Unexpected gaps within a region's historical timeline are rejected/skipped during processing
 
+- **Population baseline:** Population values are taken from the April 1, 2020 population estimates base (ESTIMATESBASE2020) provided by the U.S. Census Bureau in its 2025 dataset.
+
+- **Fixed population:** Population values remain constant throughout the historical timeline. Population changes resulting from births, deaths, and migration are not accounted for.
+
+- **Population normalization:** Cases/deaths per 100,000 residents are calculated by dividing the corresponding measurement by the state's population and multiplying by 100,000.
   
 ### Rust libraries used:
 

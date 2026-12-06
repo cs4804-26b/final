@@ -4,8 +4,7 @@ use chrono::NaiveDate;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use crate::types::{ProcessedCaseRecord, RawCaseRecord};
-
+use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord, RawCaseRecord};
 /*
 Function: load_cases
 Parameters: path - path to the raw CSV dataset
@@ -24,8 +23,8 @@ pub fn load_cases(path: &Path) -> Result<Vec<RawCaseRecord>> {
     Ok(records)
 }
 
-/* 
-THIS FUNCTION WAS JUST MADE SO I CAN DEBUG AND UNDERSTAND THE DATASET I THOUGHT IT MIGHT 
+/*
+THIS FUNCTION WAS JUST MADE SO I CAN DEBUG AND UNDERSTAND THE DATASET I THOUGHT IT MIGHT
 BE NICE TO KEEP BUT IT DOES NOT ADD ANYTHING USEFUL!
 /*
 Function: inspect_cases
@@ -138,8 +137,8 @@ pub fn filter_territories(grouped_records: &mut BTreeMap<&str, Vec<&RawCaseRecor
     grouped_records.retain(|fips, _records| !excluded_regions.contains(fips));
 }
 
-/* 
-THIS FUNCTION WAS JUST MADE SO I CAN DEBUG AND UNDERSTAND THE DATASET I THOUGHT IT MIGHT 
+/*
+THIS FUNCTION WAS JUST MADE SO I CAN DEBUG AND UNDERSTAND THE DATASET I THOUGHT IT MIGHT
 BE NICE TO KEEP BUT IT DOES NOT ADD ANYTHING USEFUL!
 
 /*
@@ -239,13 +238,20 @@ pub fn process_cases(
                 date: current_date.to_string(),
                 state: first_record.state.clone(),
                 fips: fips.to_string(),
+                population: 0,
 
                 cumulative_cases: 0,
                 cumulative_deaths: 0,
+                cumulative_cases_per_100k: 0.0,
+                cumulative_deaths_per_100k: 0.0,
                 daily_cases: 0,
                 daily_deaths: 0,
+                daily_cases_per_100k: 0.0,
+                daily_deaths_per_100k: 0.0,
                 rolling_average_cases: None,
                 rolling_average_deaths: None,
+                rolling_average_cases_per_100k: None,
+                rolling_average_deaths_per_100k: None,
                 reporting_correction: false,
                 inferred_record: true,
             });
@@ -277,15 +283,22 @@ pub fn process_cases(
                 date: record.date.clone(),
                 state: record.state.clone(),
                 fips: record.fips.clone(),
+                population: 0,
 
                 cumulative_cases: record.cases,
                 cumulative_deaths: record.deaths,
+                cumulative_cases_per_100k: 0.0,
+                cumulative_deaths_per_100k: 0.0,
 
                 daily_cases,
                 daily_deaths,
+                daily_cases_per_100k: 0.0,
+                daily_deaths_per_100k: 0.0,
 
                 rolling_average_cases: None,
                 rolling_average_deaths: None,
+                rolling_average_cases_per_100k: None,
+                rolling_average_deaths_per_100k: None,
 
                 reporting_correction,
                 inferred_record: false,
@@ -339,3 +352,45 @@ pub fn calculate_rolling_averages(records: &mut [ProcessedCaseRecord]) {
         records[i].rolling_average_deaths = Some(total_deaths as f64 / WEEK_AVG as f64);
     }
 }
+
+/*
+Function: normalize_cases
+Parameters: records - mutable slice of processed COVID records
+            populations - slice of processed population records
+Returns: successful completion or an error
+Description: match historical records with their respective state populations and calculat rates per 100,000 residents.
+*/
+pub fn normalize_cases(
+    records: &mut [ProcessedCaseRecord],
+    populations: &[ProcessedPopulationRecord],
+) -> Result<()> {
+    let mut population_map = BTreeMap::new();
+    const NORMALIZED_COUNT: f64 = 100_000.0;
+
+    for record in populations {
+        population_map.insert(record.fips.as_str(), record.population);
+    }
+
+    for record in records {
+        let population = population_map
+            .get(record.fips.as_str())
+            .context(format!("Missing population for {}", record.state))?;
+
+        record.population = *population;
+
+        let scale = NORMALIZED_COUNT / record.population as f64;
+
+        record.cumulative_cases_per_100k = record.cumulative_cases as f64 * scale;
+        record.cumulative_deaths_per_100k = record.cumulative_deaths as f64 * scale;
+        record.daily_cases_per_100k = record.daily_cases as f64 * scale;
+        record.daily_deaths_per_100k = record.daily_deaths as f64 * scale;
+        record.rolling_average_cases_per_100k =
+            record.rolling_average_cases.map(|average| average * scale);
+        record.rolling_average_deaths_per_100k =
+            record.rolling_average_deaths.map(|average| average * scale);
+    }
+
+    Ok(())
+}
+
+// hi
