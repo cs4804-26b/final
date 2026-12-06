@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEIR model demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #222; max-width: 1100px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .note { color: #666; font-size: 13px; margin: 0 0 16px; }
+  .layout { display: flex; gap: 32px; align-items: flex-start; }
+  .controls { width: 280px; flex: none; }
+  .control { margin-bottom: 14px; }
+  .control label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 2px; }
+  .control output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .control input { width: 100%; }
+  select, button { font: inherit; font-size: 13px; }
+  .axis text { font-size: 11px; }
+  .legend { font-size: 12px; }
+  #status { font-size: 12px; color: #666; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>SEIR model demo</h1>
+<p class="note">For checking model behavior only. This is a "what-if" simulation, not a forecast.</p>
+
+<div class="layout">
+  <div class="controls">
+    <div class="control">
+      <label for="state">State</label>
+      <select id="state"></select>
+    </div>
+    <div id="sliders"></div>
+    <button id="reset">Reset to defaults</button>
+    <div id="status"></div>
+  </div>
+  <svg id="chart" width="760" height="440"></svg>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script type="module">
+import { runSimulation, loadInputs, makeFakeInputs, clampParams, dayToDate, SLIDERS, NUM_DAYS } from "./model.js";
+
+const ABBR = {
+  "01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL",
+  "13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME",
+  "24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH",
+  "34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI",
+  "45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY",
+};
+
+// Real inputs if A's files are present, otherwise the fake ones.
+let inputs, source;
+try { inputs = await loadInputs(); source = "data/ files"; }
+catch { inputs = makeFakeInputs(); source = "fake inputs (data/ files not found)"; }
+
+let real = null; // A's data/cases_daily.json, optional
+try {
+  const r = await fetch("data/cases_daily.json");
+  if (r.ok) real = await r.json();
+} catch { /* no real data yet */ }
+
+// Controls
+const stateSel = d3.select("#state");
+stateSel.append("option").attr("value", "US").text("All states (national)");
+[...inputs.fips].sort((a, b) => (ABBR[a] || a).localeCompare(ABBR[b] || b))
+  .forEach((f) => stateSel.append("option").attr("value", f).text(ABBR[f] ? `${ABBR[f]} (${f})` : f));
+
+const fmt = {
+  vaccinationCoverage: d3.format(".0%"),
+  travelRestriction: d3.format(".0%"),
+  vaccinationStartDay: (d) => `${d} (${d3.utcFormat("%b %-d, %Y")(dayToDate(d))})`,
+};
+const controls = d3.select("#sliders").selectAll(".control").data(SLIDERS).join("div").attr("class", "control");
+const labels = controls.append("label").attr("for", (d) => d.key);
+labels.append("span").text((d) => d.label);
+labels.append("output").attr("id", (d) => d.key + "-out");
+controls.append("input").attr("type", "range").attr("id", (d) => d.key)
+  .attr("min", (d) => d.min).attr("max", (d) => d.max).attr("step", (d) => d.step)
+  .property("value", (d) => d.default);
+
+// Chart
+const svg = d3.select("#chart");
+const W = +svg.attr("width"), H = +svg.attr("height");
+const m = { top: 30, right: 20, bottom: 30, left: 50 };
+const x = d3.scaleUtc().domain([dayToDate(0), dayToDate(NUM_DAYS - 1)]).range([m.left, W - m.right]);
+const y = d3.scaleLinear().range([H - m.bottom, m.top]);
+const xAxis = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.bottom})`);
+const yAxis = svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`);
+svg.append("text").attr("x", m.left).attr("y", m.top - 12).attr("font-size", 12).text("Reported new cases per 100k per day");
+const vacLine = svg.append("line").attr("stroke", "#999").attr("stroke-dasharray", "4 3");
+const vacText = svg.append("text").attr("font-size", 11).attr("fill", "#666");
+const realPath = svg.append("path").attr("fill", "none").attr("stroke", "#aaa").attr("stroke-width", 1.5);
+const simPath = svg.append("path").attr("fill", "none").attr("stroke", "#c0392b").attr("stroke-width", 2);
+const legend = svg.append("g").attr("class", "legend").attr("transform", `translate(${W - m.right - 160},${m.top})`);
+legend.append("line").attr("x2", 18).attr("stroke", "#c0392b").attr("stroke-width", 2);
+legend.append("text").attr("x", 24).attr("dy", "0.35em").text("Simulated");
+const realLegend = legend.append("g").attr("transform", "translate(0,16)");
+realLegend.append("line").attr("x2", 18).attr("stroke", "#aaa").attr("stroke-width", 1.5);
+realLegend.append("text").attr("x", 24).attr("dy", "0.35em").text("Reported (real)");
+const line = d3.line().x((d, i) => x(dayToDate(i))).y((d) => y(d)).defined((d) => d != null && Number.isFinite(d));
+
+function realSeries(key) {
+  if (!real) return null;
+  if (key !== "US") return real[key] || null;
+  if (!inputs.fips.every((f) => real[f])) return null;
+  const totalN = d3.sum(inputs.fips, (f) => inputs.population[f]);
+  return d3.range(NUM_DAYS).map((t) => d3.sum(inputs.fips, (f) => (real[f][t] ?? 0) * inputs.population[f]) / totalN);
+}
+
+function update() {
+  const params = clampParams(Object.fromEntries(SLIDERS.map((s) => [s.key, +document.getElementById(s.key).value])));
+  SLIDERS.forEach((s) => d3.select(`#${s.key}-out`).text((fmt[s.key] || d3.format(".3~f"))(params[s.key])));
+
+  const t0 = performance.now();
+  const sim = runSimulation(params, inputs);
+  const ms = performance.now() - t0;
+
+  const key = stateSel.property("value");
+  const simSeries = key === "US" ? sim.national : sim.cases[key];
+  const realS = realSeries(key);
+  y.domain([0, d3.max([d3.max(simSeries), realS ? d3.max(realS) : 0, 1])]).nice();
+  xAxis.call(d3.axisBottom(x).ticks(d3.utcMonth.every(2)).tickFormat(d3.utcFormat("%b %Y")));
+  yAxis.call(d3.axisLeft(y).ticks(6));
+  simPath.attr("d", line(simSeries));
+  realPath.attr("d", realS ? line(realS) : null);
+  realLegend.attr("display", realS ? null : "none");
+
+  const vx = x(dayToDate(params.vaccinationStartDay));
+  vacLine.attr("x1", vx).attr("x2", vx).attr("y1", m.top).attr("y2", H - m.bottom);
+  vacText.attr("x", vx + 4).attr("y", m.top + 10).text("vaccination starts");
+
+  const peak = d3.maxIndex(simSeries);
+  d3.select("#status").html(
+    `Inputs: ${source}<br>` +
+    `Model run: ${ms.toFixed(1)} ms<br>` +
+    `Peak: ${simSeries[peak].toFixed(1)} per 100k on ${d3.utcFormat("%b %-d, %Y")(dayToDate(peak))}<br>` +
+    `Total reported: ${d3.format(",.0f")(d3.sum(simSeries))} per 100k`
+  );
+}
+
+let timer;
+const schedule = () => { clearTimeout(timer); timer = setTimeout(update, 30); };
+SLIDERS.forEach((s) => document.getElementById(s.key).addEventListener("input", schedule));
+stateSel.on("change", update);
+d3.select("#reset").on("click", () => {
+  SLIDERS.forEach((s) => (document.getElementById(s.key).value = s.default));
+  update();
+});
+update();
+</script>
+</body>
+</html>
