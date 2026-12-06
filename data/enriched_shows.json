@@ -1,6 +1,6 @@
 [
   {
-    "dataset_title": "The OA (2016)",
+    "show": "The OA (2016)",
     "imdb_id": "tt4635282",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -21,7 +21,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Revolution (2012)",
+    "show": "Revolution (2012)",
     "imdb_id": "tt2070791",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -37,11 +37,11 @@
       "Season 2": 7.79
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "My Name is Earl (2005)",
+    "show": "My Name is Earl (2005)",
     "imdb_id": "tt0460091",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -58,11 +58,11 @@
       "Season 4": 7.62
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Mork & Mindy (1978)",
+    "show": "Mork & Mindy (1978)",
     "imdb_id": "tt0077053",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -81,11 +81,11 @@
       "Season 4": 7.1
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Hannibal (2013)",
+    "show": "Hannibal (2013)",
     "imdb_id": "tt2243973",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -102,11 +102,11 @@
       "Season 3": 8.51
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Lois & Clark: The New Adventures of Superman (1993)",
+    "show": "Lois & Clark: The New Adventures of Superman (1993)",
     "imdb_id": "tt0106057",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -126,11 +126,11 @@
       "Season 4": 7.06
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Star (2016)",
+    "show": "Star (2016)",
     "imdb_id": "tt4941240",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -146,11 +146,11 @@
       "Season 3": 8.46
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Moesha (1996)",
+    "show": "Moesha (1996)",
     "imdb_id": "tt0115275",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -170,11 +170,11 @@
       "Season 6": 7.65
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "UPN"
   },
   {
-    "dataset_title": "Futurama (1999)",
+    "show": "Futurama (1999)",
     "imdb_id": "tt0149460",
     "isCutShort": "0",
     "hasCliffhanger": "0",
@@ -200,11 +200,11 @@
       "Season 11": 6.79
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Pushing Daisies (2007)",
+    "show": "Pushing Daisies (2007)",
     "imdb_id": "tt0925266",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -221,11 +221,11 @@
       "Season 2": 8.37
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Pitch (2016)",
+    "show": "Pitch (2016)",
     "imdb_id": "tt5500158",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -239,11 +239,11 @@
       "Season 1": 8.0
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Last Man on Earth (2015)",
+    "show": "The Last Man on Earth (2015)",
     "imdb_id": "tt3230454",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -261,11 +261,11 @@
       "Season 4": 7.23
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The 4400 (2004)",
+    "show": "The 4400 (2004)",
     "imdb_id": "tt0389564",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -283,11 +283,11 @@
       "Season 4": 7.59
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "The Expanse (2015)",
+    "show": "The Expanse (2015)",
     "imdb_id": "tt3230854",
     "isCutShort": "0",
     "hasCliffhanger": "0",
@@ -308,11 +308,11 @@
       "Season 6": 8.13
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Seinfeld (1989)",
+    "show": "Seinfeld (1989)",
     "imdb_id": "tt0098904",
     "isCutShort": "0",
     "hasCliffhanger": "0",
@@ -334,11 +334,11 @@
       "Season 9": 8.21
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Chuck (2007)",
+    "show": "Chuck (2007)",
     "imdb_id": "tt0934814",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -358,11 +358,11 @@
       "Season 5": 8.12
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "The Event (2010)",
+    "show": "The Event (2010)",
     "imdb_id": "tt1582459",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -379,11 +379,11 @@
       "Season 1": 7.45
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Flashforward (2009)",
+    "show": "Flashforward (2009)",
     "imdb_id": "tt1441135",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -398,11 +398,11 @@
       "Season 1": 7.82
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Alphas (2011)",
+    "show": "Alphas (2011)",
     "imdb_id": "tt1183865",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -419,11 +419,11 @@
       "Season 2": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Southland (2009)",
+    "show": "Southland (2009)",
     "imdb_id": "tt1299368",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -441,11 +441,11 @@
       "Season 5": 8.21
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Quantum Leap (1989)",
+    "show": "Quantum Leap (1989)",
     "imdb_id": "tt0096684",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -465,11 +465,11 @@
       "Season 5": 7.53
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Terminator: The Sarah Connor Chronicles (2008)",
+    "show": "Terminator: The Sarah Connor Chronicles (2008)",
     "imdb_id": "tt0851851",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -486,11 +486,11 @@
       "Season 2": 7.67
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "My So-Called Life (1994)",
+    "show": "My So-Called Life (1994)",
     "imdb_id": "tt0108872",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -505,11 +505,11 @@
       "Season 1": 8.41
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Angel (1999)",
+    "show": "Angel (1999)",
     "imdb_id": "tt0162065",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -528,11 +528,11 @@
       "Season 5": 8.39
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The WB"
   },
   {
-    "dataset_title": "The Sopranos (1999)",
+    "show": "The Sopranos (1999)",
     "imdb_id": "tt0141842",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -552,11 +552,11 @@
       "Season 6": 8.71
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Reaper (2007)",
+    "show": "Reaper (2007)",
     "imdb_id": "tt0955322",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -573,11 +573,11 @@
       "Season 2": 7.58
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Deadwood (2004)",
+    "show": "Deadwood (2004)",
     "imdb_id": "tt0348914",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -595,11 +595,11 @@
       "Season 3": 8.32
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "ALF (1986)",
+    "show": "ALF (1986)",
     "imdb_id": "tt0090390",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -618,11 +618,11 @@
       "Season 4": 7.29
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Invasion (2005)",
+    "show": "Invasion (2005)",
     "imdb_id": "tt0460651",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -638,11 +638,11 @@
       "Season 1": 7.3
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Family (2016)",
+    "show": "The Family (2016)",
     "imdb_id": "tt4428038",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -657,11 +657,11 @@
       "Season 1": 8.17
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "No Tomorrow (2016)",
+    "show": "No Tomorrow (2016)",
     "imdb_id": "tt5595688",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -675,11 +675,11 @@
       "Season 1": 7.65
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Bored to Death (2009)",
+    "show": "Bored to Death (2009)",
     "imdb_id": "tt1255913",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -698,11 +698,11 @@
       "Season 3": 7.54
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Soap (1977)",
+    "show": "Soap (1977)",
     "imdb_id": "tt0075584",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -721,11 +721,11 @@
       "Season 4": 7.64
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Dallas (1978)",
+    "show": "Dallas (1978)",
     "imdb_id": "tt0077000",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -754,11 +754,11 @@
       "Season 14": 6.96
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "StartUp (2016)",
+    "show": "StartUp (2016)",
     "imdb_id": "tt5028002",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -775,11 +775,11 @@
       "Season 3": 7.61
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Crackle"
   },
   {
-    "dataset_title": "Scrubs (2001)",
+    "show": "Scrubs (2001)",
     "imdb_id": "tt0285403",
     "isCutShort": "0",
     "hasCliffhanger": "0",
@@ -801,11 +801,11 @@
       "Season 9": 6.21
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "I Am Not Okay with This (2020)",
+    "show": "I Am Not Okay with This (2020)",
     "imdb_id": "tt9446688",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -825,7 +825,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Heroes (2006)",
+    "show": "Heroes (2006)",
     "imdb_id": "tt0813715",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -843,11 +843,11 @@
       "Season 4": 7.2
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Finding Carter (2014)",
+    "show": "Finding Carter (2014)",
     "imdb_id": "tt3186138",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -862,11 +862,11 @@
       "Season 2": 6.34
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "MTV"
   },
   {
-    "dataset_title": "Kyle XY (2006)",
+    "show": "Kyle XY (2006)",
     "imdb_id": "tt0756509",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -883,11 +883,11 @@
       "Season 3": 7.73
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC Family"
   },
   {
-    "dataset_title": "Joan of Arcadia (2003)",
+    "show": "Joan of Arcadia (2003)",
     "imdb_id": "tt0367345",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -904,11 +904,11 @@
       "Season 2": 8.23
     },
     "age_rating": "16",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "The Society (2019)",
+    "show": "The Society (2019)",
     "imdb_id": "tt8778064",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -927,7 +927,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Freaks and Geeks (1999)",
+    "show": "Freaks and Geeks (1999)",
     "imdb_id": "tt8778064",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -946,7 +946,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Teenage Bounty Hunters (2020)",
+    "show": "Teenage Bounty Hunters (2020)",
     "imdb_id": "tt10584608",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -966,7 +966,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "GLOW (2017)",
+    "show": "GLOW (2017)",
     "imdb_id": "tt5770786",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -987,7 +987,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Secret Circle (2011)",
+    "show": "The Secret Circle (2011)",
     "imdb_id": "tt1837654",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1002,11 +1002,11 @@
       "Season 1": 7.77
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "The Get Down (2016)",
+    "show": "The Get Down (2016)",
     "imdb_id": "tt4592410",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1024,7 +1024,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Sweet/Vicious (2016)",
+    "show": "Sweet/Vicious (2016)",
     "imdb_id": "tt5012644",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1041,11 +1041,11 @@
       "Season 1": 8.52
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "MTV"
   },
   {
-    "dataset_title": "Manifest (2018)",
+    "show": "Manifest (2018)",
     "imdb_id": "tt8421350",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1064,11 +1064,11 @@
       "Season 4": 7.36
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Prodigal Son (2019)",
+    "show": "Prodigal Son (2019)",
     "imdb_id": "tt10327354",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1085,11 +1085,11 @@
       "Season 2": 8.08
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Zoey's Extraordinary Playlist (2020)",
+    "show": "Zoey's Extraordinary Playlist (2020)",
     "imdb_id": "tt10314462",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1105,11 +1105,11 @@
       "Season 2": 7.97
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Frequency (2016)",
+    "show": "Frequency (2016)",
     "imdb_id": "tt5531470",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1125,11 +1125,11 @@
       "Season 1": 7.67
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "The Whispers (2015)",
+    "show": "The Whispers (2015)",
     "imdb_id": "tt3487410",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1145,11 +1145,11 @@
       "Season 1": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Sliders (1995)",
+    "show": "Sliders (1995)",
     "imdb_id": "tt0112167",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1168,11 +1168,11 @@
       "Season 5": 5.43
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Las Vegas (2003)",
+    "show": "Las Vegas (2003)",
     "imdb_id": "tt0112167",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1191,11 +1191,11 @@
       "Season 5": 5.43
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Dead Zone (2002)",
+    "show": "The Dead Zone (2002)",
     "imdb_id": "tt0281432",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1215,11 +1215,11 @@
       "Season 6": 6.88
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Agent Carter (2015)",
+    "show": "Agent Carter (2015)",
     "imdb_id": "tt3475734",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1235,11 +1235,11 @@
       "Season 2": 7.83
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Popular (1999)",
+    "show": "Popular (1999)",
     "imdb_id": "tt0202748",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1255,11 +1255,11 @@
       "Season 2": 7.73
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The WB"
   },
   {
-    "dataset_title": "Clone High (2002)",
+    "show": "Clone High (2002)",
     "imdb_id": "tt0305011",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1274,11 +1274,11 @@
       "Season 1": 8.08
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Teletoon"
   },
   {
-    "dataset_title": "Terra Nova (2011)",
+    "show": "Terra Nova (2011)",
     "imdb_id": "tt1641349",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1294,11 +1294,11 @@
       "Season 1": 7.22
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Friday the 13th: The Series (1987)",
+    "show": "Friday the 13th: The Series (1987)",
     "imdb_id": "tt1641349",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1314,11 +1314,11 @@
       "Season 1": 7.22
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Forever Knight (1992)",
+    "show": "Forever Knight (1992)",
     "imdb_id": "tt0103417",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1337,11 +1337,11 @@
       "Season 3": 7.91
     },
     "age_rating": "14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "VR.5 (1995)",
+    "show": "VR.5 (1995)",
     "imdb_id": "tt0112209",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1356,11 +1356,11 @@
       "Season 1": 7.52
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Space: Above and Beyond (1995)",
+    "show": "Space: Above and Beyond (1995)",
     "imdb_id": "tt0112173",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1376,11 +1376,11 @@
       "Season 1": 7.62
     },
     "age_rating": "12",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "NewsRadio (1995)",
+    "show": "NewsRadio (1995)",
     "imdb_id": "tt0112095",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1398,11 +1398,11 @@
       "Season 5": 6.85
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Dark Angel (2000)",
+    "show": "Dark Angel (2000)",
     "imdb_id": "tt0204993",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1418,11 +1418,11 @@
       "Season 2": 7.51
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "John Doe (2002)",
+    "show": "John Doe (2002)",
     "imdb_id": "tt0320038",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1438,11 +1438,11 @@
       "Season 1": 7.84
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Carnivale (Carniv\u00e0le) (2003)",
+    "show": "Carnivale (Carniv\u00e0le) (2003)",
     "imdb_id": "tt0319969",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1459,11 +1459,11 @@
       "Season 2": 8.27
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Reunion (2005)",
+    "show": "Reunion (2005)",
     "imdb_id": "tt0460672",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1478,11 +1478,11 @@
       "Season 1": 8.92
     },
     "age_rating": "10",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Terriers (2010)",
+    "show": "Terriers (2010)",
     "imdb_id": "tt1493239",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1498,11 +1498,11 @@
       "Season 1": 8.2
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FX"
   },
   {
-    "dataset_title": "The River (2012)",
+    "show": "The River (2012)",
     "imdb_id": "tt1836195",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1519,11 +1519,11 @@
       "Season 1": 7.31
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Constantine (2014)",
+    "show": "Constantine (2014)",
     "imdb_id": "tt3489184",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1539,11 +1539,11 @@
       "Season 1": 7.96
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Off the Map (2011)",
+    "show": "Off the Map (2011)",
     "imdb_id": "tt1587694",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1557,11 +1557,11 @@
       "Season 1": 7.82
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Sense8 (2015)",
+    "show": "Sense8 (2015)",
     "imdb_id": "tt2431438",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1581,7 +1581,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Everything Sucks! (2018)",
+    "show": "Everything Sucks! (2018)",
     "imdb_id": "tt7078710",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1600,7 +1600,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Colony (2016)",
+    "show": "Colony (2016)",
     "imdb_id": "tt4209256",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1617,11 +1617,11 @@
       "Season 3": 7.85
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Better Off Ted (2009)",
+    "show": "Better Off Ted (2009)",
     "imdb_id": "tt1235547",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1636,11 +1636,11 @@
       "Season 2": 7.82
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Punisher (2017)",
+    "show": "The Punisher (2017)",
     "imdb_id": "tt5675620",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1661,7 +1661,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Westworld (2016)",
+    "show": "Westworld (2016)",
     "imdb_id": "tt0475784",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1679,11 +1679,11 @@
       "Season 4": 7.9
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Firefly (2002)",
+    "show": "Firefly (2002)",
     "imdb_id": "tt0303461",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1699,11 +1699,11 @@
       "Season 1": 8.67
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Inside Job (2021)",
+    "show": "Inside Job (2021)",
     "imdb_id": "tt10231312",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1722,7 +1722,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Exosquad (1993)",
+    "show": "Exosquad (1993)",
     "imdb_id": "tt0106842",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1740,11 +1740,11 @@
       "Season 2": 8.45
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syndication"
   },
   {
-    "dataset_title": "Surface (2005)",
+    "show": "Surface (2005)",
     "imdb_id": "tt0452718",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1759,11 +1759,11 @@
       "Season 1": 7.13
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Stargate Universe (2009)",
+    "show": "Stargate Universe (2009)",
     "imdb_id": "tt1286039",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1780,11 +1780,11 @@
       "Season 2": 7.83
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "1899 (2022)",
+    "show": "1899 (2022)",
     "imdb_id": "tt9319668",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1804,7 +1804,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Humans (2015)",
+    "show": "Humans (2015)",
     "imdb_id": "tt4122068",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1822,11 +1822,11 @@
       "Season 3": 7.89
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Channel 4"
   },
   {
-    "dataset_title": "Utopia (2013)",
+    "show": "Utopia (2013)",
     "imdb_id": "tt2384811",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1845,11 +1845,11 @@
       "Season 2": 8.55
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Channel 4"
   },
   {
-    "dataset_title": "Timeless (2016)",
+    "show": "Timeless (2016)",
     "imdb_id": "tt2384811",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1868,11 +1868,11 @@
       "Season 2": 8.55
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Channel 4"
   },
   {
-    "dataset_title": "Sledge Hammer! (1986)",
+    "show": "Sledge Hammer! (1986)",
     "imdb_id": "tt0090525",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1889,11 +1889,11 @@
       "Season 2": 7.34
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Merlin (2008)",
+    "show": "Merlin (2008)",
     "imdb_id": "tt1199099",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -1913,11 +1913,11 @@
       "Season 5": 8.17
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BBC One"
   },
   {
-    "dataset_title": "Carnival Row (2019)",
+    "show": "Carnival Row (2019)",
     "imdb_id": "tt0489974",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -1938,7 +1938,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Avenue 5 (2020)",
+    "show": "Avenue 5 (2020)",
     "imdb_id": "tt10234362",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1954,11 +1954,11 @@
       "Season 2": 7.4
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "ReBoot: The Guardian Code (2018)",
+    "show": "ReBoot: The Guardian Code (2018)",
     "imdb_id": "tt6849940",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -1976,11 +1976,11 @@
       "Season 1": 4.51
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "YTV"
   },
   {
-    "dataset_title": "Ray Donovan (2013)",
+    "show": "Ray Donovan (2013)",
     "imdb_id": "tt2249007",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2000,11 +2000,11 @@
       "Season 7": 8.16
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Santa Clarita Diet (2017)",
+    "show": "Santa Clarita Diet (2017)",
     "imdb_id": "tt5580540",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2026,7 +2026,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Counterpart (2017)",
+    "show": "Counterpart (2017)",
     "imdb_id": "tt4643084",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2042,11 +2042,11 @@
       "Season 2": 8.25
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "Mindhunter (2017)",
+    "show": "Mindhunter (2017)",
     "imdb_id": "tt5290382",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2066,7 +2066,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Devious Maids (2013)",
+    "show": "Devious Maids (2013)",
     "imdb_id": "tt2226342",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2084,11 +2084,11 @@
       "Season 4": 8.25
     },
     "age_rating": "16+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Lifetime"
   },
   {
-    "dataset_title": "Dollhouse (2009)",
+    "show": "Dollhouse (2009)",
     "imdb_id": "tt1135300",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2105,11 +2105,11 @@
       "Season 2": 8.26
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Raised by Wolves (2020)",
+    "show": "Raised by Wolves (2020)",
     "imdb_id": "tt9170108",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2129,7 +2129,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Paper Girls (2022)",
+    "show": "Paper Girls (2022)",
     "imdb_id": "tt10623646",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2149,7 +2149,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Lilyhammer (2012)",
+    "show": "Lilyhammer (2012)",
     "imdb_id": "tt1958961",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2171,7 +2171,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Rubicon (2010)",
+    "show": "Rubicon (2010)",
     "imdb_id": "tt1389371",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2187,11 +2187,11 @@
       "Season 1": 8.05
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "AMC"
   },
   {
-    "dataset_title": "Prison Break (2005)",
+    "show": "Prison Break (2005)",
     "imdb_id": "tt0455275",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2211,11 +2211,11 @@
       "Season 5": 8.09
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Origin (2018)",
+    "show": "Origin (2018)",
     "imdb_id": "tt7801780",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2233,7 +2233,7 @@
     "debut_network_or_platform": "YouTube Premium"
   },
   {
-    "dataset_title": "The O.C. (2003)",
+    "show": "The O.C. (2003)",
     "imdb_id": "tt0362359",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2250,11 +2250,11 @@
       "Season 4": 7.74
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Nurse Jackie (2009)",
+    "show": "Nurse Jackie (2009)",
     "imdb_id": "tt1190689",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -2275,11 +2275,11 @@
       "Season 7": 7.91
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Living with Yourself (2019)",
+    "show": "Living with Yourself (2019)",
     "imdb_id": "tt8880894",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -2298,7 +2298,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Harry's Law (2011)",
+    "show": "Harry's Law (2011)",
     "imdb_id": "tt1582453",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2314,11 +2314,11 @@
       "Season 2": 7.81
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Knight Rider (1982)",
+    "show": "Knight Rider (1982)",
     "imdb_id": "tt0083437",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2337,11 +2337,11 @@
       "Season 4": 6.92
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Star Trek: Enterprise (2001)",
+    "show": "Star Trek: Enterprise (2001)",
     "imdb_id": "tt0244365",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2360,11 +2360,11 @@
       "Season 4": 7.69
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "UPN"
   },
   {
-    "dataset_title": "Archive 81 (2022)",
+    "show": "Archive 81 (2022)",
     "imdb_id": "tt13365348",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2384,7 +2384,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Almost Human (2013)",
+    "show": "Almost Human (2013)",
     "imdb_id": "tt2654580",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2401,11 +2401,11 @@
       "Season 1": 7.95
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Final Space (2018)",
+    "show": "Final Space (2018)",
     "imdb_id": "tt2654580",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2422,11 +2422,11 @@
       "Season 1": 7.95
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Booth at the End (2011)",
+    "show": "The Booth at the End (2011)",
     "imdb_id": "tt1554369",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2441,11 +2441,11 @@
       "Season 2": 7.76
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Citytv"
   },
   {
-    "dataset_title": "Dead End: Paranormal Park (2022)",
+    "show": "Dead End: Paranormal Park (2022)",
     "imdb_id": "tt12642764",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2465,7 +2465,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Jessica Jones (2015)",
+    "show": "Jessica Jones (2015)",
     "imdb_id": "tt2357547",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2486,7 +2486,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Daredevil (2015)",
+    "show": "Daredevil (2015)",
     "imdb_id": "tt3322312",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2508,7 +2508,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Dark Matter (2015)",
+    "show": "Dark Matter (2015)",
     "imdb_id": "tt4159076",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2525,11 +2525,11 @@
       "Season 3": 7.92
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "A.P. Bio (2018)",
+    "show": "A.P. Bio (2018)",
     "imdb_id": "tt6461726",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2546,11 +2546,11 @@
       "Season 4": 7.49
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Abby's (2019)",
+    "show": "Abby's (2019)",
     "imdb_id": "tt7768346",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2564,11 +2564,11 @@
       "Season 1": 7.03
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Shadowhunters: The Mortal Instruments (2016)",
+    "show": "Shadowhunters: The Mortal Instruments (2016)",
     "imdb_id": "tt4145054",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2586,11 +2586,11 @@
       "Season 3": 8.22
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Quantico (2015)",
+    "show": "Quantico (2015)",
     "imdb_id": "tt4428122",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2608,11 +2608,11 @@
       "Season 3": 6.65
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Shannara Chronicles (2016)",
+    "show": "The Shannara Chronicles (2016)",
     "imdb_id": "tt1051220",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2628,11 +2628,11 @@
       "Season 2": 7.51
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "MTV"
   },
   {
-    "dataset_title": "The Tomorrow People (2013)",
+    "show": "The Tomorrow People (2013)",
     "imdb_id": "tt2660734",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2647,11 +2647,11 @@
       "Season 1": 8.07
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Limitless (2015)",
+    "show": "Limitless (2015)",
     "imdb_id": "tt4422836",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2667,11 +2667,11 @@
       "Season 1": 7.92
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "The Finder (2012)",
+    "show": "The Finder (2012)",
     "imdb_id": "tt1943524",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2685,11 +2685,11 @@
       "Season 1": 7.74
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Deadbeat (2014)",
+    "show": "Deadbeat (2014)",
     "imdb_id": "tt3147316",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2710,7 +2710,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Z Nation (2014)",
+    "show": "Z Nation (2014)",
     "imdb_id": "tt3843168",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2730,11 +2730,11 @@
       "Season 5": 7.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "The Order (2019)",
+    "show": "The Order (2019)",
     "imdb_id": "tt8295472",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2755,7 +2755,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Warrior Nun (2020)",
+    "show": "Warrior Nun (2020)",
     "imdb_id": "tt9059350",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2776,7 +2776,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Dirk Gently's Holistic Detective Agency (2016)",
+    "show": "Dirk Gently's Holistic Detective Agency (2016)",
     "imdb_id": "tt4047038",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2793,11 +2793,11 @@
       "Season 2": 7.99
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BBC America"
   },
   {
-    "dataset_title": "Happy (2017)",
+    "show": "Happy (2017)",
     "imdb_id": "tt2452242",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2814,11 +2814,11 @@
       "Season 2": 7.79
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Midnight Club (2022)",
+    "show": "Midnight Club (2022)",
     "imdb_id": "tt13444912",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -2837,7 +2837,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "American Vandal (2017)",
+    "show": "American Vandal (2017)",
     "imdb_id": "tt6877772",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -2857,7 +2857,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Brand New Cherry Flavor (2021)",
+    "show": "Brand New Cherry Flavor (2021)",
     "imdb_id": "tt11343600",
     "isCutShort": "0",
     "hasCliffhanger": "1",
@@ -2877,7 +2877,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "61st Street (2022)",
+    "show": "61st Street (2022)",
     "imdb_id": "tt9810248",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2893,11 +2893,11 @@
       "Season 2": 8.12
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "4400 (2021)",
+    "show": "4400 (2021)",
     "imdb_id": "tt9319770",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2912,11 +2912,11 @@
       "Season 1": 6.32
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "American Gigolo (2022)",
+    "show": "American Gigolo (2022)",
     "imdb_id": "tt4257262",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2931,11 +2931,11 @@
       "Season 1": 7.31
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "As We See It (2022)",
+    "show": "As We See It (2022)",
     "imdb_id": "tt12530128",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2954,7 +2954,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Astrid & Lilly Save the World (2022)",
+    "show": "Astrid & Lilly Save the World (2022)",
     "imdb_id": "tt15469890",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2971,11 +2971,11 @@
       "Season 1": 8.57
     },
     "age_rating": "13+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "B Positive (2020)",
+    "show": "B Positive (2020)",
     "imdb_id": "tt11839500",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -2990,11 +2990,30 @@
       "Season 2": 8.06
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Batwoman (2019)",
+    "show": "Back on the Record with Bob Costas (2021)",
+    "imdb_id": "tt14544786",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 124207,
+    "title": "Back on the Record with Bob Costas",
+    "genres": [
+      "Talk"
+    ],
+    "number_of_seasons": 2,
+    "avg_ratings_per_season": {
+      "Season 1": 6.67,
+      "Season 2": null
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "HBO"
+  },
+  {
+    "show": "Batwoman (2019)",
     "imdb_id": "tt8712204",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3011,11 +3030,11 @@
       "Season 3": 6.55
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Becoming Elizabeth (2022)",
+    "show": "Becoming Elizabeth (2022)",
     "imdb_id": "tt11444366",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3029,11 +3048,11 @@
       "Season 1": 7.44
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "Big Shot (2021)",
+    "show": "Big Shot (2021)",
     "imdb_id": "tt11238096",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3054,7 +3073,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "Blockbuster (2022)",
+    "show": "Blockbuster (2022)",
     "imdb_id": "tt16124614",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3072,7 +3091,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Blood & Treasure (2019)",
+    "show": "Blood & Treasure (2019)",
     "imdb_id": "tt7712598",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3088,11 +3107,11 @@
       "Season 2": 7.78
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Bridge and Tunnel (2021)",
+    "show": "Bridge and Tunnel (2021)",
     "imdb_id": "tt13409770",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3108,11 +3127,11 @@
       "Season 2": 6.83
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Epix"
   },
   {
-    "dataset_title": "Charmed (2018)",
+    "show": "Charmed (2018)",
     "imdb_id": "tt6394324",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3130,11 +3149,11 @@
       "Season 4": 7.25
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "City on a Hill (2019)",
+    "show": "City on a Hill (2019)",
     "imdb_id": "tt7187044",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3151,11 +3170,11 @@
       "Season 3": 7.85
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Close Enough (2020)",
+    "show": "Close Enough (2020)",
     "imdb_id": "tt6994156",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3176,7 +3195,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Dangerous Liaisons (2022)",
+    "show": "Dangerous Liaisons (2022)",
     "imdb_id": "tt6754162",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3190,11 +3209,11 @@
       "Season 1": 8.04
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "Dexter: New Blood (2021)",
+    "show": "Dexter: New Blood (2021)",
     "imdb_id": "tt14164730",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3209,11 +3228,11 @@
       "Season 1": 8.27
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Dollface (2019)",
+    "show": "Dollface (2019)",
     "imdb_id": "tt7661046",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3232,7 +3251,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Duncanville (2020)",
+    "show": "Duncanville (2020)",
     "imdb_id": "tt9073898",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3249,11 +3268,11 @@
       "Season 3": 7.51
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Dynasty (2017)",
+    "show": "Dynasty (2017)",
     "imdb_id": "tt6128300",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3272,11 +3291,11 @@
       "Season 5": 7.5
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Everything's Trash (2022)",
+    "show": "Everything's Trash (2022)",
     "imdb_id": "tt14218776",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3290,11 +3309,11 @@
       "Season 1": 7.5
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Fate: The Winx Saga (2021)",
+    "show": "Fate: The Winx Saga (2021)",
     "imdb_id": "tt8179402",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3314,7 +3333,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "First Kill (2022)",
+    "show": "First Kill (2022)",
     "imdb_id": "tt13315156",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -3333,7 +3352,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Flatbush Misdemeanors (2021)",
+    "show": "Flatbush Misdemeanors (2021)",
     "imdb_id": "tt13266618",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3349,11 +3368,11 @@
       "Season 2": 7.96
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Gentleman Jack (2019)",
+    "show": "Gentleman Jack (2019)",
     "imdb_id": "tt7211618",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -3368,11 +3387,11 @@
       "Season 2": 8.1
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BBC One"
   },
   {
-    "dataset_title": "Good Sam (2022)",
+    "show": "Good Sam (2022)",
     "imdb_id": "tt11055882",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3386,11 +3405,11 @@
       "Season 1": 7.42
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Gordita Chronicles (2022)",
+    "show": "Gordita Chronicles (2022)",
     "imdb_id": "tt11987198",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3409,7 +3428,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "How We Roll (2022)",
+    "show": "How We Roll (2022)",
     "imdb_id": "tt14465950",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3423,11 +3442,11 @@
       "Season 1": 7.57
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "In the Dark (2019)",
+    "show": "In the Dark (2019)",
     "imdb_id": "tt7772602",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3445,11 +3464,11 @@
       "Season 4": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Kenan (2021)",
+    "show": "Kenan (2021)",
     "imdb_id": "tt10312854",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3465,11 +3484,11 @@
       "Season 2": 7.13
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Kindred (2022)",
+    "show": "Kindred (2022)",
     "imdb_id": "tt14376190",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3488,7 +3507,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Legacies (2018)",
+    "show": "Legacies (2018)",
     "imdb_id": "tt8103070",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3506,11 +3525,11 @@
       "Season 4": 8.03
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Legends of Tomorrow (2016)",
+    "show": "Legends of Tomorrow (2016)",
     "imdb_id": "tt4532368",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3532,11 +3551,11 @@
       "Season 7": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Let the Right One In (2022)",
+    "show": "Let the Right One In (2022)",
     "imdb_id": "tt14367168",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3551,11 +3570,11 @@
       "Season 1": 7.77
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Little Ellen (2021)",
+    "show": "Little Ellen (2021)",
     "imdb_id": "tt10473710",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3575,7 +3594,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Long Slow Exhale (2022)",
+    "show": "Long Slow Exhale (2022)",
     "imdb_id": "tt14391474",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3589,11 +3608,11 @@
       "Season 1": 7.27
     },
     "age_rating": "14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Spectrum"
   },
   {
-    "dataset_title": "Los Espookys (2019)",
+    "show": "Los Espookys (2019)",
     "imdb_id": "tt7721046",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3610,11 +3629,11 @@
       "Season 2": 7.93
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Made for Love (2021)",
+    "show": "Made for Love (2021)",
     "imdb_id": "tt7808566",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3635,7 +3654,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Maggie (2022)",
+    "show": "Maggie (2022)",
     "imdb_id": "tt13944138",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3654,7 +3673,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Monarch (2022)",
+    "show": "Monarch (2022)",
     "imdb_id": "tt11091696",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3668,11 +3687,11 @@
       "Season 1": 7.05
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Moonhaven (2022)",
+    "show": "Moonhaven (2022)",
     "imdb_id": "tt14192428",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3690,7 +3709,7 @@
     "debut_network_or_platform": "AMC+"
   },
   {
-    "dataset_title": "Mr. Mayor (2021)",
+    "show": "Mr. Mayor (2021)",
     "imdb_id": "tt10662034",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3705,11 +3724,11 @@
       "Season 2": 7.2
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Naomi (2022)",
+    "show": "Naomi (2022)",
     "imdb_id": "tt13624900",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3724,11 +3743,11 @@
       "Season 1": 6.28
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Night Sky (2022)",
+    "show": "Night Sky (2022)",
     "imdb_id": "tt13361448",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3747,7 +3766,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "One of Us Is Lying (2021)",
+    "show": "One of Us Is Lying (2021)",
     "imdb_id": "tt8354062",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3767,7 +3786,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "Ordinary Joe (2021)",
+    "show": "Ordinary Joe (2021)",
     "imdb_id": "tt9288826",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3781,11 +3800,11 @@
       "Season 1": 7.31
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Our Kind of People (2021)",
+    "show": "Our Kind of People (2021)",
     "imdb_id": "tt10788750",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3799,11 +3818,11 @@
       "Season 1": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Pantheon (2022)",
+    "show": "Pantheon (2022)",
     "imdb_id": "tt11680642",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3823,7 +3842,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Partner Track (2022)",
+    "show": "Partner Track (2022)",
     "imdb_id": "tt15390524",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3841,7 +3860,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Pennyworth (2019)",
+    "show": "Pennyworth (2019)",
     "imdb_id": "tt8425532",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3858,11 +3877,11 @@
       "Season 3": 7.79
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Epix"
   },
   {
-    "dataset_title": "Pivoting (2022)",
+    "show": "Pivoting (2022)",
     "imdb_id": "tt11343708",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3876,11 +3895,11 @@
       "Season 1": 7.62
     },
     "age_rating": "13+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Players (2022)",
+    "show": "Players (2022)",
     "imdb_id": "tt15314636",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3899,7 +3918,7 @@
     "debut_network_or_platform": "Paramount+"
   },
   {
-    "dataset_title": "Promised Land (2022)",
+    "show": "Promised Land (2022)",
     "imdb_id": "tt14590210",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3913,11 +3932,11 @@
       "Season 1": 7.94
     },
     "age_rating": "16",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Queen Sugar (2016)",
+    "show": "Queen Sugar (2016)",
     "imdb_id": "tt4419214",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3937,11 +3956,11 @@
       "Season 7": 7.43
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "OWN"
   },
   {
-    "dataset_title": "Queens (2021)",
+    "show": "Queens (2021)",
     "imdb_id": "tt14040910",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3956,11 +3975,11 @@
       "Season 1": 8.0
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Queer as Folk (2022)",
+    "show": "Queer as Folk (2022)",
     "imdb_id": "tt9569528",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -3978,7 +3997,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "Raising Dion (2019)",
+    "show": "Raising Dion (2019)",
     "imdb_id": "tt7826108",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -3998,7 +4017,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Rat in the Kitchen (2022)",
+    "show": "Rat in the Kitchen (2022)",
     "imdb_id": "tt11897636",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4012,11 +4031,11 @@
       "Season 1": 7.0
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TBS"
   },
   {
-    "dataset_title": "Reboot (2022)",
+    "show": "Reboot (2022)",
     "imdb_id": "tt15180134",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4034,7 +4053,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Resident Evil (2022)",
+    "show": "Resident Evil (2022)",
     "imdb_id": "tt9660182",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4053,7 +4072,29 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Rutherford Falls (2021)",
+    "show": "Roswell, New Mexico (2019)",
+    "imdb_id": "tt7588054",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 82001,
+    "title": "Roswell, New Mexico",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "number_of_seasons": 4,
+    "avg_ratings_per_season": {
+      "Season 1": 7.92,
+      "Season 2": 7.82,
+      "Season 3": 7.81,
+      "Season 4": 7.3
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "The CW"
+  },
+  {
+    "show": "Rutherford Falls (2021)",
     "imdb_id": "tt11058054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4072,7 +4113,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "Shantaram (2022)",
+    "show": "Shantaram (2022)",
     "imdb_id": "tt0429087",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4088,11 +4129,11 @@
       "Season 1": 7.7
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Apple TV"
   },
   {
-    "dataset_title": "Side Hustle (2020)",
+    "show": "Side Hustle (2020)",
     "imdb_id": "tt11853378",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4107,11 +4148,11 @@
       "Season 2": 8.14
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Snake in the Grass (2022)",
+    "show": "Snake in the Grass (2022)",
     "imdb_id": "tt20228422",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4125,11 +4166,11 @@
       "Season 1": 7.58
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "South Side (2019)",
+    "show": "South Side (2019)",
     "imdb_id": "tt9272514",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4145,11 +4186,11 @@
       "Season 3": 8.06
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Comedy Central"
   },
   {
-    "dataset_title": "Space Force (2020)",
+    "show": "Space Force (2020)",
     "imdb_id": "tt9612516",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4169,7 +4210,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Stargirl (2020)",
+    "show": "Stargirl (2020)",
     "imdb_id": "tt8722888",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4187,11 +4228,11 @@
       "Season 3": 7.52
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Step Up: High Water (2018)",
+    "show": "Step Up: High Water (2018)",
     "imdb_id": "tt7369974",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4207,11 +4248,11 @@
       "Season 3": 7.38
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "The Casagrandes (2019)",
+    "show": "The Casagrandes (2019)",
     "imdb_id": "tt9165462",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4231,11 +4272,11 @@
       "Season 4": null
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "The Endgame (2022)",
+    "show": "The Endgame (2022)",
     "imdb_id": "tt14507354",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4250,11 +4291,11 @@
       "Season 1": 7.5
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "The Fairly OddParents: Fairly Odder (2022)",
+    "show": "The Fairly OddParents: Fairly Odder (2022)",
     "imdb_id": "tt15057532",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4273,7 +4314,7 @@
     "debut_network_or_platform": "Paramount+"
   },
   {
-    "dataset_title": "The First Lady (2022)",
+    "show": "The First Lady (2022)",
     "imdb_id": "tt13223570",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4288,11 +4329,11 @@
       "Season 1": 7.8
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "The Garcias (2022)",
+    "show": "The Garcias (2022)",
     "imdb_id": "tt14558054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4310,7 +4351,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "The Imperfects (2022)",
+    "show": "The Imperfects (2022)",
     "imdb_id": "tt14502728",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4330,7 +4371,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Man Who Fell to Earth (2022)",
+    "show": "The Man Who Fell to Earth (2022)",
     "imdb_id": "tt10758074",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4344,11 +4385,11 @@
       "Season 1": 7.72
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "The Midnight Club (2022)",
+    "show": "The Midnight Club (2022)",
     "imdb_id": "tt13444912",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4367,7 +4408,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Mighty Ducks: Game Changers (2021)",
+    "show": "The Mighty Ducks: Game Changers (2021)",
     "imdb_id": "tt7939768",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4387,7 +4428,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "The Mysterious Benedict Society (2021)",
+    "show": "The Mysterious Benedict Society (2021)",
     "imdb_id": "tt11875316",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4408,7 +4449,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "The Time Traveler's Wife (2022)",
+    "show": "The Time Traveler's Wife (2022)",
     "imdb_id": "tt8783930",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4423,11 +4464,11 @@
       "Season 1": 8.17
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "The Wilds (2020)",
+    "show": "The Wilds (2020)",
     "imdb_id": "tt8633062",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4447,7 +4488,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Three Busy Debras (2020)",
+    "show": "Three Busy Debras (2020)",
     "imdb_id": "tt8619594",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4462,11 +4503,11 @@
       "Season 2": 7.91
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "Tom Swift (2022)",
+    "show": "Tom Swift (2022)",
     "imdb_id": "tt13475676",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4480,11 +4521,11 @@
       "Season 1": 6.94
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Tuca & Bertie (2019)",
+    "show": "Tuca & Bertie (2019)",
     "imdb_id": "tt8036272",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4501,11 +4542,11 @@
       "Season 3": 7.9
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "Ultra Violet & Black Scorpion (2022)",
+    "show": "Ultra Violet & Black Scorpion (2022)",
     "imdb_id": "tt16377332",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4520,11 +4561,11 @@
       "Season 1": 7.17
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Channel"
   },
   {
-    "dataset_title": "United States of Al (2021)",
+    "show": "United States of Al (2021)",
     "imdb_id": "tt11116204",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4539,11 +4580,11 @@
       "Season 2": 7.5
     },
     "age_rating": "12",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Vampire Academy (2022)",
+    "show": "Vampire Academy (2022)",
     "imdb_id": "tt14689620",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4562,7 +4603,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "Warped! (2022)",
+    "show": "Warped! (2022)",
     "imdb_id": "tt13449684",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4578,11 +4619,11 @@
       "Season 1": 6.7
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Woke (2020)",
+    "show": "Woke (2020)",
     "imdb_id": "tt9223870",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4601,7 +4642,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Yabba Dabba Dinosaurs (2021)",
+    "show": "Yabba Dabba Dinosaurs (2021)",
     "imdb_id": "tt8456280",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4618,11 +4659,11 @@
       "Season 1": 7.5
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Boomerang"
   },
   {
-    "dataset_title": "Young Justice (2010)",
+    "show": "Young Justice (2010)",
     "imdb_id": "tt1641384",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4641,11 +4682,11 @@
       "Season 4": 8.57
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "V (2009)",
+    "show": "V (2009)",
     "imdb_id": "tt1307824",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4661,11 +4702,11 @@
       "Season 2": 7.3
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Human Giant (2007)",
+    "show": "Human Giant (2007)",
     "imdb_id": "tt0876298",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -4680,11 +4721,11 @@
       "Season 2": 7.87
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "MTV"
   },
   {
-    "dataset_title": "Parks and Recreation (2009)",
+    "show": "Parks and Recreation (2009)",
     "imdb_id": "tt1266020",
     "isCutShort": "0",
     "hasCliffhanger": "0",
@@ -4704,11 +4745,11 @@
       "Season 7": 8.24
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Jericho (2009)",
+    "show": "Jericho (2009)",
     "imdb_id": "tt0805663",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4726,11 +4767,11 @@
       "Season 2": 8.09
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Teen Titans (2003)",
+    "show": "Teen Titans (2003)",
     "imdb_id": "tt0343314",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4750,11 +4791,11 @@
       "Season 5": 8.07
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The WB"
   },
   {
-    "dataset_title": "Y: The Last Man (2021)",
+    "show": "Y: The Last Man (2021)",
     "imdb_id": "tt8042500",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4773,7 +4814,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "The Blacklist: Redemption (2017)",
+    "show": "The Blacklist: Redemption (2017)",
     "imdb_id": "tt5592230",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4788,11 +4829,11 @@
       "Season 1": 7.69
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Drive (2007)",
+    "show": "Drive (2007)",
     "imdb_id": "tt0770521",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4807,11 +4848,11 @@
       "Season 1": 7.04
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Owl House (2020)",
+    "show": "The Owl House (2020)",
     "imdb_id": "tt8050756",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -4831,11 +4872,11 @@
       "Season 3": 9.23
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Channel"
   },
   {
-    "dataset_title": "Travelers (2016)",
+    "show": "Travelers (2016)",
     "imdb_id": "tt5651844",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -4852,11 +4893,11 @@
       "Season 3": 8.37
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showcase"
   },
   {
-    "dataset_title": "Twin Peaks (1990)",
+    "show": "Twin Peaks (1990)",
     "imdb_id": "tt0098936",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -4873,11 +4914,11 @@
       "Season 3": null
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Dark Crystal: Age of Resistance (2019)",
+    "show": "The Dark Crystal: Age of Resistance (2019)",
     "imdb_id": "tt6905542",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -4897,7 +4938,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Tron: Uprising (2012)",
+    "show": "Tron: Uprising (2012)",
     "imdb_id": "tt1812523",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4915,11 +4956,11 @@
       "Season 1": 8.03
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney XD"
   },
   {
-    "dataset_title": "Altered Carbon (2018)",
+    "show": "Altered Carbon (2018)",
     "imdb_id": "tt2261227",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4939,7 +4980,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Snowpiercer (2020)",
+    "show": "Snowpiercer (2020)",
     "imdb_id": "tt6156584",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4957,11 +4998,11 @@
       "Season 4": 6.82
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TNT"
   },
   {
-    "dataset_title": "Lovecraft Country (2020)",
+    "show": "Lovecraft Country (2020)",
     "imdb_id": "tt6905686",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -4977,11 +5018,11 @@
       "Season 1": 7.64
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Julie and the Phantoms (2020)",
+    "show": "Julie and the Phantoms (2020)",
     "imdb_id": "tt6905686",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -4997,11 +5038,11 @@
       "Season 1": 7.64
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Infinity Train (2019)",
+    "show": "Infinity Train (2019)",
     "imdb_id": "tt8146754",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -5020,11 +5061,11 @@
       "Season 4": 8.0
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "Big Little Lies (2017)",
+    "show": "Big Little Lies (2017)",
     "imdb_id": "tt3920596",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -5039,11 +5080,11 @@
       "Season 2": 8.26
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "The Life & Times of Tim (2008)",
+    "show": "The Life & Times of Tim (2008)",
     "imdb_id": "tt0950701",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -5060,11 +5101,11 @@
       "Season 3": 8.09
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "The Magicians (2015)",
+    "show": "The Magicians (2015)",
     "imdb_id": "tt4254242",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -5083,11 +5124,11 @@
       "Season 5": 7.93
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Smith (2006)",
+    "show": "Smith (2006)",
     "imdb_id": "tt0805667",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -5102,11 +5143,11 @@
       "Season 1": 7.61
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Sneaky Pete (2015)",
+    "show": "Sneaky Pete (2015)",
     "imdb_id": "tt5011816",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -5127,7 +5168,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "My Own Worst Enemy (2008)",
+    "show": "My Own Worst Enemy (2008)",
     "imdb_id": "tt1217239",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -5141,11 +5182,11 @@
       "Season 1": 7.57
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Lazor Wulf (2019)",
+    "show": "Lazor Wulf (2019)",
     "imdb_id": "tt10133864",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5161,11 +5202,11 @@
       "Season 2": null
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "American Gods (2015)",
+    "show": "American Gods (2015)",
     "imdb_id": "tt1898069",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5183,11 +5224,11 @@
       "Season 3": 7.23
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "American Housewife (2016)",
+    "show": "American Housewife (2016)",
     "imdb_id": "tt5396394",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5205,11 +5246,11 @@
       "Season 5": 7.19
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Another Life (2019)",
+    "show": "Another Life (2019)",
     "imdb_id": "tt8369840",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5229,7 +5270,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Betty (2020)",
+    "show": "Betty (2020)",
     "imdb_id": "tt10814438",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5245,11 +5286,11 @@
       "Season 2": 7.7
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Bigger (2019)",
+    "show": "Bigger (2019)",
     "imdb_id": "tt10525048",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5265,11 +5306,11 @@
       "Season 2": null
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BET+"
   },
   {
-    "dataset_title": "Black Monday (2019)",
+    "show": "Black Monday (2019)",
     "imdb_id": "tt7406334",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5286,11 +5327,11 @@
       "Season 3": 7.33
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Bless the Harts (2019)",
+    "show": "Bless the Harts (2019)",
     "imdb_id": "tt9068332",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5306,11 +5347,11 @@
       "Season 2": 7.17
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Bonding (2019)",
+    "show": "Bonding (2019)",
     "imdb_id": "tt7718088",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5330,7 +5371,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Call Your Mother (2021)",
+    "show": "Call Your Mother (2021)",
     "imdb_id": "tt11058114",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5344,11 +5385,11 @@
       "Season 1": 6.55
     },
     "age_rating": "11",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Country Comfort (2021)",
+    "show": "Country Comfort (2021)",
     "imdb_id": "tt11717394",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5368,7 +5409,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Cowboy Bebop (2021)",
+    "show": "Cowboy Bebop (2021)",
     "imdb_id": "tt1267295",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5388,7 +5429,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Crossing Swords (2020)",
+    "show": "Crossing Swords (2020)",
     "imdb_id": "tt8777690",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5408,7 +5449,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Dad Stop Embarrassing Me! (2021)",
+    "show": "Dad Stop Embarrassing Me! (2021)",
     "imdb_id": "tt13018090",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5426,7 +5467,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "DC Super Hero Girls (2019)",
+    "show": "DC Super Hero Girls (2019)",
     "imdb_id": "tt5582302",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5449,7 +5490,7 @@
     "debut_network_or_platform": "YouTube"
   },
   {
-    "dataset_title": "Debris (2021)",
+    "show": "Debris (2021)",
     "imdb_id": "tt11640020",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5464,11 +5505,11 @@
       "Season 1": 7.5
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Delilah (2021)",
+    "show": "Delilah (2021)",
     "imdb_id": "tt12979412",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5482,11 +5523,11 @@
       "Season 1": 6.9
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "OWN"
   },
   {
-    "dataset_title": "Diary of a Future President (2020)",
+    "show": "Diary of a Future President (2020)",
     "imdb_id": "tt9695266",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5506,7 +5547,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "Esme & Roy (2018)",
+    "show": "Esme & Roy (2018)",
     "imdb_id": "tt7167690",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5522,11 +5563,11 @@
       "Season 2": null
     },
     "age_rating": "TV-Y",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Treehouse TV"
   },
   {
-    "dataset_title": "Everything's Gonna Be Okay (2020)",
+    "show": "Everything's Gonna Be Okay (2020)",
     "imdb_id": "tt8680006",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5541,11 +5582,11 @@
       "Season 2": 7.64
     },
     "age_rating": "12",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "For Life (2020)",
+    "show": "For Life (2020)",
     "imdb_id": "tt10327830",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5561,11 +5602,11 @@
       "Season 2": 7.55
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Gabby Duran & the Unsittables (2019)",
+    "show": "Gabby Duran & the Unsittables (2019)",
     "imdb_id": "tt8792866",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5582,11 +5623,11 @@
       "Season 2": 8.56
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Channel"
   },
   {
-    "dataset_title": "Generation (2021)",
+    "show": "Generation (2021)",
     "imdb_id": "tt11454722",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5604,7 +5645,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Gentefied (2020)",
+    "show": "Gentefied (2020)",
     "imdb_id": "tt10037034",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5624,7 +5665,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Good Girls (2018)",
+    "show": "Good Girls (2018)",
     "imdb_id": "tt6474378",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5642,11 +5683,11 @@
       "Season 4": 7.47
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Head of the Class (2021)",
+    "show": "Head of the Class (2021)",
     "imdb_id": "tt12708514",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5664,7 +5705,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "Hit & Run (2021)",
+    "show": "Hit & Run (2021)",
     "imdb_id": "tt9073940",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5684,7 +5725,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "I Know What You Did Last Summer (2021)",
+    "show": "I Know What You Did Last Summer (2021)",
     "imdb_id": "tt10937180",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5703,7 +5744,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Jupiter's Legacy (2021)",
+    "show": "Jupiter's Legacy (2021)",
     "imdb_id": "tt5774002",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5724,7 +5765,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Just Roll with It (2019)",
+    "show": "Just Roll with It (2019)",
     "imdb_id": "tt9181662",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5740,11 +5781,11 @@
       "Season 2": 8.77
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Channel"
   },
   {
-    "dataset_title": "Love Life (2020)",
+    "show": "Love Life (2020)",
     "imdb_id": "tt10380768",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5764,7 +5805,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "M.O.D.O.K. (2021)",
+    "show": "M.O.D.O.K. (2021)",
     "imdb_id": "tt9811118",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5785,7 +5826,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Mixed-ish (2019)",
+    "show": "Mixed-ish (2019)",
     "imdb_id": "tt10276062",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5800,11 +5841,11 @@
       "Season 2": 7.69
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Mr. Corman (2021)",
+    "show": "Mr. Corman (2021)",
     "imdb_id": "tt10971064",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5819,11 +5860,11 @@
       "Season 1": 7.28
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Apple TV"
   },
   {
-    "dataset_title": "Panic (2021)",
+    "show": "Panic (2021)",
     "imdb_id": "tt10344410",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5843,7 +5884,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Pretty Smart (2021)",
+    "show": "Pretty Smart (2021)",
     "imdb_id": "tt14369056",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5862,7 +5903,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Punky Brewster (2021)",
+    "show": "Punky Brewster (2021)",
     "imdb_id": "tt0086787",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5880,11 +5921,11 @@
       "Season 4": 7.62
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Q-Force (2021)",
+    "show": "Q-Force (2021)",
     "imdb_id": "tt10140028",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5904,7 +5945,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Rebel (2021)",
+    "show": "Rebel (2021)",
     "imdb_id": "tt11237708",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5919,11 +5960,11 @@
       "Season 1": 8.46
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Saved by the Bell (2020)",
+    "show": "Saved by the Bell (2020)",
     "imdb_id": "tt11032396",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5942,7 +5983,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "The Baby-Sitters Club (2020)",
+    "show": "The Baby-Sitters Club (2020)",
     "imdb_id": "tt8690518",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5962,7 +6003,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Big Leap (2021)",
+    "show": "The Big Leap (2021)",
     "imdb_id": "tt11815758",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5976,11 +6017,11 @@
       "Season 1": 8.45
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Crew (2021)",
+    "show": "The Crew (2021)",
     "imdb_id": "tt10971022",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -5998,7 +6039,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Fungies! (2020)",
+    "show": "The Fungies! (2020)",
     "imdb_id": "tt10650772",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6020,7 +6061,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "The Harper House (2021)",
+    "show": "The Harper House (2021)",
     "imdb_id": "tt11714502",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6039,7 +6080,7 @@
     "debut_network_or_platform": "Paramount+"
   },
   {
-    "dataset_title": "The Last O.G. (2018)",
+    "show": "The Last O.G. (2018)",
     "imdb_id": "tt5363912",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6056,11 +6097,11 @@
       "Season 4": 7.02
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TBS"
   },
   {
-    "dataset_title": "The Lost Symbol (2021)",
+    "show": "The Lost Symbol (2021)",
     "imdb_id": "tt10478054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6080,7 +6121,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "The Moodys (2019)",
+    "show": "The Moodys (2019)",
     "imdb_id": "tt3205334",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6096,11 +6137,11 @@
       "Season 2": 7.62
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Outpost (2018)",
+    "show": "The Outpost (2018)",
     "imdb_id": "tt7612548",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6119,11 +6160,11 @@
       "Season 4": 8.13
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "The Prince (2021)",
+    "show": "The Prince (2021)",
     "imdb_id": "tt11650736",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6142,7 +6183,7 @@
     "debut_network_or_platform": "HBO Max"
   },
   {
-    "dataset_title": "The Republic of Sarah (2021)",
+    "show": "The Republic of Sarah (2021)",
     "imdb_id": "tt11815244",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6156,11 +6197,11 @@
       "Season 1": 8.05
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "The Unicorn (2019)",
+    "show": "The Unicorn (2019)",
     "imdb_id": "tt10329028",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6175,11 +6216,11 @@
       "Season 2": 7.12
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Turner & Hooch (2021)",
+    "show": "Turner & Hooch (2021)",
     "imdb_id": "tt11547014",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6200,7 +6241,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "Why Women Kill (2019)",
+    "show": "Why Women Kill (2019)",
     "imdb_id": "tt9054904",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6217,11 +6258,11 @@
       "Season 2": 7.85
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS All Access"
   },
   {
-    "dataset_title": "Work in Progress (2019)",
+    "show": "Work in Progress (2019)",
     "imdb_id": "tt10417836",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6237,11 +6278,11 @@
       "Season 2": 7.65
     },
     "age_rating": "14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "12 oz. Mouse (2005)",
+    "show": "12 oz. Mouse (2005)",
     "imdb_id": "tt0465774",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6259,11 +6300,11 @@
       "Season 3": 6.52
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "68 Whiskey (2020)",
+    "show": "68 Whiskey (2020)",
     "imdb_id": "tt8680948",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6278,11 +6319,11 @@
       "Season 1": 7.64
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Paramount Network"
   },
   {
-    "dataset_title": "AJ and the Queen (2020)",
+    "show": "AJ and the Queen (2020)",
     "imdb_id": "tt8404094",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6301,7 +6342,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Almost Family (2019)",
+    "show": "Almost Family (2019)",
     "imdb_id": "tt9165444",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6315,11 +6356,11 @@
       "Season 1": 8.16
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Away (2020)",
+    "show": "Away (2020)",
     "imdb_id": "tt8787802",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6338,7 +6379,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "blackAF (2020)",
+    "show": "blackAF (2020)",
     "imdb_id": "tt10311562",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6356,7 +6397,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Bless This Mess (2019)",
+    "show": "Bless This Mess (2019)",
     "imdb_id": "tt9418572",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6371,11 +6412,11 @@
       "Season 2": 7.5
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Boomerang (2019)",
+    "show": "Boomerang (2019)",
     "imdb_id": "tt9064792",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6390,11 +6431,11 @@
       "Season 2": 8.66
     },
     "age_rating": "14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BET"
   },
   {
-    "dataset_title": "Brave New World (2020)",
+    "show": "Brave New World (2020)",
     "imdb_id": "tt9814116",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6413,7 +6454,7 @@
     "debut_network_or_platform": "Peacock"
   },
   {
-    "dataset_title": "Briarpatch (2020)",
+    "show": "Briarpatch (2020)",
     "imdb_id": "tt8289758",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6429,11 +6470,11 @@
       "Season 1": 7.33
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Broke (2020)",
+    "show": "Broke (2020)",
     "imdb_id": "tt9448006",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6447,11 +6488,11 @@
       "Season 1": 7.08
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Carol's Second Act (2019)",
+    "show": "Carol's Second Act (2019)",
     "imdb_id": "tt9140108",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6465,11 +6506,11 @@
       "Season 1": 7.58
     },
     "age_rating": "10",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Chilling Adventures of Sabrina (2018)",
+    "show": "Chilling Adventures of Sabrina (2018)",
     "imdb_id": "tt7569592",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6490,7 +6531,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Connecting (2020)",
+    "show": "Connecting (2020)",
     "imdb_id": "tt12810046",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6504,11 +6545,11 @@
       "Season 1": 7.01
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Coop & Cami Ask the World (2018)",
+    "show": "Coop & Cami Ask the World (2018)",
     "imdb_id": "tt8381724",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6526,11 +6567,11 @@
       "Season 2": 7.59
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Channel"
   },
   {
-    "dataset_title": "Council of Dads (2020)",
+    "show": "Council of Dads (2020)",
     "imdb_id": "tt9165830",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6544,11 +6585,11 @@
       "Season 1": 8.55
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Cursed (2020)",
+    "show": "Cursed (2020)",
     "imdb_id": "tt8210856",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6567,7 +6608,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Dare Me (2019)",
+    "show": "Dare Me (2019)",
     "imdb_id": "tt2983222",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6583,11 +6624,30 @@
       "Season 1": 7.28
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Deputy (2020)",
+    "show": "Dash & Lily (2020)",
+    "imdb_id": "tt1758589",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 111625,
+    "title": "Dash & Lily",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "number_of_seasons": 1,
+    "avg_ratings_per_season": {
+      "Season 1": 7.75
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Netflix"
+  },
+  {
+    "show": "Deputy (2020)",
     "imdb_id": "tt8873996",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6603,11 +6663,11 @@
       "Season 1": 7.57
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Emergence (2019)",
+    "show": "Emergence (2019)",
     "imdb_id": "tt9169658",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6623,11 +6683,11 @@
       "Season 1": 7.87
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Filthy Rich (2020)",
+    "show": "Filthy Rich (2020)",
     "imdb_id": "tt10327526",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6641,11 +6701,11 @@
       "Season 1": 7.04
     },
     "age_rating": "16",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "God Friended Me (2018)",
+    "show": "God Friended Me (2018)",
     "imdb_id": "tt7948998",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6663,11 +6723,11 @@
       "Season 2": 7.94
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Grand Army (2020)",
+    "show": "Grand Army (2020)",
     "imdb_id": "tt10473150",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6685,7 +6745,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Helstrom (2020)",
+    "show": "Helstrom (2020)",
     "imdb_id": "tt10266874",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6705,7 +6765,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "High Fidelity (2020)",
+    "show": "High Fidelity (2020)",
     "imdb_id": "tt8577458",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6724,7 +6784,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "High Maintenance (2016)",
+    "show": "High Maintenance (2016)",
     "imdb_id": "tt6078096",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -6741,11 +6801,11 @@
       "Season 4": 7.92
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Hoops (2020)",
+    "show": "Hoops (2020)",
     "imdb_id": "tt9077562",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6764,7 +6824,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Indebted (2020)",
+    "show": "Indebted (2020)",
     "imdb_id": "tt9686380",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6778,11 +6838,11 @@
       "Season 1": 6.48
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Katy Keene (2020)",
+    "show": "Katy Keene (2020)",
     "imdb_id": "tt10312964",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6797,11 +6857,11 @@
       "Season 1": 7.53
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Kidding (2018)",
+    "show": "Kidding (2018)",
     "imdb_id": "tt7375404",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6817,11 +6877,11 @@
       "Season 2": 8.08
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "L.A.'s Finest (2019)",
+    "show": "L.A.'s Finest (2019)",
     "imdb_id": "tt7555294",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6837,11 +6897,11 @@
       "Season 2": 7.6
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Spectrum"
   },
   {
-    "dataset_title": "Lincoln Rhyme: Hunt for the Bone Collector (2020)",
+    "show": "Lincoln Rhyme: Hunt for the Bone Collector (2020)",
     "imdb_id": "tt9307990",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6857,11 +6917,11 @@
       "Season 1": 7.62
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Little Voice (2020)",
+    "show": "Little Voice (2020)",
     "imdb_id": "tt8521376",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6876,11 +6936,32 @@
       "Season 1": 7.59
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Apple TV"
   },
   {
-    "dataset_title": "Messiah (2020)",
+    "show": "Man with a Plan (2016)",
+    "imdb_id": "tt5536400",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 67156,
+    "title": "Man with a Plan",
+    "genres": [
+      "Comedy"
+    ],
+    "number_of_seasons": 4,
+    "avg_ratings_per_season": {
+      "Season 1": 7.53,
+      "Season 2": 7.73,
+      "Season 3": 7.68,
+      "Season 4": 7.5
+    },
+    "age_rating": "TV-PG",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "CBS"
+  },
+  {
+    "show": "Messiah (2020)",
     "imdb_id": "tt7671598",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6898,7 +6979,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Mike Tyson Mysteries (2014)",
+    "show": "Mike Tyson Mysteries (2014)",
     "imdb_id": "tt3038546",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6917,11 +6998,11 @@
       "Season 4": 8.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "Mr. Iglesias (2019)",
+    "show": "Mr. Iglesias (2019)",
     "imdb_id": "tt8403536",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6941,7 +7022,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Next (2020)",
+    "show": "Next (2020)",
     "imdb_id": "tt9315054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6957,11 +7038,11 @@
       "Season 1": 7.47
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "NOS4A2 (2019)",
+    "show": "NOS4A2 (2019)",
     "imdb_id": "tt5194792",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -6977,11 +7058,11 @@
       "Season 2": 7.08
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "AMC"
   },
   {
-    "dataset_title": "October Faction (2020)",
+    "show": "October Faction (2020)",
     "imdb_id": "tt8826128",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7000,7 +7081,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "One Day at a Time (2017)",
+    "show": "One Day at a Time (2017)",
     "imdb_id": "tt5339440",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7021,7 +7102,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Outmatched (2020)",
+    "show": "Outmatched (2020)",
     "imdb_id": "tt10327294",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7035,11 +7116,11 @@
       "Season 1": 7.09
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Pandora (2019)",
+    "show": "Pandora (2019)",
     "imdb_id": "tt10207090",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7056,11 +7137,11 @@
       "Season 2": 6.96
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Party of Five (2020)",
+    "show": "Party of Five (2020)",
     "imdb_id": "tt7431790",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7075,11 +7156,11 @@
       "Season 1": 6.84
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Penny Dreadful: City of Angels (2020)",
+    "show": "Penny Dreadful: City of Angels (2020)",
     "imdb_id": "tt10361016",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7096,11 +7177,11 @@
       "Season 1": 7.12
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Perfect Harmony (2019)",
+    "show": "Perfect Harmony (2019)",
     "imdb_id": "tt10329046",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7114,11 +7195,11 @@
       "Season 1": 7.7
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Project Blue Book (2019)",
+    "show": "Project Blue Book (2019)",
     "imdb_id": "tt6632666",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7135,11 +7216,11 @@
       "Season 2": 8.14
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "History"
   },
   {
-    "dataset_title": "Rise of the Teenage Mutant Ninja Turtles (2018)",
+    "show": "Rise of the Teenage Mutant Ninja Turtles (2018)",
     "imdb_id": "tt6601082",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7157,11 +7238,11 @@
       "Season 2": 7.57
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Run (2020)",
+    "show": "Run (2020)",
     "imdb_id": "tt8045468",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7176,11 +7257,11 @@
       "Season 1": 6.91
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Schooled (2019)",
+    "show": "Schooled (2019)",
     "imdb_id": "tt6546758",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7195,11 +7276,11 @@
       "Season 2": 7.43
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Single Parents (2018)",
+    "show": "Single Parents (2018)",
     "imdb_id": "tt7845644",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7214,11 +7295,11 @@
       "Season 2": 7.51
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Siren (2018)",
+    "show": "Siren (2018)",
     "imdb_id": "tt5615700",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7235,11 +7316,11 @@
       "Season 3": 8.09
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Spinning Out (2020)",
+    "show": "Spinning Out (2020)",
     "imdb_id": "tt9117054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7257,7 +7338,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Stumptown (2019)",
+    "show": "Stumptown (2019)",
     "imdb_id": "tt10313066",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7271,11 +7352,11 @@
       "Season 1": 7.74
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Baker and the Beauty (2020)",
+    "show": "The Baker and the Beauty (2020)",
     "imdb_id": "tt9164986",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7290,11 +7371,11 @@
       "Season 1": 7.94
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Big Show Show (2020)",
+    "show": "The Big Show Show (2020)",
     "imdb_id": "tt10726356",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7314,7 +7395,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Duchess (2020)",
+    "show": "The Duchess (2020)",
     "imdb_id": "tt9310390",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7333,7 +7414,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Expanding Universe of Ashley Garcia (2020)",
+    "show": "The Expanding Universe of Ashley Garcia (2020)",
     "imdb_id": "tt10380934",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7351,7 +7432,29 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Midnight Gospel (2020)",
+    "show": "The Hollow (2018)",
+    "imdb_id": "tt6193336",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 79948,
+    "title": "The Hollow",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 2,
+    "avg_ratings_per_season": {
+      "Season 1": 7.55,
+      "Season 2": 7.42
+    },
+    "age_rating": "TV-Y7",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Netflix"
+  },
+  {
+    "show": "The Midnight Gospel (2020)",
     "imdb_id": "tt11639414",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7372,7 +7475,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Right Stuff (2020)",
+    "show": "The Right Stuff (2020)",
     "imdb_id": "tt7423322",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7390,7 +7493,7 @@
     "debut_network_or_platform": "Disney+"
   },
   {
-    "dataset_title": "ThunderCats Roar (2020)",
+    "show": "ThunderCats Roar (2020)",
     "imdb_id": "tt8435344",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7407,11 +7510,11 @@
       "Season 1": 4.26
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "Tommy (2020)",
+    "show": "Tommy (2020)",
     "imdb_id": "tt10327412",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7425,11 +7528,11 @@
       "Season 1": 7.72
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "United We Fall (2020)",
+    "show": "United We Fall (2020)",
     "imdb_id": "tt10329044",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7443,11 +7546,11 @@
       "Season 1": 5.55
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Utopia (2020)",
+    "show": "Utopia (2020)",
     "imdb_id": "tt8303474",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7467,7 +7570,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Vagrant Queen (2020)",
+    "show": "Vagrant Queen (2020)",
     "imdb_id": "tt10394778",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7482,11 +7585,11 @@
       "Season 1": 7.47
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Berlin Station (2016)",
+    "show": "Berlin Station (2016)",
     "imdb_id": "tt5191110",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7503,11 +7606,11 @@
       "Season 3": 7.65
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Epix"
   },
   {
-    "dataset_title": "BH90210 (2019)",
+    "show": "BH90210 (2019)",
     "imdb_id": "tt8179162",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7522,11 +7625,11 @@
       "Season 1": 7.43
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Bluff City Law (2019)",
+    "show": "Bluff City Law (2019)",
     "imdb_id": "tt10312776",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7540,11 +7643,11 @@
       "Season 1": 7.96
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Castle Rock (2018)",
+    "show": "Castle Rock (2018)",
     "imdb_id": "tt6548228",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7564,7 +7667,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Chambers (2019)",
+    "show": "Chambers (2019)",
     "imdb_id": "tt7949204",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7583,7 +7686,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Cloak & Dagger (2018)",
+    "show": "Cloak & Dagger (2018)",
     "imdb_id": "tt5614844",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7600,11 +7703,11 @@
       "Season 2": 7.03
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Cousins for Life (2018)",
+    "show": "Cousins for Life (2018)",
     "imdb_id": "tt8140732",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7618,11 +7721,11 @@
       "Season 1": 5.44
     },
     "age_rating": "C8",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Daybreak (2019)",
+    "show": "Daybreak (2019)",
     "imdb_id": "tt8755226",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7641,7 +7744,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Deadly Class (2019)",
+    "show": "Deadly Class (2019)",
     "imdb_id": "tt5924572",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7657,11 +7760,11 @@
       "Season 1": 7.95
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Designated Survivor (2016)",
+    "show": "Designated Survivor (2016)",
     "imdb_id": "tt5296406",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7678,11 +7781,11 @@
       "Season 3": 7.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Fam (2019)",
+    "show": "Fam (2019)",
     "imdb_id": "tt7712594",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7696,11 +7799,11 @@
       "Season 1": 7.29
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "For the People (2018)",
+    "show": "For the People (2018)",
     "imdb_id": "tt6437276",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7715,11 +7818,11 @@
       "Season 2": 7.93
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Friends from College (2017)",
+    "show": "Friends from College (2017)",
     "imdb_id": "tt5565334",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7738,7 +7841,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Game Shakers (2015)",
+    "show": "Game Shakers (2015)",
     "imdb_id": "tt4711184",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7754,11 +7857,11 @@
       "Season 3": 8.06
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Grand Hotel (2019)",
+    "show": "Grand Hotel (2019)",
     "imdb_id": "tt7671068",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7774,11 +7877,11 @@
       "Season 1": 7.67
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Happy Together (2018)",
+    "show": "Happy Together (2018)",
     "imdb_id": "tt7976568",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7792,11 +7895,11 @@
       "Season 1": 7.5
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Happy! (2017)",
+    "show": "Happy! (2017)",
     "imdb_id": "tt2452242",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7813,11 +7916,11 @@
       "Season 2": 7.79
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Harlots (2017)",
+    "show": "Harlots (2017)",
     "imdb_id": "tt5761478",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7833,11 +7936,11 @@
       "Season 3": 7.64
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ITV Encore"
   },
   {
-    "dataset_title": "Hot Streets (2018)",
+    "show": "Hot Streets (2018)",
     "imdb_id": "tt7234598",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7853,11 +7956,11 @@
       "Season 2": 7.32
     },
     "age_rating": "14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "I Ship It (2019)",
+    "show": "I Ship It (2019)",
     "imdb_id": "tt5848038",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7872,11 +7975,11 @@
       "Season 2": null
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CW seed"
   },
   {
-    "dataset_title": "I'm Sorry (2017)",
+    "show": "I'm Sorry (2017)",
     "imdb_id": "tt5987254",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7891,11 +7994,11 @@
       "Season 2": 8.09
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "truTV"
   },
   {
-    "dataset_title": "Impulse (2018)",
+    "show": "Impulse (2018)",
     "imdb_id": "tt6160506",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7916,7 +8019,7 @@
     "debut_network_or_platform": "YouTube Premium"
   },
   {
-    "dataset_title": "Insatiable (2018)",
+    "show": "Insatiable (2018)",
     "imdb_id": "tt6487482",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7936,7 +8039,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Instinct (2018)",
+    "show": "Instinct (2018)",
     "imdb_id": "tt4124758",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7952,11 +8055,11 @@
       "Season 2": 7.64
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Knightfall (2017)",
+    "show": "Knightfall (2017)",
     "imdb_id": "tt4555364",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7972,11 +8075,11 @@
       "Season 2": 7.95
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "History"
   },
   {
-    "dataset_title": "Krypton (2018)",
+    "show": "Krypton (2018)",
     "imdb_id": "tt4276624",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -7993,11 +8096,11 @@
       "Season 2": 7.59
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Lethal Weapon (2016)",
+    "show": "Lethal Weapon (2016)",
     "imdb_id": "tt5164196",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8016,11 +8119,11 @@
       "Season 3": 6.99
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Life in Pieces (2015)",
+    "show": "Life in Pieces (2015)",
     "imdb_id": "tt4384086",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8037,11 +8140,11 @@
       "Season 4": 7.46
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Limetown (2019)",
+    "show": "Limetown (2019)",
     "imdb_id": "tt9103772",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8056,11 +8159,11 @@
       "Season 1": 6.98
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Facebook Watch"
   },
   {
-    "dataset_title": "Llama Llama (2018)",
+    "show": "Llama Llama (2018)",
     "imdb_id": "tt4781350",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8080,7 +8183,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Lodge 49 (2018)",
+    "show": "Lodge 49 (2018)",
     "imdb_id": "tt6128254",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8097,11 +8200,11 @@
       "Season 2": 8.08
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "AMC"
   },
   {
-    "dataset_title": "Merry Happy Whatever (2019)",
+    "show": "Merry Happy Whatever (2019)",
     "imdb_id": "tt9770286",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8119,7 +8222,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Mighty Magiswords (2016)",
+    "show": "Mighty Magiswords (2016)",
     "imdb_id": "tt4847134",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8138,11 +8241,11 @@
       "Season 2": 7.82
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "Milo Murphy's Law (2016)",
+    "show": "Milo Murphy's Law (2016)",
     "imdb_id": "tt5439480",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8160,11 +8263,11 @@
       "Season 2": 8.04
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney XD"
   },
   {
-    "dataset_title": "No Good Nick (2019)",
+    "show": "No Good Nick (2019)",
     "imdb_id": "tt9039142",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8183,7 +8286,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Now Apocalypse (2019)",
+    "show": "Now Apocalypse (2019)",
     "imdb_id": "tt8201814",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8198,11 +8301,11 @@
       "Season 1": 6.82
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "OK K.O.! Let's Be Heroes (2017)",
+    "show": "OK K.O.! Let's Be Heroes (2017)",
     "imdb_id": "tt6965802",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8223,11 +8326,11 @@
       "Season 3": 8.12
     },
     "age_rating": "7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "On Becoming a God in Central Florida (2019)",
+    "show": "On Becoming a God in Central Florida (2019)",
     "imdb_id": "tt6398232",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8241,11 +8344,11 @@
       "Season 1": 7.28
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Pearson (2019)",
+    "show": "Pearson (2019)",
     "imdb_id": "tt8115460",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8260,11 +8363,11 @@
       "Season 1": 7.61
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Pretty Little Liars: The Perfectionists (2019)",
+    "show": "Pretty Little Liars: The Perfectionists (2019)",
     "imdb_id": "tt7413448",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8280,11 +8383,11 @@
       "Season 1": 7.94
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Proven Innocent (2019)",
+    "show": "Proven Innocent (2019)",
     "imdb_id": "tt7958782",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8298,11 +8401,11 @@
       "Season 1": 7.38
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Ransom (2017)",
+    "show": "Ransom (2017)",
     "imdb_id": "tt5809150",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8319,11 +8422,11 @@
       "Season 3": 7.68
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Reef Break (2019)",
+    "show": "Reef Break (2019)",
     "imdb_id": "tt8892926",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8338,11 +8441,11 @@
       "Season 1": 7.48
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Rel (2018)",
+    "show": "Rel (2018)",
     "imdb_id": "tt7677740",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8356,11 +8459,11 @@
       "Season 1": 6.09
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Reprisal (2019)",
+    "show": "Reprisal (2019)",
     "imdb_id": "tt8594028",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8379,7 +8482,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "Ryan Hansen Solves Crimes on Television (2017)",
+    "show": "Ryan Hansen Solves Crimes on Television (2017)",
     "imdb_id": "tt7068580",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8400,7 +8503,7 @@
     "debut_network_or_platform": "YouTube Premium"
   },
   {
-    "dataset_title": "She's Gotta Have It (2017)",
+    "show": "She's Gotta Have It (2017)",
     "imdb_id": "tt3713588",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8419,7 +8522,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "SMILF (2017)",
+    "show": "SMILF (2017)",
     "imdb_id": "tt6274614",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8435,11 +8538,11 @@
       "Season 2": 6.85
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Sorry for Your Loss (2018)",
+    "show": "Sorry for Your Loss (2018)",
     "imdb_id": "tt8000638",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8454,11 +8557,11 @@
       "Season 2": 7.79
     },
     "age_rating": "B-15",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Facebook Watch"
   },
   {
-    "dataset_title": "Soundtrack (2019)",
+    "show": "Soundtrack (2019)",
     "imdb_id": "tt7913450",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8476,7 +8579,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Speechless (2016)",
+    "show": "Speechless (2016)",
     "imdb_id": "tt5592146",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8492,11 +8595,11 @@
       "Season 3": 7.64
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Splitting Up Together (2018)",
+    "show": "Splitting Up Together (2018)",
     "imdb_id": "tt6492236",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8512,11 +8615,11 @@
       "Season 2": 7.26
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Star vs. the Forces of Evil (2015)",
+    "show": "Star vs. the Forces of Evil (2015)",
     "imdb_id": "tt2758770",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8537,11 +8640,11 @@
       "Season 4": 7.75
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney XD"
   },
   {
-    "dataset_title": "Strange Angel (2018)",
+    "show": "Strange Angel (2018)",
     "imdb_id": "tt7210448",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8558,11 +8661,11 @@
       "Season 2": 7.54
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS All Access"
   },
   {
-    "dataset_title": "Sunnyside (2019)",
+    "show": "Sunnyside (2019)",
     "imdb_id": "tt9165776",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8576,11 +8679,11 @@
       "Season 1": 7.5
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Swamp Thing (2019)",
+    "show": "Swamp Thing (2019)",
     "imdb_id": "tt8362852",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8596,11 +8699,11 @@
       "Season 1": 7.92
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "DC Universe"
   },
   {
-    "dataset_title": "Sweetbitter (2018)",
+    "show": "Sweetbitter (2018)",
     "imdb_id": "tt7563270",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8615,11 +8718,11 @@
       "Season 2": 7.39
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "The Amazing World of Gumball (2011)",
+    "show": "The Amazing World of Gumball (2011)",
     "imdb_id": "tt1942683",
     "isCutShort": "1",
     "hasCliffhanger": "1",
@@ -8641,11 +8744,29 @@
       "Season 6": 8.14
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "The Cool Kids (2018)",
+    "show": "The Code (2019)",
+    "imdb_id": "tt8888168",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 86136,
+    "title": "The Code",
+    "genres": [
+      "Drama"
+    ],
+    "number_of_seasons": 1,
+    "avg_ratings_per_season": {
+      "Season 1": 7.54
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "CBS"
+  },
+  {
+    "show": "The Cool Kids (2018)",
     "imdb_id": "tt7725538",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8659,11 +8780,11 @@
       "Season 1": 7.3
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Detour (2016)",
+    "show": "The Detour (2016)",
     "imdb_id": "tt4903242",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8680,11 +8801,11 @@
       "Season 4": 7.15
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TBS"
   },
   {
-    "dataset_title": "The Enemy Within (2019)",
+    "show": "The Enemy Within (2019)",
     "imdb_id": "tt8390342",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8699,11 +8820,11 @@
       "Season 1": 7.67
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "The Fix (2019)",
+    "show": "The Fix (2019)",
     "imdb_id": "tt7942774",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8719,11 +8840,11 @@
       "Season 1": 7.55
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Gifted (2017)",
+    "show": "The Gifted (2017)",
     "imdb_id": "tt4396630",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8740,11 +8861,11 @@
       "Season 2": 7.6
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The InBetween (2019)",
+    "show": "The InBetween (2019)",
     "imdb_id": "tt7861612",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8759,11 +8880,11 @@
       "Season 1": 7.69
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "The Inspectors (2015)",
+    "show": "The Inspectors (2015)",
     "imdb_id": "tt4711356",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8783,11 +8904,11 @@
       "Season 4": null
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "The Jellies! (2017)",
+    "show": "The Jellies! (2017)",
     "imdb_id": "tt6898698",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8803,11 +8924,11 @@
       "Season 2": 7.29
     },
     "age_rating": "18+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "The Kids Are Alright (2018)",
+    "show": "The Kids Are Alright (2018)",
     "imdb_id": "tt7440732",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8821,11 +8942,11 @@
       "Season 1": 7.8
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Passage (2019)",
+    "show": "The Passage (2019)",
     "imdb_id": "tt1074206",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8841,11 +8962,11 @@
       "Season 1": 7.75
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Purge (2018)",
+    "show": "The Purge (2018)",
     "imdb_id": "tt6110648",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8862,11 +8983,11 @@
       "Season 2": 7.42
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "The Red Line (2019)",
+    "show": "The Red Line (2019)",
     "imdb_id": "tt9564862",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8881,11 +9002,11 @@
       "Season 1": 7.6
     },
     "age_rating": "16",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "The Tick (2016)",
+    "show": "The Tick (2016)",
     "imdb_id": "tt5540054",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8906,7 +9027,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "The Village (2019)",
+    "show": "The Village (2019)",
     "imdb_id": "tt7866098",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8920,11 +9041,11 @@
       "Season 1": 8.63
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Those Who Can't (2016)",
+    "show": "Those Who Can't (2016)",
     "imdb_id": "tt4264096",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8940,11 +9061,11 @@
       "Season 3": 7.51
     },
     "age_rating": "NR",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "truTV"
   },
   {
-    "dataset_title": "Treadstone (2019)",
+    "show": "Treadstone (2019)",
     "imdb_id": "tt8289480",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8958,11 +9079,11 @@
       "Season 1": 7.32
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Twelve Forever (2019)",
+    "show": "Twelve Forever (2019)",
     "imdb_id": "tt8009622",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -8984,7 +9105,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "V Wars (2019)",
+    "show": "V Wars (2019)",
     "imdb_id": "tt7403736",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9003,7 +9124,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Wacky Races (2017)",
+    "show": "Wacky Races (2017)",
     "imdb_id": "tt5520388",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9021,11 +9142,11 @@
       "Season 2": null
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Boomerang"
   },
   {
-    "dataset_title": "Watchmen (2019)",
+    "show": "Watchmen (2019)",
     "imdb_id": "tt7049682",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9042,11 +9163,11 @@
       "Season 1": 8.58
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Wayne (2019)",
+    "show": "Wayne (2019)",
     "imdb_id": "tt7765404",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9066,7 +9187,7 @@
     "debut_network_or_platform": "YouTube Premium"
   },
   {
-    "dataset_title": "Whiskey Cavalier (2019)",
+    "show": "Whiskey Cavalier (2019)",
     "imdb_id": "tt7599942",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9082,11 +9203,11 @@
       "Season 1": 7.95
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Se\u00f1ora Acero: La Coyote (2014)",
+    "show": "Se\u00f1ora Acero: La Coyote (2014)",
     "imdb_id": "tt3904068",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9106,11 +9227,11 @@
       "Season 5": 5.4
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Telemundo"
   },
   {
-    "dataset_title": "Alex, Inc. (2018)",
+    "show": "Alex, Inc. (2018)",
     "imdb_id": "tt6466948",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9124,11 +9245,11 @@
       "Season 1": 6.85
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "All About the Washingtons (2018)",
+    "show": "All About the Washingtons (2018)",
     "imdb_id": "tt7661368",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9146,7 +9267,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Alone Together (2018)",
+    "show": "Alone Together (2018)",
     "imdb_id": "tt5615840",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9161,11 +9282,11 @@
       "Season 2": 6.9
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "American Woman (2018)",
+    "show": "American Woman (2018)",
     "imdb_id": "tt5910786",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9180,11 +9301,11 @@
       "Season 1": 7.67
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Paramount Network"
   },
   {
-    "dataset_title": "Angie Tribeca (2016)",
+    "show": "Angie Tribeca (2016)",
     "imdb_id": "tt3597790",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9203,11 +9324,11 @@
       "Season 4": 7.31
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TBS"
   },
   {
-    "dataset_title": "Animals (2016)",
+    "show": "Animals (2016)",
     "imdb_id": "tt4953128",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9224,11 +9345,11 @@
       "Season 3": 7.2
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Ash vs Evil Dead (2015)",
+    "show": "Ash vs Evil Dead (2015)",
     "imdb_id": "tt4189022",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9246,11 +9367,11 @@
       "Season 3": 8.36
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "STARZ"
   },
   {
-    "dataset_title": "Beyond (2017)",
+    "show": "Beyond (2017)",
     "imdb_id": "tt5174766",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9266,11 +9387,11 @@
       "Season 2": 7.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Bunsen Is a Beast (2017)",
+    "show": "Bunsen Is a Beast (2017)",
     "imdb_id": "tt6433606",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9286,11 +9407,11 @@
       "Season 1": 5.86
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Champions (2018)",
+    "show": "Champions (2018)",
     "imdb_id": "tt6470396",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9304,11 +9425,11 @@
       "Season 1": 7.19
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Code Black (2015)",
+    "show": "Code Black (2015)",
     "imdb_id": "tt4452630",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9324,11 +9445,11 @@
       "Season 3": 8.56
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Damnation (2017)",
+    "show": "Damnation (2017)",
     "imdb_id": "tt6106704",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9342,11 +9463,11 @@
       "Season 1": 8.04
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Deception (2018)",
+    "show": "Deception (2018)",
     "imdb_id": "tt6461812",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9361,11 +9482,11 @@
       "Season 1": 7.92
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Detroiters (2017)",
+    "show": "Detroiters (2017)",
     "imdb_id": "tt4779762",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9380,11 +9501,11 @@
       "Season 2": 8.06
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Comedy Central"
   },
   {
-    "dataset_title": "Dietland (2018)",
+    "show": "Dietland (2018)",
     "imdb_id": "tt5869202",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9399,11 +9520,11 @@
       "Season 1": 7.48
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "AMC"
   },
   {
-    "dataset_title": "Disjointed (2017)",
+    "show": "Disjointed (2017)",
     "imdb_id": "tt5884792",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9421,7 +9542,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Dragons: Riders of Berk (2012)",
+    "show": "Dragons: Riders of Berk (2012)",
     "imdb_id": "tt2325846",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9439,11 +9560,11 @@
       "Season 2": 7.71
     },
     "age_rating": "TV-Y7",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cartoon Network"
   },
   {
-    "dataset_title": "Dragons: Race to the Edge (2015)",
+    "show": "Dragons: Race to the Edge (2015)",
     "imdb_id": "tt4816058",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9469,7 +9590,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Falling Water (2016)",
+    "show": "Falling Water (2016)",
     "imdb_id": "tt4520992",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9486,11 +9607,11 @@
       "Season 2": 7.7
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Famous in Love (2017)",
+    "show": "Famous in Love (2017)",
     "imdb_id": "tt4578474",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9506,11 +9627,11 @@
       "Season 2": 8.29
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Freeform"
   },
   {
-    "dataset_title": "Forever (2018)",
+    "show": "Forever (2018)",
     "imdb_id": "tt7720790",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9529,7 +9650,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Ghost Wars (2017)",
+    "show": "Ghost Wars (2017)",
     "imdb_id": "tt6856484",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9545,11 +9666,11 @@
       "Season 1": 7.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Ghosted (2017)",
+    "show": "Ghosted (2017)",
     "imdb_id": "tt6053538",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9563,11 +9684,30 @@
       "Season 1": 6.99
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Hap and Leonard (2016)",
+    "show": "Great News (2017)",
+    "imdb_id": "tt4955480",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 71209,
+    "title": "Great News",
+    "genres": [
+      "Comedy"
+    ],
+    "number_of_seasons": 2,
+    "avg_ratings_per_season": {
+      "Season 1": 7.43,
+      "Season 2": 7.46
+    },
+    "age_rating": "TV-PG",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC"
+  },
+  {
+    "show": "Hap and Leonard (2016)",
     "imdb_id": "tt3729898",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9585,11 +9725,11 @@
       "Season 3": 7.97
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "SundanceTV"
   },
   {
-    "dataset_title": "Here and Now (2018)",
+    "show": "Here and Now (2018)",
     "imdb_id": "tt5923012",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9603,11 +9743,11 @@
       "Season 1": 7.58
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Hit the Floor (2013)",
+    "show": "Hit the Floor (2013)",
     "imdb_id": "tt2368645",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9624,11 +9764,11 @@
       "Season 4": 6.15
     },
     "age_rating": "14+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "VH1"
   },
   {
-    "dataset_title": "I Feel Bad (2018)",
+    "show": "I Feel Bad (2018)",
     "imdb_id": "tt7979042",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9642,11 +9782,11 @@
       "Season 1": 6.88
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "I'm Dying Up Here (2017)",
+    "show": "I'm Dying Up Here (2017)",
     "imdb_id": "tt4938700",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9662,11 +9802,11 @@
       "Season 2": 8.05
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Showtime"
   },
   {
-    "dataset_title": "Imposters (2017)",
+    "show": "Imposters (2017)",
     "imdb_id": "tt5212822",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9684,11 +9824,11 @@
       "Season 2": 7.92
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Bravo"
   },
   {
-    "dataset_title": "Iron Fist (2017)",
+    "show": "Iron Fist (2017)",
     "imdb_id": "tt3322310",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9709,7 +9849,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Kevin (Probably) Saves the World (2017)",
+    "show": "Kevin (Probably) Saves the World (2017)",
     "imdb_id": "tt6474174",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9725,11 +9865,11 @@
       "Season 1": 8.31
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Kevin Can Wait (2016)",
+    "show": "Kevin Can Wait (2016)",
     "imdb_id": "tt5462720",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9744,11 +9884,11 @@
       "Season 2": 6.32
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "LA to Vegas (2018)",
+    "show": "LA to Vegas (2018)",
     "imdb_id": "tt6484002",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9762,11 +9902,11 @@
       "Season 1": 7.35
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Life Sentence (2018)",
+    "show": "Life Sentence (2018)",
     "imdb_id": "tt6088922",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9781,11 +9921,11 @@
       "Season 1": 7.73
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Living Biblically (2018)",
+    "show": "Living Biblically (2018)",
     "imdb_id": "tt1048176",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9799,11 +9939,11 @@
       "Season 1": 5.87
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Love Is (2018)",
+    "show": "Love Is (2018)",
     "imdb_id": "tt7395944",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9817,11 +9957,11 @@
       "Season 1": 9.27
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "OWN"
   },
   {
-    "dataset_title": "Luke Cage (2016)",
+    "show": "Luke Cage (2016)",
     "imdb_id": "tt3322314",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9842,7 +9982,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Marlon (2017)",
+    "show": "Marlon (2017)",
     "imdb_id": "tt5720168",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9858,11 +9998,11 @@
       "Season 2": 7.27
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Me, Myself & I (2017)",
+    "show": "Me, Myself & I (2017)",
     "imdb_id": "tt6477194",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9876,11 +10016,11 @@
       "Season 1": 7.55
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Midnight, Texas (2017)",
+    "show": "Midnight, Texas (2017)",
     "imdb_id": "tt5464086",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9896,11 +10036,11 @@
       "Season 2": 7.99
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Miles from Tomorrowland / Mission Force One (2015)",
+    "show": "Miles from Tomorrowland / Mission Force One (2015)",
     "imdb_id": "tt3098856",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9919,11 +10059,11 @@
       "Season 3": 7.54
     },
     "age_rating": "TV-Y",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Disney Junior"
   },
   {
-    "dataset_title": "Mozart in the Jungle (2014)",
+    "show": "Mozart in the Jungle (2014)",
     "imdb_id": "tt3502172",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9945,7 +10085,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Murphy Brown (1988)",
+    "show": "Murphy Brown (1988)",
     "imdb_id": "tt0094514",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9968,11 +10108,11 @@
       "Season 10": 6.9
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Mi familia perfecta (2018)",
+    "show": "Mi familia perfecta (2018)",
     "imdb_id": "tt7885292",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -9984,11 +10124,11 @@
       "Season 1": 9.6
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Telemundo"
   },
   {
-    "dataset_title": "Nicky, Ricky, Dicky & Dawn (2014)",
+    "show": "Nicky, Ricky, Dicky & Dawn (2014)",
     "imdb_id": "tt3596176",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10007,11 +10147,11 @@
       "Season 4": 7.24
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Nightflyers (2018)",
+    "show": "Nightflyers (2018)",
     "imdb_id": "tt6903284",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10025,11 +10165,11 @@
       "Season 1": 6.72
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Syfy"
   },
   {
-    "dataset_title": "Nobodies (2017)",
+    "show": "Nobodies (2017)",
     "imdb_id": "tt4925366",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10044,11 +10184,11 @@
       "Season 2": 7.72
     },
     "age_rating": "18+",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TV Land"
   },
   {
-    "dataset_title": "One Dollar (2018)",
+    "show": "One Dollar (2018)",
     "imdb_id": "tt7230898",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10063,11 +10203,11 @@
       "Season 1": 7.93
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS All Access"
   },
   {
-    "dataset_title": "Outcast (2016)",
+    "show": "Outcast (2016)",
     "imdb_id": "tt4229954",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10084,11 +10224,11 @@
       "Season 2": 7.6
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Cinemax"
   },
   {
-    "dataset_title": "Patriot (2015)",
+    "show": "Patriot (2015)",
     "imdb_id": "tt4687882",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10108,7 +10248,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "Reverie (2018)",
+    "show": "Reverie (2018)",
     "imdb_id": "tt6461746",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10123,11 +10263,11 @@
       "Season 1": 7.51
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Rise (2018)",
+    "show": "Rise (2018)",
     "imdb_id": "tt6487416",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10141,11 +10281,11 @@
       "Season 1": 7.75
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Roseanne (1988)",
+    "show": "Roseanne (1988)",
     "imdb_id": "tt0094540",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10168,11 +10308,11 @@
       "Season 10": 7.54
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Salvation (2017)",
+    "show": "Salvation (2017)",
     "imdb_id": "tt6170874",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10188,11 +10328,11 @@
       "Season 2": 7.46
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "School of Rock (2016)",
+    "show": "School of Rock (2016)",
     "imdb_id": "tt4129004",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10209,11 +10349,11 @@
       "Season 3": 8.34
     },
     "age_rating": "TV-G",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Nickelodeon"
   },
   {
-    "dataset_title": "Scorpion (2014)",
+    "show": "Scorpion (2014)",
     "imdb_id": "tt3514324",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10232,11 +10372,11 @@
       "Season 4": 7.4
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Seven Seconds (2018)",
+    "show": "Seven Seconds (2018)",
     "imdb_id": "tt6297682",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10255,7 +10395,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "Shooter (2016)",
+    "show": "Shooter (2016)",
     "imdb_id": "tt4181172",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10273,11 +10413,11 @@
       "Season 3": 7.58
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "USA Network"
   },
   {
-    "dataset_title": "Six (2017)",
+    "show": "Six (2017)",
     "imdb_id": "tt5541338",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10295,11 +10435,11 @@
       "Season 2": 7.5
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "History"
   },
   {
-    "dataset_title": "Stan Against Evil (2016)",
+    "show": "Stan Against Evil (2016)",
     "imdb_id": "tt5722214",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10316,11 +10456,11 @@
       "Season 3": 7.39
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "IFC"
   },
   {
-    "dataset_title": "Superior Donuts (2017)",
+    "show": "Superior Donuts (2017)",
     "imdb_id": "tt5462364",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10335,11 +10475,11 @@
       "Season 2": 7.36
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Take Two (2018)",
+    "show": "Take Two (2018)",
     "imdb_id": "tt5612866",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10355,11 +10495,33 @@
       "Season 1": 8.04
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "Ten Days in the Valley (2017)",
+    "show": "Taken (2017)",
+    "imdb_id": "tt5052460",
+    "isCutShort": "1",
+    "hasCliffhanger": "-1",
+    "tmdb_id": 68006,
+    "title": "Taken",
+    "genres": [
+      "Action & Adventure",
+      "Crime",
+      "Drama",
+      "Comedy"
+    ],
+    "number_of_seasons": 2,
+    "avg_ratings_per_season": {
+      "Season 1": 7.3,
+      "Season 2": 7.48
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC"
+  },
+  {
+    "show": "Ten Days in the Valley (2017)",
     "imdb_id": "tt6461706",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10374,11 +10536,11 @@
       "Season 1": 6.87
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Arrangement (2017)",
+    "show": "The Arrangement (2017)",
     "imdb_id": "tt4941288",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10393,11 +10555,11 @@
       "Season 2": 8.11
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "E!"
   },
   {
-    "dataset_title": "The Brave (2017)",
+    "show": "The Brave (2017)",
     "imdb_id": "tt6461736",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10411,11 +10573,11 @@
       "Season 1": 8.31
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "The Crossing (2018)",
+    "show": "The Crossing (2018)",
     "imdb_id": "tt6461824",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10430,11 +10592,11 @@
       "Season 1": 7.57
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "ABC"
   },
   {
-    "dataset_title": "The Dangerous Book for Boys (2018)",
+    "show": "The Dangerous Book for Boys (2018)",
     "imdb_id": "tt1082583",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10454,7 +10616,7 @@
     "debut_network_or_platform": "Prime Video"
   },
   {
-    "dataset_title": "The First (2018)",
+    "show": "The First (2018)",
     "imdb_id": "tt7412482",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10473,7 +10635,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "The Good Cop (2018)",
+    "show": "The Good Cop (2018)",
     "imdb_id": "tt7183074",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10492,7 +10654,7 @@
     "debut_network_or_platform": "Netflix"
   },
   {
-    "dataset_title": "The Librarians (2014)",
+    "show": "The Librarians (2014)",
     "imdb_id": "tt3663490",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10511,11 +10673,11 @@
       "Season 4": 7.83
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TNT"
   },
   {
-    "dataset_title": "The Mick (2017)",
+    "show": "The Mick (2017)",
     "imdb_id": "tt5638056",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10530,11 +10692,11 @@
       "Season 2": 7.72
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "The Path (2016)",
+    "show": "The Path (2016)",
     "imdb_id": "tt4789576",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10554,7 +10716,7 @@
     "debut_network_or_platform": "Hulu"
   },
   {
-    "dataset_title": "The Quad (2017)",
+    "show": "The Quad (2017)",
     "imdb_id": "tt5651762",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10569,11 +10731,11 @@
       "Season 2": 6.4
     },
     "age_rating": null,
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "BET"
   },
   {
-    "dataset_title": "The Royals (2015)",
+    "show": "The Royals (2015)",
     "imdb_id": "tt3597912",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10590,11 +10752,11 @@
       "Season 4": 8.17
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "E!"
   },
   {
-    "dataset_title": "The Venture Bros. (2003)",
+    "show": "The Venture Bros. (2003)",
     "imdb_id": "tt0417373",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10617,11 +10779,11 @@
       "Season 7": 8.71
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Adult Swim"
   },
   {
-    "dataset_title": "Trial & Error (2017)",
+    "show": "Trial & Error (2017)",
     "imdb_id": "tt5511512",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10636,11 +10798,11 @@
       "Season 2": 8.17
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "NBC"
   },
   {
-    "dataset_title": "Unreal (2015)",
+    "show": "Unreal (2015)",
     "imdb_id": "tt3314218",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10658,11 +10820,11 @@
       "Season 4": 7.46
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "Lifetime"
   },
   {
-    "dataset_title": "Us & Them (2018)",
+    "show": "Us & Them (2018)",
     "imdb_id": "tt2709698",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10676,11 +10838,11 @@
       "Season 1": 6.48
     },
     "age_rating": "NR",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "FOX"
   },
   {
-    "dataset_title": "Valor (2017)",
+    "show": "Valor (2017)",
     "imdb_id": "tt6503244",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10694,11 +10856,11 @@
       "Season 1": 6.98
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "The CW"
   },
   {
-    "dataset_title": "Wisdom of the Crowd (2017)",
+    "show": "Wisdom of the Crowd (2017)",
     "imdb_id": "tt6522758",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10713,11 +10875,11 @@
       "Season 1": 7.68
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "CBS"
   },
   {
-    "dataset_title": "Wrecked (2016)",
+    "show": "Wrecked (2016)",
     "imdb_id": "tt4168956",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10735,11 +10897,11 @@
       "Season 3": 7.85
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "TBS"
   },
   {
-    "dataset_title": "The Nevers (2021)",
+    "show": "The Nevers (2021)",
     "imdb_id": "tt8697870",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10754,11 +10916,11 @@
       "Season 1": 7.62
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "HBO"
   },
   {
-    "dataset_title": "Detective McLean / Ties That Bind (2015)",
+    "show": "Detective McLean / Ties That Bind (2015)",
     "imdb_id": "tt4671682",
     "isCutShort": "1",
     "hasCliffhanger": "0",
@@ -10773,7 +10935,7 @@
       "Season 1": 8.04
     },
     "age_rating": "TV-PG",
-    "distribution_type": "Broadcast / Cable",
+    "distribution_type": "Broadcast",
     "debut_network_or_platform": "UP TV"
   }
 ]
