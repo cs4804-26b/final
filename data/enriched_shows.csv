@@ -29,7 +29,7 @@ Deadwood (2004),tt0348914,0,1,1406,Deadwood,"Western, Crime, Drama",3,"{""Season
 ALF (1986),tt0090390,0,1,4658,ALF,"Comedy, Family, Sci-Fi & Fantasy",4,"{""Season 1"": 7.41, ""Season 2"": 7.63, ""Season 3"": 7.32, ""Season 4"": 7.29}",TV-G,Broadcast,NBC
 Invasion (2005),tt0460651,1,1,2940,Invasion,"Sci-Fi & Fantasy, Mystery, Drama",1,"{""Season 1"": 7.3}",TV-MA,Broadcast,ABC
 The Family (2016),tt4428038,1,1,62814,The Family,"Drama, Mystery",1,"{""Season 1"": 8.17}",TV-14,Broadcast,ABC
-No Tomorrow (2016),tt5595688,1,1,67134,No Tomorrow,Comedy,1,"{""Season 1"": 7.65}",,Broadcast,The CW
+No Tomorrow (2016),tt5595688,1,1,67134,No Tomorrow,Comedy,1,"{""Season 1"": 7.65}",TV-PG,Broadcast,The CW
 Bored to Death (2009),tt1255913,1,1,31078,Bored to Death,"Comedy, Crime, Mystery, Drama",3,"{""Season 1"": 7.39, ""Season 2"": 7.62, ""Season 3"": 7.54}",TV-MA,Broadcast,HBO
 Soap (1977),tt0075584,1,1,3295,Soap,"Comedy, Soap, Drama",4,"{""Season 1"": 7.79, ""Season 2"": 7.95, ""Season 3"": 7.91, ""Season 4"": 7.64}",TV-PG,Broadcast,ABC
 Dallas (1978),tt0077000,0,1,40,Dallas,"Soap, Drama, Family",14,"{""Season 1"": 7.66, ""Season 2"": 7.54, ""Season 3"": 7.7, ""Season 4"": 7.65, ""Season 5"": 7.66, ""Season 6"": 7.79, ""Season 7"": 7.7, ""Season 8"": 7.57, ""Season 9"": 7.65, ""Season 10"": 7.51, ""Season 11"": 7.26, ""Season 12"": 7.34, ""Season 13"": 7.07, ""Season 14"": 6.96}",TV-14,Broadcast,CBS
@@ -61,7 +61,7 @@ Clone High (2002),tt0305011,1,1,2342,Clone High,"Animation, Comedy",1,"{""Season
 Terra Nova (2011),tt1641349,1,1,32754,Terra Nova,"Sci-Fi & Fantasy, Mystery, Action & Adventure",1,"{""Season 1"": 7.22}",TV-14,Broadcast,FOX
 Friday the 13th: The Series (1987),tt1641349,1,1,32754,Terra Nova,"Sci-Fi & Fantasy, Mystery, Action & Adventure",1,"{""Season 1"": 7.22}",TV-14,Broadcast,FOX
 Forever Knight (1992),tt0103417,1,1,3743,Forever Knight,"Drama, Mystery, Sci-Fi & Fantasy, Crime",3,"{""Season 1"": 7.85, ""Season 2"": 8.2, ""Season 3"": 7.91}",14,Broadcast,CBS
-VR.5 (1995),tt0112209,1,1,1956,VR.5,"Action & Adventure, Sci-Fi & Fantasy",1,"{""Season 1"": 7.52}",,Broadcast,FOX
+VR.5 (1995),tt0112209,1,1,1956,VR.5,"Action & Adventure, Sci-Fi & Fantasy",1,"{""Season 1"": 7.52}",NR,Broadcast,FOX
 Space: Above and Beyond (1995),tt0112173,1,1,3534,Space: Above and Beyond,"Sci-Fi & Fantasy, Action & Adventure, Drama",1,"{""Season 1"": 7.62}",12,Broadcast,FOX
 NewsRadio (1995),tt0112095,1,1,3968,NewsRadio,Comedy,5,"{""Season 1"": 7.84, ""Season 2"": 7.81, ""Season 3"": 7.88, ""Season 4"": 7.78, ""Season 5"": 6.85}",TV-PG,Broadcast,NBC
 Dark Angel (2000),tt0204993,1,1,2407,Dark Angel,"Action & Adventure, Drama",2,"{""Season 1"": 7.53, ""Season 2"": 7.51}",TV-14,Broadcast,FOX
@@ -113,7 +113,7 @@ Star Trek: Enterprise (2001),tt0244365,1,0,314,Star Trek: Enterprise,"Sci-Fi & F
 Archive 81 (2022),tt13365348,1,1,112314,Archive 81,"Drama, Mystery, Sci-Fi & Fantasy",1,"{""Season 1"": 7.49}",TV-MA,Direct to streaming,Netflix
 Almost Human (2013),tt2654580,1,0,51019,Almost Human,"Drama, Crime, Sci-Fi & Fantasy, Action & Adventure",1,"{""Season 1"": 7.95}",TV-14,Broadcast,FOX
 Final Space (2018),tt2654580,1,1,51019,Almost Human,"Drama, Crime, Sci-Fi & Fantasy, Action & Adventure",1,"{""Season 1"": 7.95}",TV-14,Broadcast,FOX
-The Booth at the End (2011),tt1554369,1,1,44220,The Booth at the End,Drama,2,"{""Season 1"": 7.84, ""Season 2"": 7.76}",,Broadcast,Citytv
+The Booth at the End (2011),tt1554369,1,1,44220,The Booth at the End,Drama,2,"{""Season 1"": 7.84, ""Season 2"": 7.76}",NR,Broadcast,Citytv
 Dead End: Paranormal Park (2022),tt12642764,1,1,158139,Dead End: Paranormal Park,"Animation, Kids",2,"{""Season 1"": 7.37, ""Season 2"": 6.96}",TV-Y7,Direct to streaming,Netflix
 Jessica Jones (2015),tt2357547,1,0,38472,Marvel's Jessica Jones,"Sci-Fi & Fantasy, Drama",3,"{""Season 1"": 8.29, ""Season 2"": 7.65, ""Season 3"": 7.65}",TV-MA,Direct to streaming,Netflix
 Daredevil (2015),tt3322312,1,0,61889,Marvel's Daredevil,"Crime, Drama, Action & Adventure",3,"{""Season 1"": 8.71, ""Season 2"": 8.85, ""Season 3"": 8.94}",TV-MA,Direct to streaming,Netflix
@@ -141,7 +141,7 @@ American Gigolo (2022),tt4257262,1,-1,127585,American Gigolo,"Drama, Crime",1,"{
 As We See It (2022),tt12530128,1,-1,139397,As We See It,"Comedy, Drama",1,"{""Season 1"": 7.97}",TV-MA,Direct to streaming,Prime Video
 Astrid & Lilly Save the World (2022),tt15469890,1,-1,153269,Astrid & Lilly Save the World,"Comedy, Mystery, Sci-Fi & Fantasy, Drama",1,"{""Season 1"": 8.57}",13+,Broadcast,Syfy
 B Positive (2020),tt11839500,1,-1,104714,B Positive,Comedy,2,"{""Season 1"": 7.39, ""Season 2"": 8.06}",TV-14,Broadcast,CBS
-Back on the Record with Bob Costas (2021),tt14544786,1,-1,124207,Back on the Record with Bob Costas,Talk,2,"{""Season 1"": 6.67, ""Season 2"": null}",TV-14,Broadcast,HBO
+Back on the Record with Bob Costas (2021),tt14544786,1,-1,124207,Back on the Record with Bob Costas,Talk,2,"{""Season 1"": 6.67, ""Season 2"": 6.5}",TV-14,Broadcast,HBO
 Batwoman (2019),tt8712204,1,-1,89247,Batwoman,"Sci-Fi & Fantasy, Action & Adventure",3,"{""Season 1"": 6.27, ""Season 2"": 6.14, ""Season 3"": 6.55}",TV-14,Broadcast,The CW
 Becoming Elizabeth (2022),tt11444366,1,-1,198085,Becoming Elizabeth,Drama,1,"{""Season 1"": 7.44}",TV-MA,Broadcast,STARZ
 Big Shot (2021),tt11238096,1,-1,96716,Big Shot,"Family, Drama, Comedy",2,"{""Season 1"": 7.95, ""Season 2"": 7.91}",TV-PG,Direct to streaming,Disney+
@@ -163,14 +163,14 @@ Flatbush Misdemeanors (2021),tt13266618,1,-1,111500,Flatbush Misdemeanors,"Drama
 Gentleman Jack (2019),tt7211618,1,0,86163,Gentleman Jack,Drama,2,"{""Season 1"": 8.64, ""Season 2"": 8.1}",TV-MA,Broadcast,BBC One
 Good Sam (2022),tt11055882,1,-1,125952,Good Sam,Drama,1,"{""Season 1"": 7.42}",TV-14,Broadcast,CBS
 Gordita Chronicles (2022),tt11987198,1,-1,155775,Gordita Chronicles,"Comedy, Family",1,"{""Season 1"": 8.63}",TV-PG,Direct to streaming,HBO Max
-How We Roll (2022),tt14465950,1,-1,156915,How We Roll,Comedy,1,"{""Season 1"": 7.57}",,Broadcast,CBS
+How We Roll (2022),tt14465950,1,-1,156915,How We Roll,Comedy,1,"{""Season 1"": 7.57}",TV-PG,Broadcast,CBS
 In the Dark (2019),tt7772602,1,-1,85727,In the Dark,"Drama, Comedy",4,"{""Season 1"": 7.86, ""Season 2"": 7.9, ""Season 3"": 7.58, ""Season 4"": 7.72}",TV-14,Broadcast,The CW
 Kenan (2021),tt10312854,1,-1,116609,Kenan,"Comedy, Family",2,"{""Season 1"": 6.97, ""Season 2"": 7.13}",TV-PG,Broadcast,NBC
 Kindred (2022),tt14376190,1,-1,138561,Kindred,"Drama, Sci-Fi & Fantasy",1,"{""Season 1"": 7.6}",TV-MA,Direct to streaming,Hulu
 Legacies (2018),tt8103070,1,-1,79460,Legacies,"Sci-Fi & Fantasy, Drama",4,"{""Season 1"": 8.19, ""Season 2"": 8.04, ""Season 3"": 7.38, ""Season 4"": 8.03}",TV-14,Broadcast,The CW
 Legends of Tomorrow (2016),tt4532368,1,-1,62643,DC's Legends of Tomorrow,"Action & Adventure, Sci-Fi & Fantasy, Drama",7,"{""Season 1"": 7.85, ""Season 2"": 8.09, ""Season 3"": 8.06, ""Season 4"": 7.77, ""Season 5"": 7.96, ""Season 6"": 7.44, ""Season 7"": 7.72}",TV-14,Broadcast,The CW
 Let the Right One In (2022),tt14367168,1,-1,136735,Let the Right One In,"Drama, Sci-Fi & Fantasy",1,"{""Season 1"": 7.77}",TV-MA,Broadcast,Showtime
-Little Ellen (2021),tt10473710,1,-1,131478,Little Ellen,"Animation, Kids",2,"{""Season 1"": 5.8, ""Season 2"": null}",TV-Y,Direct to streaming,HBO Max
+Little Ellen (2021),tt10473710,1,-1,131478,Little Ellen,"Animation, Kids",2,"{""Season 1"": 5.8, ""Season 2"": 1.8}",TV-Y,Direct to streaming,HBO Max
 Long Slow Exhale (2022),tt14391474,1,-1,196603,Long Slow Exhale,Drama,1,"{""Season 1"": 7.27}",14,Broadcast,Spectrum
 Los Espookys (2019),tt7721046,1,-1,87107,Los Espookys,"Comedy, Drama, Family",2,"{""Season 1"": 7.62, ""Season 2"": 7.93}",TV-MA,Broadcast,HBO
 Made for Love (2021),tt7808566,1,-1,90970,Made for Love,"Sci-Fi & Fantasy, Drama, Comedy",2,"{""Season 1"": 7.3, ""Season 2"": 7.59}",TV-MA,Direct to streaming,HBO Max
@@ -200,12 +200,12 @@ Resident Evil (2022),tt9660182,1,-1,108296,Resident Evil,"Drama, Sci-Fi & Fantas
 Rutherford Falls (2021),tt11058054,1,-1,93748,Rutherford Falls,Comedy,2,"{""Season 1"": 7.55, ""Season 2"": 7.92}",15,Direct to streaming,Peacock
 Shantaram (2022),tt0429087,1,-1,95341,Shantaram,"Crime, Drama, Action & Adventure",1,"{""Season 1"": 7.7}",TV-MA,Broadcast,Apple TV
 Side Hustle (2020),tt11853378,1,-1,112489,Side Hustle,Comedy,2,"{""Season 1"": 8.25, ""Season 2"": 8.14}",TV-G,Broadcast,Nickelodeon
-Snake in the Grass (2022),tt20228422,1,-1,206427,Snake in the Grass,Reality,1,"{""Season 1"": 7.58}",,Broadcast,USA Network
+Snake in the Grass (2022),tt20228422,1,-1,206427,Snake in the Grass,Reality,1,"{""Season 1"": 7.58}",TV-14,Broadcast,USA Network
 South Side (2019),tt9272514,1,-1,91502,South Side,Comedy,3,"{""Season 1"": 7.91, ""Season 2"": 8.09, ""Season 3"": 8.06}",TV-MA,Broadcast,Comedy Central
 Space Force (2020),tt9612516,1,-1,85922,Space Force,"Comedy, Drama",2,"{""Season 1"": 7.04, ""Season 2"": 6.9}",TV-MA,Direct to streaming,Netflix
 Stargirl (2020),tt8722888,1,-1,80986,DC's Stargirl,"Sci-Fi & Fantasy, Action & Adventure, Drama",3,"{""Season 1"": 8.0, ""Season 2"": 7.66, ""Season 3"": 7.52}",TV-14,Broadcast,The CW
 Step Up: High Water (2018),tt7369974,1,-1,75379,Step Up,Drama,3,"{""Season 1"": 8.33, ""Season 2"": 7.93, ""Season 3"": 7.38}",TV-14,Broadcast,STARZ
-The Casagrandes (2019),tt9165462,1,-1,93260,The Casagrandes,"Animation, Kids, Comedy, Family",4,"{""Season 1"": 6.5, ""Season 2"": 5.71, ""Season 3"": 7.07, ""Season 4"": null}",TV-Y7,Broadcast,Nickelodeon
+The Casagrandes (2019),tt9165462,1,-1,93260,The Casagrandes,"Animation, Kids, Comedy, Family",3,"{""Season 1"": 6.5, ""Season 2"": 5.71, ""Season 3"": 7.07}",TV-Y7,Broadcast,Nickelodeon
 The Endgame (2022),tt14507354,1,-1,134375,The Endgame,"Crime, Drama",1,"{""Season 1"": 7.5}",TV-14,Broadcast,NBC
 The Fairly OddParents: Fairly Odder (2022),tt15057532,1,-1,129565,The Fairly OddParents: Fairly Odder,"Comedy, Kids",1,"{""Season 1"": 5.58}",TV-G,Direct to streaming,Paramount+
 The First Lady (2022),tt13223570,1,-1,99070,The First Lady,"Drama, Family",1,"{""Season 1"": 7.8}",TV-MA,Broadcast,Showtime
@@ -228,7 +228,7 @@ Woke (2020),tt9223870,1,-1,105848,Woke,Comedy,2,"{""Season 1"": 7.38, ""Season 2
 Yabba Dabba Dinosaurs (2021),tt8456280,1,-1,109086,Yabba-Dabba Dinosaurs,"Animation, Kids, Comedy, Family",1,"{""Season 1"": 7.5}",TV-Y7,Broadcast,Boomerang
 Young Justice (2010),tt1641384,1,-1,33217,Young Justice,"Animation, Sci-Fi & Fantasy, Action & Adventure",4,"{""Season 1"": 8.8, ""Season 2"": 9.0, ""Season 3"": 8.7, ""Season 4"": 8.57}",TV-14,Broadcast,Cartoon Network
 V (2009),tt1307824,1,1,21494,V,"Sci-Fi & Fantasy, Drama",2,"{""Season 1"": 7.38, ""Season 2"": 7.3}",TV-14,Broadcast,ABC
-Human Giant (2007),tt0876298,1,0,4714,Human Giant,Comedy,2,"{""Season 1"": 7.97, ""Season 2"": 7.87}",,Broadcast,MTV
+Human Giant (2007),tt0876298,1,0,4714,Human Giant,Comedy,2,"{""Season 1"": 7.97, ""Season 2"": 7.87}",TV-14,Broadcast,MTV
 Parks and Recreation (2009),tt1266020,0,0,8592,Parks and Recreation,Comedy,7,"{""Season 1"": 7.15, ""Season 2"": 7.95, ""Season 3"": 8.38, ""Season 4"": 8.16, ""Season 5"": 8.05, ""Season 6"": 7.97, ""Season 7"": 8.24}",TV-14,Broadcast,NBC
 Jericho (2009),tt0805663,1,1,365,Jericho,"Action & Adventure, Drama, Mystery, Western",2,"{""Season 1"": 7.7, ""Season 2"": 8.09}",TV-14,Broadcast,CBS
 Teen Titans (2003),tt0343314,1,1,604,Teen Titans,"Animation, Action & Adventure, Sci-Fi & Fantasy",5,"{""Season 1"": 7.93, ""Season 2"": 8.04, ""Season 3"": 7.89, ""Season 4"": 8.25, ""Season 5"": 8.07}",TV-Y7,Broadcast,The WB
@@ -237,7 +237,7 @@ The Blacklist: Redemption (2017),tt5592230,1,1,68018,The Blacklist: Redemption,"
 Drive (2007),tt0770521,1,-1,2034,Drive,"Action & Adventure, Drama",1,"{""Season 1"": 7.04}",TV-14,Broadcast,FOX
 The Owl House (2020),tt8050756,1,0,92685,The Owl House,"Animation, Action & Adventure, Comedy, Sci-Fi & Fantasy, Family",3,"{""Season 1"": 8.1, ""Season 2"": 8.9, ""Season 3"": 9.23}",TV-Y7,Broadcast,Disney Channel
 Travelers (2016),tt5651844,1,0,67683,Travelers,"Drama, Sci-Fi & Fantasy",3,"{""Season 1"": 7.93, ""Season 2"": 8.02, ""Season 3"": 8.37}",TV-MA,Broadcast,Showcase
-Twin Peaks (1990),tt0098936,1,0,1920,Twin Peaks,"Drama, Mystery",3,"{""Season 1"": 8.51, ""Season 2"": 8.08, ""Season 3"": null}",TV-MA,Broadcast,ABC
+Twin Peaks (1990),tt0098936,1,0,1920,Twin Peaks,"Drama, Mystery",2,"{""Season 1"": 8.51, ""Season 2"": 8.08}",TV-MA,Broadcast,ABC
 The Dark Crystal: Age of Resistance (2019),tt6905542,1,-1,71809,The Dark Crystal: Age of Resistance,"Sci-Fi & Fantasy, Action & Adventure, Family",1,"{""Season 1"": 8.51}",TV-PG,Direct to streaming,Netflix
 Tron: Uprising (2012),tt1812523,1,1,34356,TRON: Uprising,"Animation, Drama, Action & Adventure, Sci-Fi & Fantasy, Family",1,"{""Season 1"": 8.03}",TV-Y7,Broadcast,Disney XD
 Altered Carbon (2018),tt2261227,1,1,68421,Altered Carbon,"Sci-Fi & Fantasy, Drama",2,"{""Season 1"": 8.14, ""Season 2"": 6.56}",TV-MA,Direct to streaming,Netflix
@@ -250,13 +250,13 @@ The Life & Times of Tim (2008),tt0950701,1,0,5921,The Life & Times of Tim,"Anima
 The Magicians (2015),tt4254242,1,0,64432,The Magicians,"Drama, Sci-Fi & Fantasy",5,"{""Season 1"": 7.83, ""Season 2"": 7.95, ""Season 3"": 8.47, ""Season 4"": 8.17, ""Season 5"": 7.93}",TV-14,Broadcast,Syfy
 Smith (2006),tt0805667,1,1,1814,Smith,"Drama, Action & Adventure",1,"{""Season 1"": 7.61}",TV-14,Broadcast,CBS
 Sneaky Pete (2015),tt5011816,1,0,64199,Sneaky Pete,"Drama, Crime",3,"{""Season 1"": 8.21, ""Season 2"": 8.26, ""Season 3"": 7.78}",TV-MA,Direct to streaming,Prime Video
-My Own Worst Enemy (2008),tt1217239,1,1,5909,My Own Worst Enemy,Drama,1,"{""Season 1"": 7.57}",,Broadcast,NBC
-Lazor Wulf (2019),tt10133864,1,-1,88477,Lazor Wulf,"Animation, Comedy",2,"{""Season 1"": 7.27, ""Season 2"": null}",,Broadcast,Adult Swim
+My Own Worst Enemy (2008),tt1217239,1,1,5909,My Own Worst Enemy,Drama,1,"{""Season 1"": 7.57}",NR,Broadcast,NBC
+Lazor Wulf (2019),tt10133864,1,-1,88477,Lazor Wulf,"Animation, Comedy",2,"{""Season 1"": 7.27, ""Season 2"": 5.4}",TV-MA,Broadcast,Adult Swim
 American Gods (2015),tt1898069,1,-1,46639,American Gods,"Drama, Mystery, Sci-Fi & Fantasy",3,"{""Season 1"": 7.94, ""Season 2"": 7.31, ""Season 3"": 7.23}",TV-MA,Broadcast,STARZ
 American Housewife (2016),tt5396394,1,-1,67117,American Housewife,Comedy,5,"{""Season 1"": 7.57, ""Season 2"": 7.81, ""Season 3"": 7.63, ""Season 4"": 7.75, ""Season 5"": 7.19}",TV-PG,Broadcast,ABC
 Another Life (2019),tt8369840,1,-1,79130,Another Life,"Sci-Fi & Fantasy, Drama",2,"{""Season 1"": 6.16, ""Season 2"": 7.06}",TV-MA,Direct to streaming,Netflix
 Betty (2020),tt10814438,1,-1,95170,Betty,"Comedy, Drama",2,"{""Season 1"": 7.93, ""Season 2"": 7.7}",TV-MA,Broadcast,HBO
-Bigger (2019),tt10525048,1,-1,93516,Bigger,"Comedy, Drama",2,"{""Season 1"": 7.42, ""Season 2"": null}",TV-MA,Broadcast,BET+
+Bigger (2019),tt10525048,1,-1,93516,Bigger,"Comedy, Drama",1,"{""Season 1"": 7.42}",TV-MA,Broadcast,BET+
 Black Monday (2019),tt7406334,1,-1,80230,Black Monday,"Comedy, Crime",3,"{""Season 1"": 7.42, ""Season 2"": 7.42, ""Season 3"": 7.33}",TV-MA,Broadcast,Showtime
 Bless the Harts (2019),tt9068332,1,-1,82653,Bless the Harts,"Comedy, Animation",2,"{""Season 1"": 6.85, ""Season 2"": 7.17}",TV-14,Broadcast,FOX
 Bonding (2019),tt7718088,1,-1,88512,Bonding,"Drama, Comedy",2,"{""Season 1"": 7.17, ""Season 2"": 6.83}",TV-MA,Direct to streaming,Netflix
@@ -267,9 +267,9 @@ Crossing Swords (2020),tt8777690,1,-1,104127,Crossing Swords,"Comedy, Animation"
 Dad Stop Embarrassing Me! (2021),tt13018090,1,-1,119122,Dad Stop Embarrassing Me!,Comedy,1,"{""Season 1"": 6.1}",TV-14,Direct to streaming,Netflix
 DC Super Hero Girls (2019),tt5582302,1,-1,64365,DC Super Hero Girls,"Animation, Family",5,"{""Season 1"": 7.24, ""Season 2"": 7.3, ""Season 3"": 6.75, ""Season 4"": 7.08, ""Season 5"": 6.87}",6,Direct to streaming,YouTube
 Debris (2021),tt11640020,1,-1,106159,Debris,"Sci-Fi & Fantasy, Drama",1,"{""Season 1"": 7.5}",TV-14,Broadcast,NBC
-Delilah (2021),tt12979412,1,-1,120447,Delilah,Drama,1,"{""Season 1"": 6.9}",,Broadcast,OWN
+Delilah (2021),tt12979412,1,-1,120447,Delilah,Drama,1,"{""Season 1"": 6.9}",TV-14,Broadcast,OWN
 Diary of a Future President (2020),tt9695266,1,-1,94761,Diary of a Future President,"Comedy, Kids",2,"{""Season 1"": 6.85, ""Season 2"": 8.07}",TV-PG,Direct to streaming,Disney+
-Esme & Roy (2018),tt7167690,1,-1,81190,Esme & Roy,"Kids, Animation",2,"{""Season 1"": null, ""Season 2"": null}",TV-Y,Broadcast,Treehouse TV
+Esme & Roy (2018),tt7167690,1,-1,81190,Esme & Roy,"Kids, Animation",2,"{""Season 1"": 7.9, ""Season 2"": 7.9}",TV-Y,Broadcast,Treehouse TV
 Everything's Gonna Be Okay (2020),tt8680006,1,-1,91980,Everything's Gonna Be Okay,Comedy,2,"{""Season 1"": 7.61, ""Season 2"": 7.64}",12,Broadcast,Freeform
 For Life (2020),tt10327830,1,-1,92053,For Life,"Crime, Drama",2,"{""Season 1"": 7.88, ""Season 2"": 7.55}",TV-14,Broadcast,ABC
 Gabby Duran & the Unsittables (2019),tt8792866,1,-1,87282,Gabby Duran and the Unsittables,"Comedy, Sci-Fi & Fantasy, Family",2,"{""Season 1"": 6.87, ""Season 2"": 8.56}",TV-Y7,Broadcast,Disney Channel
@@ -294,7 +294,7 @@ Saved by the Bell (2020),tt11032396,1,-1,93825,Saved by the Bell,Comedy,2,"{""Se
 The Baby-Sitters Club (2020),tt8690518,1,-1,100412,The Baby-Sitters Club,"Kids, Drama",2,"{""Season 1"": 7.62, ""Season 2"": 7.71}",TV-G,Direct to streaming,Netflix
 The Big Leap (2021),tt11815758,1,-1,127161,The Big Leap,Drama,1,"{""Season 1"": 8.45}",TV-14,Broadcast,FOX
 The Crew (2021),tt10971022,1,-1,116736,The Crew,Comedy,1,"{""Season 1"": 6.86}",12+,Direct to streaming,Netflix
-The Fungies! (2020),tt10650772,1,-1,91309,The Fungies!,"Animation, Comedy, Kids",3,"{""Season 1"": 6.92, ""Season 2"": null, ""Season 3"": null}",TV-Y7,Direct to streaming,HBO Max
+The Fungies! (2020),tt10650772,1,-1,91309,The Fungies!,"Animation, Comedy, Kids",3,"{""Season 1"": 6.92, ""Season 2"": 6.8, ""Season 3"": 6.8}",TV-Y7,Direct to streaming,HBO Max
 The Harper House (2021),tt11714502,1,-1,130232,The Harper House,"Animation, Comedy",1,"{""Season 1"": 6.64}",12,Direct to streaming,Paramount+
 The Last O.G. (2018),tt5363912,1,-1,77485,The Last O.G.,Comedy,4,"{""Season 1"": 7.55, ""Season 2"": 7.91, ""Season 3"": 8.04, ""Season 4"": 7.02}",TV-MA,Broadcast,TBS
 The Lost Symbol (2021),tt10478054,1,-1,120452,Dan Brown's The Lost Symbol,"Action & Adventure, Drama, Mystery",1,"{""Season 1"": 6.8}",TV-14,Direct to streaming,Peacock
@@ -334,7 +334,7 @@ Helstrom (2020),tt10266874,1,-1,88987,Helstrom,"Action & Adventure, Sci-Fi & Fan
 High Fidelity (2020),tt8577458,1,-1,96734,High Fidelity,"Comedy, Drama",1,"{""Season 1"": 7.86}",TV-MA,Direct to streaming,Hulu
 High Maintenance (2016),tt6078096,1,0,67243,High Maintenance,Comedy,4,"{""Season 1"": 7.85, ""Season 2"": 8.01, ""Season 3"": 7.8, ""Season 4"": 7.92}",TV-MA,Broadcast,HBO
 Hoops (2020),tt9077562,1,-1,106238,Hoops,"Comedy, Animation",1,"{""Season 1"": 6.56}",TV-MA,Direct to streaming,Netflix
-Indebted (2020),tt9686380,1,-1,97039,Indebted,Comedy,1,"{""Season 1"": 6.48}",,Broadcast,NBC
+Indebted (2020),tt9686380,1,-1,97039,Indebted,Comedy,1,"{""Season 1"": 6.48}",TV-PG,Broadcast,NBC
 Katy Keene (2020),tt10312964,1,-1,87539,Katy Keene,"Comedy, Drama",1,"{""Season 1"": 7.53}",TV-14,Broadcast,The CW
 Kidding (2018),tt7375404,1,-1,73925,Kidding,"Drama, Comedy",2,"{""Season 1"": 8.08, ""Season 2"": 8.08}",TV-MA,Broadcast,Showtime
 L.A.'s Finest (2019),tt7555294,1,-1,85385,L.A.'s Finest,"Crime, Drama",2,"{""Season 1"": 7.28, ""Season 2"": 7.6}",TV-MA,Broadcast,Spectrum
@@ -369,8 +369,8 @@ The Hollow (2018),tt6193336,1,-1,79948,The Hollow,"Animation, Drama, Mystery, Sc
 The Midnight Gospel (2020),tt11639414,1,-1,96713,The Midnight Gospel,"Animation, Comedy, Sci-Fi & Fantasy, Mystery",1,"{""Season 1"": 8.25}",TV-MA,Direct to streaming,Netflix
 The Right Stuff (2020),tt7423322,1,-1,93786,The Right Stuff,Drama,1,"{""Season 1"": 7.31}",TV-14,Direct to streaming,Disney+
 ThunderCats Roar (2020),tt8435344,1,-1,79694,ThunderCats Roar,"Kids, Animation, Comedy, Action & Adventure",1,"{""Season 1"": 4.26}",TV-Y7,Broadcast,Cartoon Network
-Tommy (2020),tt10327412,1,-1,89517,Tommy,Drama,1,"{""Season 1"": 7.72}",,Broadcast,CBS
-United We Fall (2020),tt10329044,1,-1,92153,United We Fall,Comedy,1,"{""Season 1"": 5.55}",,Broadcast,ABC
+Tommy (2020),tt10327412,1,-1,89517,Tommy,Drama,1,"{""Season 1"": 7.72}",TV-14,Broadcast,CBS
+United We Fall (2020),tt10329044,1,-1,92153,United We Fall,Comedy,1,"{""Season 1"": 5.55}",TV-PG,Broadcast,ABC
 Utopia (2020),tt8303474,1,-1,78903,Utopia,"Drama, Action & Adventure, Mystery",1,"{""Season 1"": 7.06}",TV-MA,Direct to streaming,Prime Video
 Vagrant Queen (2020),tt10394778,1,-1,99412,Vagrant Queen,"Sci-Fi & Fantasy, Drama",1,"{""Season 1"": 7.47}",TV-14,Broadcast,Syfy
 Berlin Station (2016),tt5191110,1,-1,66282,Berlin Station,"Action & Adventure, Drama",3,"{""Season 1"": 7.47, ""Season 2"": 7.84, ""Season 3"": 7.65}",TV-MA,Broadcast,Epix
@@ -392,7 +392,7 @@ Happy Together (2018),tt7976568,1,-1,79583,Happy Together,Comedy,1,"{""Season 1"
 Happy! (2017),tt2452242,1,-1,72339,HAPPY!,"Sci-Fi & Fantasy, Comedy, Action & Adventure",2,"{""Season 1"": 8.09, ""Season 2"": 7.79}",TV-MA,Broadcast,Syfy
 Harlots (2017),tt5761478,1,-1,69541,Harlots,Drama,3,"{""Season 1"": 7.71, ""Season 2"": 8.12, ""Season 3"": 7.64}",TV-MA,Broadcast,ITV Encore
 Hot Streets (2018),tt7234598,1,-1,76246,Hot Streets,"Animation, Comedy",2,"{""Season 1"": 7.25, ""Season 2"": 7.32}",14,Broadcast,Adult Swim
-I Ship It (2019),tt5848038,1,-1,75714,I Ship It,Comedy,2,"{""Season 1"": 6.95, ""Season 2"": null}",,Broadcast,CW seed
+I Ship It (2019),tt5848038,1,-1,75714,I Ship It,Comedy,2,"{""Season 1"": 6.95,""Season 2"": 6.2}",NR,Broadcast,CW seed
 I'm Sorry (2017),tt5987254,1,-1,72820,I'm Sorry,Comedy,2,"{""Season 1"": 7.78, ""Season 2"": 8.09}",TV-MA,Broadcast,truTV
 Impulse (2018),tt6160506,1,-1,78670,Impulse,"Sci-Fi & Fantasy, Action & Adventure, Drama",2,"{""Season 1"": 7.55, ""Season 2"": 7.8}",MA 15+,Direct to streaming,YouTube Premium
 Insatiable (2018),tt6487482,1,-1,80743,Insatiable,"Drama, Comedy",2,"{""Season 1"": 7.17, ""Season 2"": 7.58}",TV-MA,Direct to streaming,Netflix
@@ -402,7 +402,7 @@ Krypton (2018),tt4276624,1,-1,71340,Krypton,"Action & Adventure, Drama, Sci-Fi &
 Lethal Weapon (2016),tt5164196,1,-1,67116,Lethal Weapon,"Action & Adventure, Crime, Drama, Comedy",3,"{""Season 1"": 8.14, ""Season 2"": 8.15, ""Season 3"": 6.99}",TV-14,Broadcast,FOX
 Life in Pieces (2015),tt4384086,1,-1,63398,Life in Pieces,Comedy,4,"{""Season 1"": 7.7, ""Season 2"": 7.45, ""Season 3"": 7.53, ""Season 4"": 7.46}",TV-14,Broadcast,CBS
 Limetown (2019),tt9103772,1,-1,90254,Limetown,"Mystery, Drama",1,"{""Season 1"": 6.98}",TV-14,Broadcast,Facebook Watch
-Llama Llama (2018),tt4781350,1,-1,76663,Llama Llama,"Animation, Kids",2,"{""Season 1"": 5.63, ""Season 2"": null}",TV-Y,Direct to streaming,Netflix
+Llama Llama (2018),tt4781350,1,-1,76663,Llama Llama,"Animation, Kids",2,"{""Season 1"": 5.63, ""Season 2"": 6.4}",TV-Y,Direct to streaming,Netflix
 Lodge 49 (2018),tt6128254,1,-1,80925,Lodge 49,"Comedy, Drama, Mystery",2,"{""Season 1"": 7.8, ""Season 2"": 8.08}",TV-14,Broadcast,AMC
 Merry Happy Whatever (2019),tt9770286,1,-1,94587,Merry Happy Whatever,Comedy,1,"{""Season 1"": 6.67}",TV-PG,Direct to streaming,Netflix
 Mighty Magiswords (2016),tt4847134,1,-1,68368,Mighty Magiswords,"Kids, Animation, Action & Adventure, Sci-Fi & Fantasy, Comedy",2,"{""Season 1"": 6.82, ""Season 2"": 7.82}",TV-Y7,Broadcast,Cartoon Network
@@ -416,7 +416,7 @@ Pretty Little Liars: The Perfectionists (2019),tt7413448,1,-1,79863,Pretty Littl
 Proven Innocent (2019),tt7958782,1,-1,81942,Proven Innocent,Drama,1,"{""Season 1"": 7.38}",TV-14,Broadcast,FOX
 Ransom (2017),tt5809150,1,-1,69309,Ransom,"Crime, Drama",3,"{""Season 1"": 7.42, ""Season 2"": 7.65, ""Season 3"": 7.68}",TV-14,Broadcast,CBS
 Reef Break (2019),tt8892926,1,-1,88561,Reef Break,"Drama, Action & Adventure",1,"{""Season 1"": 7.48}",TV-14,Broadcast,ABC
-Rel (2018),tt7677740,1,-1,81147,Rel,Comedy,1,"{""Season 1"": 6.09}",,Broadcast,FOX
+Rel (2018),tt7677740,1,-1,81147,Rel,Comedy,1,"{""Season 1"": 6.09}",TV-14,Broadcast,FOX
 Reprisal (2019),tt8594028,1,-1,89314,Reprisal,"Drama, Crime",1,"{""Season 1"": 7.81}",TV-MA,Direct to streaming,Hulu
 Ryan Hansen Solves Crimes on Television (2017),tt7068580,1,-1,74216,Ryan Hansen Solves Crimes on Television,"Crime, Action & Adventure, Comedy",2,"{""Season 1"": 7.6, ""Season 2"": 7.47}",TV-MA,Direct to streaming,YouTube Premium
 She's Gotta Have It (2017),tt3713588,1,-1,72633,She's Gotta Have It,Comedy,2,"{""Season 1"": 7.28, ""Season 2"": 7.72}",TV-MA,Direct to streaming,Netflix
@@ -427,7 +427,7 @@ Speechless (2016),tt5592146,1,-1,67040,Speechless,Comedy,3,"{""Season 1"": 7.78,
 Splitting Up Together (2018),tt6492236,1,-1,71764,Splitting Up Together,"Family, Comedy",2,"{""Season 1"": 7.5, ""Season 2"": 7.26}",TV-14,Broadcast,ABC
 Star vs. the Forces of Evil (2015),tt2758770,1,-1,61923,Star vs. the Forces of Evil,"Action & Adventure, Animation, Comedy, Sci-Fi & Fantasy, Family",4,"{""Season 1"": 7.76, ""Season 2"": 8.04, ""Season 3"": 8.17, ""Season 4"": 7.75}",TV-Y7,Broadcast,Disney XD
 Strange Angel (2018),tt7210448,1,-1,76467,Strange Angel,"Sci-Fi & Fantasy, Drama, Mystery",2,"{""Season 1"": 7.68, ""Season 2"": 7.54}",TV-MA,Broadcast,CBS All Access
-Sunnyside (2019),tt9165776,1,-1,92634,Sunnyside,Comedy,1,"{""Season 1"": 7.5}",,Broadcast,NBC
+Sunnyside (2019),tt9165776,1,-1,92634,Sunnyside,Comedy,1,"{""Season 1"": 7.5}",TV-14,Broadcast,NBC
 Swamp Thing (2019),tt8362852,1,-1,79240,Swamp Thing,"Mystery, Sci-Fi & Fantasy, Drama",1,"{""Season 1"": 7.92}",TV-MA,Broadcast,DC Universe
 Sweetbitter (2018),tt7563270,1,-1,77032,Sweetbitter,Drama,2,"{""Season 1"": 7.4, ""Season 2"": 7.39}",TV-MA,Broadcast,STARZ
 The Amazing World of Gumball (2011),tt1942683,1,1,37606,The Amazing World of Gumball,"Animation, Family, Sci-Fi & Fantasy, Comedy",6,"{""Season 1"": 7.62, ""Season 2"": 8.15, ""Season 3"": 8.21, ""Season 4"": 8.19, ""Season 5"": 8.28, ""Season 6"": 8.14}",TV-Y7,Broadcast,Cartoon Network
@@ -438,7 +438,7 @@ The Enemy Within (2019),tt8390342,1,-1,81946,The Enemy Within,"Drama, Crime",1,"
 The Fix (2019),tt7942774,1,-1,81922,The Fix,"Mystery, Crime, Drama",1,"{""Season 1"": 7.55}",TV-14,Broadcast,ABC
 The Gifted (2017),tt4396630,1,-1,69629,The Gifted,"Sci-Fi & Fantasy, Action & Adventure, Drama",2,"{""Season 1"": 7.76, ""Season 2"": 7.6}",TV-14,Broadcast,FOX
 The InBetween (2019),tt7861612,1,-1,81947,The InBetween,"Drama, Sci-Fi & Fantasy",1,"{""Season 1"": 7.69}",TV-14,Broadcast,NBC
-The Inspectors (2015),tt4711356,1,-1,207335,The Inspectors,"Kids, Drama, Crime, Mystery",4,"{""Season 1"": 7.92, ""Season 2"": 9.8, ""Season 3"": null, ""Season 4"": null}",TV-G,Broadcast,CBS
+The Inspectors (2015),tt4711356,1,-1,207335,The Inspectors,"Kids, Drama, Crime, Mystery",4,"{""Season 1"": 7.92, ""Season 2"": 9.8, ""Season 3"": 5.2, ""Season 4"": 5.2}",TV-G,Broadcast,CBS
 The Jellies! (2017),tt6898698,1,-1,74501,The Jellies,"Animation, Comedy",2,"{""Season 1"": 7.31, ""Season 2"": 7.29}",18+,Broadcast,Adult Swim
 The Kids Are Alright (2018),tt7440732,1,-1,81923,The Kids Are Alright,Comedy,1,"{""Season 1"": 7.8}",TV-PG,Broadcast,ABC
 The Passage (2019),tt1074206,1,-1,77459,The Passage,"Sci-Fi & Fantasy, Action & Adventure, Drama",1,"{""Season 1"": 7.75}",TV-14,Broadcast,FOX
@@ -450,11 +450,11 @@ Those Who Can't (2016),tt4264096,1,-1,65574,Those Who Can't,Comedy,3,"{""Season 
 Treadstone (2019),tt8289480,1,-1,83949,Treadstone,Action & Adventure,1,"{""Season 1"": 7.32}",TV-MA,Broadcast,USA Network
 Twelve Forever (2019),tt8009622,1,-1,91656,Twelve Forever,"Animation, Action & Adventure, Comedy, Family, Kids",1,"{""Season 1"": 7.8}",TV-Y7,Direct to streaming,Netflix
 V Wars (2019),tt7403736,1,-1,81559,V Wars,"Sci-Fi & Fantasy, Drama",1,"{""Season 1"": 6.99}",TV-MA,Direct to streaming,Netflix
-Wacky Races (2017),tt5520388,1,-1,74916,Wacky Races,"Family, Animation, Comedy, Kids",2,"{""Season 1"": 6.55, ""Season 2"": null}",TV-G,Broadcast,Boomerang
+Wacky Races (2017),tt5520388,1,-1,74916,Wacky Races,"Family, Animation, Comedy, Kids",2,"{""Season 1"": 6.55, ""Season 2"": 5.1}",TV-G,Broadcast,Boomerang
 Watchmen (2019),tt7049682,1,-1,79788,Watchmen,"Drama, Crime, Sci-Fi & Fantasy, Mystery",1,"{""Season 1"": 8.58}",TV-MA,Broadcast,HBO
 Wayne (2019),tt7765404,1,-1,84231,Wayne,"Drama, Action & Adventure, Comedy",1,"{""Season 1"": 8.34}",TV-MA,Direct to streaming,YouTube Premium
 Whiskey Cavalier (2019),tt7599942,1,-1,82094,Whiskey Cavalier,"Drama, Comedy, Crime",1,"{""Season 1"": 7.95}",TV-14,Broadcast,ABC
-Señora Acero: La Coyote (2014),tt3904068,1,-1,63764,Senora Acero,"Drama, Crime, Soap",5,"{""Season 1"": 7.39, ""Season 2"": 6.7, ""Season 3"": 7.0, ""Season 4"": null, ""Season 5"": 5.4}",TV-MA,Broadcast,Telemundo
+Señora Acero: La Coyote (2014),tt3904068,1,-1,63764,Senora Acero,"Drama, Crime, Soap",5,"{""Season 1"": 7.39, ""Season 2"": 6.7, ""Season 3"": 7.0, ""Season 4"": 6.7, ""Season 5"": 5.4}",TV-MA,Broadcast,Telemundo
 "Alex, Inc. (2018)",tt6466948,1,-1,71763,"Alex, Inc.",Comedy,1,"{""Season 1"": 6.85}",TV-PG,Broadcast,ABC
 All About the Washingtons (2018),tt7661368,1,-1,80309,All About the Washingtons,Comedy,1,"{""Season 1"": 4.78}",TV-G,Direct to streaming,Netflix
 Alone Together (2018),tt5615840,1,-1,71884,Alone Together,Comedy,2,"{""Season 1"": 6.98, ""Season 2"": 6.9}",TV-14,Broadcast,Freeform
@@ -491,7 +491,7 @@ Kevin Can Wait (2016),tt5462720,1,-1,67132,Kevin Can Wait,Comedy,2,"{""Season 1"
 LA to Vegas (2018),tt6484002,1,-1,71736,LA to Vegas,Comedy,1,"{""Season 1"": 7.35}",TV-14,Broadcast,FOX
 Life Sentence (2018),tt6088922,1,-1,72001,Life Sentence,"Drama, Comedy",1,"{""Season 1"": 7.73}",TV-14,Broadcast,The CW
 Living Biblically (2018),tt1048176,1,-1,77005,Living Biblically,Comedy,1,"{""Season 1"": 5.87}",TV-PG,Broadcast,CBS
-Love Is (2018),tt7395944,1,-1,54897,Love Is___,Drama,1,"{""Season 1"": 9.27}",,Broadcast,OWN
+Love Is (2018),tt7395944,1,-1,54897,Love Is___,Drama,1,"{""Season 1"": 9.27}",TV-14,Broadcast,OWN
 Luke Cage (2016),tt3322314,1,-1,62126,Marvel's Luke Cage,"Drama, Action & Adventure, Crime",2,"{""Season 1"": 7.88, ""Season 2"": 7.46}",TV-MA,Direct to streaming,Netflix
 Marlon (2017),tt5720168,1,-1,71887,Marlon,"Comedy, Drama",2,"{""Season 1"": 7.27, ""Season 2"": 7.27}",TV-PG,Broadcast,NBC
 "Me, Myself & I (2017)",tt6477194,1,-1,71771,"Me, Myself & I",Comedy,1,"{""Season 1"": 7.55}",TV-PG,Broadcast,CBS
@@ -499,7 +499,7 @@ Marlon (2017),tt5720168,1,-1,71887,Marlon,"Comedy, Drama",2,"{""Season 1"": 7.27
 Miles from Tomorrowland / Mission Force One (2015),tt3098856,1,-1,62181,Miles from Tomorrowland,"Family, Animation, Action & Adventure, Sci-Fi & Fantasy",3,"{""Season 1"": 8.96, ""Season 2"": 8.63, ""Season 3"": 7.54}",TV-Y,Broadcast,Disney Junior
 Mozart in the Jungle (2014),tt3502172,1,-1,61744,Mozart in the Jungle,"Comedy, Drama",4,"{""Season 1"": 7.87, ""Season 2"": 7.82, ""Season 3"": 8.08, ""Season 4"": 7.81}",TV-MA,Direct to streaming,Prime Video
 Murphy Brown (1988),tt0094514,1,-1,3219,Murphy Brown,Comedy,10,"{""Season 1"": 7.35, ""Season 2"": 7.49, ""Season 3"": 7.5, ""Season 4"": 7.63, ""Season 5"": 7.48, ""Season 6"": 7.42, ""Season 7"": 7.25, ""Season 8"": 7.16, ""Season 9"": 6.76, ""Season 10"": 6.9}",TV-PG,Broadcast,CBS
-Mi familia perfecta (2018),tt7885292,1,-1,79101,Mi Familia Perfecta,,1,"{""Season 1"": 9.6}",,Broadcast,Telemundo
+Mi familia perfecta (2018),tt7885292,1,-1,79101,Mi Familia Perfecta,"Spanish, Drama",1,"{""Season 1"": 9.6}",TV-MA,Broadcast,Telemundo
 "Nicky, Ricky, Dicky & Dawn (2014)",tt3596176,1,-1,61854,"Nicky, Ricky, Dicky & Dawn","Family, Kids, Comedy",4,"{""Season 1"": 7.25, ""Season 2"": 7.49, ""Season 3"": 7.33, ""Season 4"": 7.24}",TV-G,Broadcast,Nickelodeon
 Nightflyers (2018),tt6903284,1,-1,78183,Nightflyers,Sci-Fi & Fantasy,1,"{""Season 1"": 6.72}",TV-MA,Broadcast,Syfy
 Nobodies (2017),tt4925366,1,-1,70166,Nobodies,Comedy,2,"{""Season 1"": 7.62, ""Season 2"": 7.72}",18+,Broadcast,TV Land
@@ -516,7 +516,7 @@ Seven Seconds (2018),tt6297682,1,-1,75540,Seven Seconds,"Crime, Drama",1,"{""Sea
 Shooter (2016),tt4181172,1,-1,66857,Shooter,"Action & Adventure, War & Politics, Drama",3,"{""Season 1"": 7.94, ""Season 2"": 7.59, ""Season 3"": 7.58}",TV-14,Broadcast,USA Network
 Six (2017),tt5541338,1,-1,66871,SIX,"War & Politics, Drama, Crime, Action & Adventure",2,"{""Season 1"": 7.59, ""Season 2"": 7.5}",TV-MA,Broadcast,History
 Stan Against Evil (2016),tt5722214,1,-1,67832,Stan Against Evil,"Comedy, Sci-Fi & Fantasy",3,"{""Season 1"": 7.41, ""Season 2"": 7.6, ""Season 3"": 7.39}",TV-14,Broadcast,IFC
-Superior Donuts (2017),tt5462364,1,-1,69632,Superior Donuts,Comedy,2,"{""Season 1"": 7.12, ""Season 2"": 7.36}",,Broadcast,CBS
+Superior Donuts (2017),tt5462364,1,-1,69632,Superior Donuts,Comedy,2,"{""Season 1"": 7.12, ""Season 2"": 7.36}",TV-PG,Broadcast,CBS
 Take Two (2018),tt5612866,1,-1,79928,Take Two,"Comedy, Drama, Crime",1,"{""Season 1"": 8.04}",TV-PG,Broadcast,ABC
 Taken (2017),tt5052460,1,-1,68006,Taken,"Action & Adventure, Crime, Drama, Comedy",2,"{""Season 1"": 7.3, ""Season 2"": 7.48}",TV-14,Broadcast,NBC
 Ten Days in the Valley (2017),tt6461706,1,-1,70719,Ten Days in the Valley,"Mystery, Drama",1,"{""Season 1"": 6.87}",TV-14,Broadcast,ABC
@@ -529,7 +529,7 @@ The Good Cop (2018),tt7183074,1,-1,80308,The Good Cop,"Comedy, Drama",1,"{""Seas
 The Librarians (2014),tt3663490,1,-1,61599,The Librarians,"Action & Adventure, Drama, Comedy",4,"{""Season 1"": 7.94, ""Season 2"": 8.04, ""Season 3"": 7.91, ""Season 4"": 7.83}",TV-14,Broadcast,TNT
 The Mick (2017),tt5638056,1,-1,66551,The Mick,Comedy,2,"{""Season 1"": 7.72, ""Season 2"": 7.72}",TV-14,Broadcast,FOX
 The Path (2016),tt4789576,1,-1,65227,The Path,Drama,3,"{""Season 1"": 7.91, ""Season 2"": 7.6, ""Season 3"": 7.73}",TV-MA,Direct to streaming,Hulu
-The Quad (2017),tt5651762,1,-1,69997,The Quad,Drama,2,"{""Season 1"": 6.29, ""Season 2"": 6.4}",,Broadcast,BET
+The Quad (2017),tt5651762,1,-1,69997,The Quad,Drama,2,"{""Season 1"": 6.29, ""Season 2"": 6.4}",TV-14,Broadcast,BET
 The Royals (2015),tt3597912,1,-1,62137,The Royals,Drama,4,"{""Season 1"": 8.09, ""Season 2"": 8.3, ""Season 3"": 8.07, ""Season 4"": 8.17}",TV-14,Broadcast,E!
 The Venture Bros. (2003),tt0417373,1,-1,2418,The Venture Bros.,"Animation, Comedy, Action & Adventure, Sci-Fi & Fantasy",7,"{""Season 1"": 7.81, ""Season 2"": 8.32, ""Season 3"": 8.28, ""Season 4"": 8.21, ""Season 5"": 8.23, ""Season 6"": 8.67, ""Season 7"": 8.71}",TV-MA,Broadcast,Adult Swim
 Trial & Error (2017),tt5511512,1,-1,69320,Trial & Error,Comedy,2,"{""Season 1"": 8.13, ""Season 2"": 8.17}",TV-PG,Broadcast,NBC
