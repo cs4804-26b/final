@@ -1,0 +1,257 @@
+[
+  {
+    "fips": "01",
+    "state": "Alabama",
+    "population": 5025437
+  },
+  {
+    "fips": "02",
+    "state": "Alaska",
+    "population": 733383
+  },
+  {
+    "fips": "04",
+    "state": "Arizona",
+    "population": 7158104
+  },
+  {
+    "fips": "05",
+    "state": "Arkansas",
+    "population": 3011530
+  },
+  {
+    "fips": "06",
+    "state": "California",
+    "population": 39555703
+  },
+  {
+    "fips": "08",
+    "state": "Colorado",
+    "population": 5775326
+  },
+  {
+    "fips": "09",
+    "state": "Connecticut",
+    "population": 3607750
+  },
+  {
+    "fips": "10",
+    "state": "Delaware",
+    "population": 989950
+  },
+  {
+    "fips": "11",
+    "state": "District of Columbia",
+    "population": 689544
+  },
+  {
+    "fips": "12",
+    "state": "Florida",
+    "population": 21538207
+  },
+  {
+    "fips": "13",
+    "state": "Georgia",
+    "population": 10713861
+  },
+  {
+    "fips": "15",
+    "state": "Hawaii",
+    "population": 1455267
+  },
+  {
+    "fips": "16",
+    "state": "Idaho",
+    "population": 1839123
+  },
+  {
+    "fips": "17",
+    "state": "Illinois",
+    "population": 12821741
+  },
+  {
+    "fips": "18",
+    "state": "Indiana",
+    "population": 6786605
+  },
+  {
+    "fips": "19",
+    "state": "Iowa",
+    "population": 3190582
+  },
+  {
+    "fips": "20",
+    "state": "Kansas",
+    "population": 2937986
+  },
+  {
+    "fips": "21",
+    "state": "Kentucky",
+    "population": 4506287
+  },
+  {
+    "fips": "22",
+    "state": "Louisiana",
+    "population": 4657894
+  },
+  {
+    "fips": "23",
+    "state": "Maine",
+    "population": 1363218
+  },
+  {
+    "fips": "24",
+    "state": "Maryland",
+    "population": 6181640
+  },
+  {
+    "fips": "25",
+    "state": "Massachusetts",
+    "population": 7033112
+  },
+  {
+    "fips": "26",
+    "state": "Michigan",
+    "population": 10079362
+  },
+  {
+    "fips": "27",
+    "state": "Minnesota",
+    "population": 5706733
+  },
+  {
+    "fips": "28",
+    "state": "Mississippi",
+    "population": 2961264
+  },
+  {
+    "fips": "29",
+    "state": "Missouri",
+    "population": 6154913
+  },
+  {
+    "fips": "30",
+    "state": "Montana",
+    "population": 1084221
+  },
+  {
+    "fips": "31",
+    "state": "Nebraska",
+    "population": 1961980
+  },
+  {
+    "fips": "32",
+    "state": "Nevada",
+    "population": 3105593
+  },
+  {
+    "fips": "33",
+    "state": "New Hampshire",
+    "population": 1377573
+  },
+  {
+    "fips": "34",
+    "state": "New Jersey",
+    "population": 9289024
+  },
+  {
+    "fips": "35",
+    "state": "New Mexico",
+    "population": 2117492
+  },
+  {
+    "fips": "36",
+    "state": "New York",
+    "population": 20203696
+  },
+  {
+    "fips": "37",
+    "state": "North Carolina",
+    "population": 10441392
+  },
+  {
+    "fips": "38",
+    "state": "North Dakota",
+    "population": 779136
+  },
+  {
+    "fips": "39",
+    "state": "Ohio",
+    "population": 11799445
+  },
+  {
+    "fips": "40",
+    "state": "Oklahoma",
+    "population": 3959354
+  },
+  {
+    "fips": "41",
+    "state": "Oregon",
+    "population": 4237282
+  },
+  {
+    "fips": "42",
+    "state": "Pennsylvania",
+    "population": 13002753
+  },
+  {
+    "fips": "44",
+    "state": "Rhode Island",
+    "population": 1097357
+  },
+  {
+    "fips": "45",
+    "state": "South Carolina",
+    "population": 5118250
+  },
+  {
+    "fips": "46",
+    "state": "South Dakota",
+    "population": 886656
+  },
+  {
+    "fips": "47",
+    "state": "Tennessee",
+    "population": 6912319
+  },
+  {
+    "fips": "48",
+    "state": "Texas",
+    "population": 29149498
+  },
+  {
+    "fips": "49",
+    "state": "Utah",
+    "population": 3271601
+  },
+  {
+    "fips": "50",
+    "state": "Vermont",
+    "population": 643077
+  },
+  {
+    "fips": "51",
+    "state": "Virginia",
+    "population": 8631419
+  },
+  {
+    "fips": "53",
+    "state": "Washington",
+    "population": 7707519
+  },
+  {
+    "fips": "54",
+    "state": "West Virginia",
+    "population": 1793759
+  },
+  {
+    "fips": "55",
+    "state": "Wisconsin",
+    "population": 5894323
+  },
+  {
+    "fips": "56",
+    "state": "Wyoming",
+    "population": 576872
+  }
+]

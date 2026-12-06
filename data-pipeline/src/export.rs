@@ -1,0 +1,126 @@
+use std::fs::{self, File};
+use std::io::{BufWriter, Write};
+use std::path::Path;
+
+use anyhow::Result;
+
+use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord};
+
+/*
+Function: export_cases_csv
+Parameters: records - slice of processed case records
+            path - destination CSV file path
+Returns: successful completion or an error
+Description: serializes processed case records into a CSV file
+*/
+pub fn export_cases_csv(records: &[ProcessedCaseRecord], path: &Path) -> Result<()> {
+    let mut writer = csv::Writer::from_path(path)?;
+
+    for record in records {
+        writer.serialize(record)?;
+    }
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_cases_json
+Parameters: records - slice of processed case records
+            path - destination JSON file path
+Returns: successful completion or an error
+Description: serializes processed case records into a JSON file
+*/
+pub fn export_cases_json(records: &[ProcessedCaseRecord], path: &Path) -> Result<()> {
+    let file = File::create(path)?;
+    let mut writer = BufWriter::new(file);
+
+    serde_json::to_writer_pretty(&mut writer, records)?;
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_cases
+Parameters: records - slice of processed case records
+            directory - file path directory
+Returns: successful completion or an error
+Description: export the processed dataset in both CSV and JSON files
+*/
+pub fn export_cases(records: &[ProcessedCaseRecord], directory: &Path) -> Result<()> {
+    fs::create_dir_all(directory)?;
+
+    let csv_path = directory.join("cases.csv");
+    let json_path = directory.join("cases.json");
+
+    export_cases_csv(records, &csv_path)?;
+    export_cases_json(records, &json_path)?;
+
+    //Delete bottom prints?
+    println!("CSV exported to: {}", csv_path.display());
+    println!("JSON exported to: {}", json_path.display());
+
+    Ok(())
+}
+
+/*
+Function: export_population_csv
+Parameters: records - slice of processed population records
+            path - destination CSV file path
+Returns: successful completion or an error
+Description: serializes processed population records into a CSV file.
+*/
+pub fn export_population_csv(records: &[ProcessedPopulationRecord], path: &Path) -> Result<()> {
+    let mut writer = csv::Writer::from_path(path)?;
+
+    for record in records {
+        writer.serialize(record)?;
+    }
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_population_json
+Parameters: records - slice of processed population records
+            path - destination JSON file path
+Returns: successful completion or an error
+Description: serializes processed population records into a JSON file.
+*/
+pub fn export_population_json(records: &[ProcessedPopulationRecord], path: &Path) -> Result<()> {
+    let file = File::create(path)?;
+    let mut writer = BufWriter::new(file);
+
+    serde_json::to_writer_pretty(&mut writer, records)?;
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_population
+Parameters: records - slice of processed population records
+            directory - destination output directory
+Returns: successful completion or an error
+Description: Exports processed population data in CSV and JSON formats.
+*/
+pub fn export_population(records: &[ProcessedPopulationRecord], directory: &Path) -> Result<()> {
+    fs::create_dir_all(directory)?;
+
+    let csv_path = directory.join("population.csv");
+    let json_path = directory.join("population.json");
+
+    export_population_csv(records, &csv_path)?;
+    export_population_json(records, &json_path)?;
+
+    println!("CSV exported to: {}", csv_path.display());
+    println!("JSON exported to: {}", json_path.display());
+
+    Ok(())
+}
