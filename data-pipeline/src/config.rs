@@ -11,3 +11,7 @@ pub fn raw_population_path() -> PathBuf {
 pub fn processed_data_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/processed")
 }
+
+pub fn model_data_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data")
+}

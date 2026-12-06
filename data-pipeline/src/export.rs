@@ -3,6 +3,7 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 
 use anyhow::Result;
+use serde::Serialize;
 
 use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord};
 
@@ -122,5 +123,22 @@ pub fn export_population(records: &[ProcessedPopulationRecord], directory: &Path
     println!("CSV exported to: {}", csv_path.display());
     println!("JSON exported to: {}", json_path.display());
 
+    Ok(())
+}
+
+/*
+Function: export_json
+Parameters: data - serializable data
+            path - destination output directory
+Returns: successful completion or an error
+Description: Exports any serializable dataset to a JSON file.
+*/
+pub fn export_json<T: Serialize>(data: &T, path: &Path) -> Result<()> {
+    let file = File::create(path)?;
+    let mut writer = BufWriter::new(file);
+
+    serde_json::to_writer_pretty(&mut writer, data)?;
+
+    writer.flush()?;
     Ok(())
 }
