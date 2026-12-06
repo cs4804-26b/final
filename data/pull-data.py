@@ -159,7 +159,7 @@ def process_json_file(
         raw_id = entry.get("imdbID")
         imdb_id = normalize_imdb_id(raw_id)
         if not imdb_id:
-            unmatched.append({"dataset_title": dataset_key, "raw_imdbID": raw_id, "reason": "missing_id"})
+            unmatched.append({"show": dataset_key, "raw_imdbID": raw_id, "reason": "missing_id"})
             continue
 
         try:
@@ -167,7 +167,7 @@ def process_json_file(
         except requests.RequestException as exc:
             print(f"Request error for {dataset_key} ({imdb_id}): {exc}")
             unmatched.append({
-                "dataset_title": dataset_key,
+                "show": dataset_key,
                 "imdb_id": imdb_id,
                 "reason": f"request_error: {exc}",
             })
@@ -175,11 +175,11 @@ def process_json_file(
 
         if not tmdb_info:
             print(f"No TMDb TV match for {dataset_key} ({imdb_id})")
-            unmatched.append({"dataset_title": dataset_key, "imdb_id": imdb_id, "reason": "no_tmdb_match"})
+            unmatched.append({"show": dataset_key, "imdb_id": imdb_id, "reason": "no_tmdb_match"})
             continue
 
         record = {
-            "dataset_title": dataset_key,
+            "show": dataset_key,
             "imdb_id": imdb_id,
             "isCutShort": entry.get("isCutShort"),
             "hasCliffhanger": entry.get("hasCliffhanger"),
