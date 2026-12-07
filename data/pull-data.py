@@ -10,14 +10,23 @@ import requests
 TMDB_API_KEY = "6b6df75f1b9b8ecdc876ce4a3380ba23"
 BASE = "https://api.themoviedb.org/3"
 
+# on-demand platforms
 STREAMING_PLATFORMS = {
-    "netflix", "prime video", "amazon prime video", "hulu", "disney+",
-    "max", "hbo max", "apple tv+", "peacock", "paramount+", "crunchyroll",
-    "youtube", "youtube premium", "youtube red", "starzplay", "acorn tv",
-    "britbox", "shudder", "amc+", "discovery+", "espn+", "tubi", "freevee"
+    "Netflix", "Crackle", "Prime Video", "HBO Max", "Youtube Premium", "Hulu", 
+    "Disney+", "AMC+", "Peacock", "Paramount+", "Apple TV", "BET+", "CBS All Access",
+    "CW Seed", "Facebook Watch", "DC Universe"
+}
+
+# networks accessible via antenna
+BROADCAST_NETWORKS = {
+    "NBC", "ABC", "FOX", "CBS", "The CW", "Telemundo", "Channel 4", "BBC One",
+    "Citytv", "UPN", "The WB"
 }
 
 def normalize_imdb_id(raw_id: str | None) -> str | None:
+    """
+    Normalize IMDb ID to ensure it starts with 'tt' and is not empty
+    """
     if not raw_id:
         return None
     cleaned = str(raw_id).strip()
@@ -26,14 +35,14 @@ def normalize_imdb_id(raw_id: str | None) -> str | None:
     return cleaned if cleaned.startswith("tt") else f"tt{cleaned}"
 
 
-def load_imdb_season_ratings(
-    episode_tsv_gz: str = "title.episode.tsv.gz",
-    ratings_tsv_gz: str = "title.ratings.tsv.gz",
-) -> dict[tuple[str, int], list[float]]:
-    """Return {(parent_tconst, season_number): [episode_ratings...]} from IMDb TSVs."""
+def load_imdb_season_ratings(episode_tsv_gz: str = "title.episode.tsv.gz", ratings_tsv_gz: str = "title.ratings.tsv.gz") -> dict[tuple[str, int], list[float]]:
+    """
+    Load IMDb episode and rating data from TSV files
+    Return a mapping of (parent_tconst, season_number) to episode ratings
+    """
     episode_ratings: dict[str, float] = {}
-    with gzip.open(ratings_tsv_gz, "rt", encoding="utf-8") as rf:
-        for row in csv.DictReader(rf, delimiter="\t"):
+    with gzip.open(ratings_tsv_gz, "rt", encoding= "utf-8") as rf:
+        for row in csv.DictReader(rf, delimiter= "\t"):
             rating_str = row.get("averageRating")
             tconst = row.get("tconst")
             if tconst and rating_str and rating_str != "\\N":
@@ -43,8 +52,8 @@ def load_imdb_season_ratings(
                     continue
 
     grouped: dict[tuple[str, int], list[float]] = defaultdict(list)
-    with gzip.open(episode_tsv_gz, "rt", encoding="utf-8") as ef:
-        for row in csv.DictReader(ef, delimiter="\t"):
+    with gzip.open(episode_tsv_gz, "rt", encoding= "utf-8") as ef:
+        for row in csv.DictReader(ef, delimiter= "\t"):
             ep_tconst = row.get("tconst")
             parent_tconst = row.get("parentTconst")
             season_str = row.get("seasonNumber")
@@ -62,11 +71,10 @@ def load_imdb_season_ratings(
     return grouped
 
 
-def compute_imdb_season_avgs(
-    imdb_id: str,
-    num_seasons: int | None,
-    imdb_lookup: dict[tuple[str, int], list[float]],
-) -> dict[str, float | None]:
+def compute_imdb_season_avgs(imdb_id: str, num_seasons: int | None, imdb_lookup: dict[tuple[str, int], list[float]]) -> dict[str, float | None]:
+    """
+    Compute average ratings for each season of a show based on IMDb data
+    """
     avgs: dict[str, float | None] = {}
     if not num_seasons or num_seasons <= 0:
         return avgs
@@ -77,15 +85,21 @@ def compute_imdb_season_avgs(
 
 
 def tmdb_get(path: str, params: dict | None = None) -> dict:
+    """
+    Make a GET request to the TMDb API with the provided path and parameters
+    """
     q = {"api_key": TMDB_API_KEY}
     if params:
         q.update(params)
-    r = requests.get(f"{BASE}{path}", params=q, timeout=15)
+    r = requests.get(f"{BASE}{path}", params = q, timeout = 15)
     r.raise_for_status()
     return r.json()
 
 
-def extract_debut_network(details: dict) -> tuple[str | None, str]:
+def get_debut_network(details: dict) -> tuple[str | None, str]:
+    """
+    Get the debut  or network or platform and determine distribution type
+    """
     networks = details.get("networks") or []
     if not networks:
         return None, "Unknown"
@@ -96,16 +110,18 @@ def extract_debut_network(details: dict) -> tuple[str | None, str]:
 
     if debut_network.strip().lower() in STREAMING_PLATFORMS:
         dist_type = "Direct to streaming"
-    else:
+    else if debut_network.strip().lower() in BROADCAST_NETWORKS:
         dist_type = "Broadcast"
+    else:
+        dist_type = "Cable"
 
     return debut_network, dist_type
 
 
-def get_show_from_imdb_id(
-    imdb_id: str,
-    imdb_lookup: dict[tuple[str, int], list[float]],
-) -> dict | None:
+def get_show_from_imdb_id(imdb_id: str, imdb_lookup: dict[tuple[str, int], list[float]]) -> dict | None:
+    """
+    Given an IMDb id, get the corresponding TMDb show details 
+    """
     found = tmdb_get(f"/find/{imdb_id}", {"external_source": "imdb_id"})
     tv_results = found.get("tv_results") or []
     if not tv_results:
@@ -123,7 +139,7 @@ def get_show_from_imdb_id(
 
     num_seasons = details.get("number_of_seasons")
     season_avgs = compute_imdb_season_avgs(imdb_id, num_seasons, imdb_lookup)
-    debut_network, distribution_type = extract_debut_network(details)
+    debut_network, distribution_type = get_debut_network(details)
     genres = [g["name"] for g in details.get("genres", []) if g.get("name")]
 
     return {
@@ -138,16 +154,15 @@ def get_show_from_imdb_id(
     }
 
 
-def process_json_file(
-    input_path: str = "data.json",
-    output_json: str = "enriched_shows.json",
-    output_csv: str = "enriched_shows.csv",
-    unmatched_log: str = "unmatched_shows.json",
-) -> list[dict]:
+def process_json_file(input_path: str = "data.json", output_json: str = "enriched_shows.json", output_csv: str = "enriched_shows.csv",
+    unmatched_log: str = "unmatched_shows.json") -> list[dict]:
+    """
+    Process the input JSON file, enrich it with TMDb data, and save results to a json and csv file
+    """
     print("Loading IMDb episode & rating datasets...")
     imdb_lookup = load_imdb_season_ratings()
 
-    with open(input_path, encoding="utf-8") as f:
+    with open(input_path, encoding= "utf-8") as f:
         raw_data = json.load(f)
 
     results = []
@@ -188,16 +203,16 @@ def process_json_file(
         results.append(record)
         time.sleep(0.12)
 
-    with open(output_json, "w", encoding="utf-8") as jf:
-        json.dump(results, jf, indent=2)
+    with open(output_json, "w", encoding = "utf-8") as jf:
+        json.dump(results, jf, indent = 2)
 
-    with open(unmatched_log, "w", encoding="utf-8") as uf:
-        json.dump(unmatched, uf, indent=2)
+    with open(unmatched_log, "w", encoding = "utf-8") as uf:
+        json.dump(unmatched, uf, indent = 2)
 
     if results:
         fieldnames = list(results[0].keys())
-        with open(output_csv, "w", newline="", encoding="utf-8") as cf:
-            writer = csv.DictWriter(cf, fieldnames=fieldnames)
+        with open(output_csv, "w", newline = "", encoding = "utf-8") as cf:
+            writer = csv.DictWriter(cf, fieldnames = fieldnames)
             writer.writeheader()
             for row in results:
                 flat_row = dict(row)
@@ -212,4 +227,4 @@ def process_json_file(
 if __name__ == "__main__":
     print("Starting processing...")
     input_file = sys.argv[1] if len(sys.argv) > 1 else "data.json"
-    process_json_file(input_path=input_file)
+    process_json_file(input_path = input_file)
