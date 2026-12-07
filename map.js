@@ -49,6 +49,8 @@ class Movie {
   score;
   /** @type {number} */
   votes;
+  /** @type {{id: number, name: string}?} */
+  collection;
 
   /** @type {number} Simulation space radius. */
   r;
@@ -77,8 +79,11 @@ class Movie {
     this.popularity = +object.popularity;
     this.released = new Date(object.release_year, object.release_month);
     this.title = object.title;
-    this.score = +object.score;
-    this.votes = +object.votes;
+    this.score = +object.vote_average;
+    this.votes = +object.vote_count;
+    this.collection = object.collection_id
+      ? this.collection = { id: object.collection_id, name: object.collection_name }
+      : null;
     this.r = NODE_RADIUS;
   }
 
@@ -94,7 +99,7 @@ class Link {
   target;
   /** @type {number} */
   weight;
-  /** @type {number?} */
+  /** @type {{id: number, name: string}?} */
   collection;
 
   constructor(object) {
@@ -157,7 +162,7 @@ const loadEdges = async file => {
  * @returns {string}
  */
 const colorOf = collection =>
-  collection == null ? NO_COLLECTION_COLOR : collectionColor(collection);
+  collection == null ? NO_COLLECTION_COLOR : collectionColor(collection.id);
 
 /**
  * Gets a color with a different opacity. Used for drawLink

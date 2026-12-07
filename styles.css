@@ -27,8 +27,8 @@ canvas {
 .popup>section {
   display: block;
   position: relative;
-  width: max-content;
-  height: max-content;
+  width: 70%;
+  height: 70%;
   background: #020813;
   color: #aaa;
   border-radius: 2rem;
@@ -53,7 +53,7 @@ canvas {
   align-items: center;
   width: 4rem;
   height: 4rem;
-  background: #6f3335;
+  background: #e46664;
   border: none;
   outline: none;
 }
@@ -67,12 +67,15 @@ canvas {
   margin: 2rem;
 }
 
+.popup article>* {
+  margin-top: 1rem;
+}
 
 .popup ul {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
   gap: 1rem;
-  margin-top: 1rem;
 }
 
 .popup li {
@@ -88,6 +91,17 @@ canvas {
 .popup #actors li {
   background: #faa8b3;
   color: black;
+}
+
+.popup #score {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: .5rem 1rem;
+  background: #f5ea6b;
+  color: black;
+  border-radius: 1rem 0 0 0;
+  font-size: 1.5rem;
 }
 
 .hidden {

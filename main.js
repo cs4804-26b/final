@@ -9,11 +9,9 @@ const hidePopup = _ => {
 
 /**
  * Shows the movie popup with information about the given movie.
- * @param movie {Object} The movie to show information about.
+ * @param movie {Movie} The movie to show information about.
  */
 const showMoviePopup = movie => {
-  console.log(movie);
-
   const popup = document.getElementById("movie-popup");
   if (visible != popup)
     hidePopup();
@@ -23,19 +21,33 @@ const showMoviePopup = movie => {
   const title = popup.querySelector("#title");
   title.textContent = movie.title;
 
+  const overview = popup.querySelector("#overview");
+  overview.textContent = movie.overview;
+
+  const score = popup.querySelector("#score");
+  score.textContent = movie.score + " / 10";
+
   const genres = popup.querySelector("#genres");
-  genres.replaceChildren(movie.genres.map(genre => {
+  genres.replaceChildren(...movie.genres.map(genre => {
     const element = document.createElement("li");
-    element.innerText = genre.name;
+    element.innerText = genre;
     return element;
   }));
 
   const actors = popup.querySelector("#actors");
-  actors.replaceChildren(movie.actors.map(actor => {
+  actors.replaceChildren(...movie.actors.map(actor => {
     const element = document.createElement("li");
     element.innerText = actor.name;
     return element;
   }));
+
+  let collection = popup.querySelector("#collection");
+  if (movie.collection) {
+    collection.innerHTML = "Part of the collection <i>" + movie.collection.name + "</i>";
+    collection.classList.remove("hidden");
+  } else if (collection) {
+    collection.classList.add("hidden");
+  }
 };
 
 const showLinkPopup = link => {
