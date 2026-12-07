@@ -1,0 +1,292 @@
+{
+  "createdBy": "model/calibrate.mjs",
+  "realData": "data/processed/cases.csv",
+  "flows": "gravity model from data/rawData/states-10m.json",
+  "timeline": "2020-03-01 .. 2021-03-01 (366 days)",
+  "objective": "RMSE between simulated and real national reported cases per 100k per day (7-day average)",
+  "real": {
+    "peakPer100k": 78.1,
+    "peakDate": "2021-01-08",
+    "totalReportedPct": 8.55
+  },
+  "variants": [
+    {
+      "label": "A constant",
+      "rmse": 8.152,
+      "peakPer100k": 64.9,
+      "peakDate": "2020-12-28",
+      "totalReportedPct": 7.11,
+      "medianStateRmse": 18.03,
+      "worstStates": [
+        "38: 44.4",
+        "46: 37.6",
+        "19: 30.5"
+      ],
+      "params": {
+        "r0": 1.4978546276905962,
+        "reportingRate": 0.1450830992858456,
+        "baseCoupling": 0.05,
+        "seedStates": [
+          "36",
+          "53",
+          "06"
+        ],
+        "seedPerMillion": 30.84661178106142,
+        "seedPerMillionByState": null,
+        "seedStartDay": 0,
+        "interventionStrength": 0,
+        "interventionStartDay": 0,
+        "interventionEndDay": null,
+        "transmissionSchedule": null
+      }
+    },
+    {
+      "label": "B intervention",
+      "rmse": 4.595,
+      "peakPer100k": 68.9,
+      "peakDate": "2020-12-27",
+      "totalReportedPct": 8.11,
+      "medianStateRmse": 16.14,
+      "worstStates": [
+        "38: 41.0",
+        "46: 33.6",
+        "06: 28.9"
+      ],
+      "params": {
+        "r0": 1.5913944821687682,
+        "reportingRate": 0.1572414248289171,
+        "baseCoupling": 0.05,
+        "seedStates": [
+          "36",
+          "53",
+          "06"
+        ],
+        "seedPerMillion": 1989.1991569191998,
+        "seedPerMillionByState": null,
+        "seedStartDay": 0,
+        "interventionStrength": 0.22077744586677647,
+        "interventionStartDay": 44,
+        "interventionEndDay": 234,
+        "transmissionSchedule": null
+      }
+    },
+    {
+      "label": "C schedule",
+      "rmse": 2.97,
+      "peakPer100k": 68.4,
+      "peakDate": "2020-12-31",
+      "totalReportedPct": 8.55,
+      "medianStateRmse": 18.78,
+      "worstStates": [
+        "38: 43.8",
+        "15: 40.8",
+        "06: 40.4"
+      ],
+      "params": {
+        "r0": 2.5,
+        "reportingRate": 0.25,
+        "baseCoupling": 0.010520039741028216,
+        "seedStates": [
+          "36",
+          "53",
+          "06"
+        ],
+        "seedPerMillion": 282.90772086994036,
+        "seedPerMillionByState": null,
+        "seedStartDay": 0,
+        "interventionStrength": 0,
+        "interventionStartDay": 0,
+        "interventionEndDay": null,
+        "transmissionSchedule": [
+          [
+            0,
+            1.4535
+          ],
+          [
+            30,
+            0.7639
+          ],
+          [
+            60,
+            0.366
+          ],
+          [
+            90,
+            0.3773
+          ],
+          [
+            120,
+            0.7461
+          ],
+          [
+            150,
+            0.4572
+          ],
+          [
+            180,
+            0.4371
+          ],
+          [
+            210,
+            0.4821
+          ],
+          [
+            240,
+            0.7116
+          ],
+          [
+            270,
+            0.5514
+          ],
+          [
+            300,
+            0.5599
+          ],
+          [
+            330,
+            0.4774
+          ],
+          [
+            360,
+            0.3501
+          ]
+        ]
+      }
+    },
+    {
+      "label": "D schedule + data seeds",
+      "rmse": 2.982,
+      "peakPer100k": 68.4,
+      "peakDate": "2020-12-31",
+      "totalReportedPct": 8.55,
+      "medianStateRmse": 13.89,
+      "worstStates": [
+        "38: 44.1",
+        "46: 37.0",
+        "15: 29.3"
+      ],
+      "params": {
+        "r0": 2.5,
+        "reportingRate": 0.25,
+        "baseCoupling": 0.03025206188172009,
+        "seedStates": [
+          "36",
+          "53",
+          "06"
+        ],
+        "seedPerMillion": 50,
+        "seedPerMillionByState": {
+          "10": 29.784,
+          "11": 65.286,
+          "12": 27.328,
+          "13": 33.081,
+          "15": 14.959,
+          "16": 22.65,
+          "17": 42.091,
+          "18": 26.473,
+          "19": 13.443,
+          "20": 13.331,
+          "21": 11.913,
+          "22": 99.825,
+          "23": 22.387,
+          "24": 23.525,
+          "25": 83.708,
+          "26": 66.466,
+          "27": 11.299,
+          "28": 31.827,
+          "29": 18.754,
+          "30": 17.912,
+          "31": 8.598,
+          "32": 35.055,
+          "33": 24.035,
+          "34": 174.286,
+          "35": 14.192,
+          "36": 374.806,
+          "37": 13.485,
+          "38": 15.491,
+          "39": 17.027,
+          "40": 13.232,
+          "41": 15.872,
+          "42": 31.876,
+          "44": 35.598,
+          "45": 19.257,
+          "46": 11.648,
+          "47": 28.327,
+          "48": 11.348,
+          "49": 26.264,
+          "50": 45.976,
+          "51": 12.892,
+          "53": 76.736,
+          "54": 8.659,
+          "55": 24.331,
+          "56": 19.974,
+          "01": 20.386,
+          "02": 18.832,
+          "04": 16.233,
+          "05": 19.985,
+          "06": 20.433,
+          "08": 49.956,
+          "09": 69.569
+        },
+        "seedStartDay": 0,
+        "interventionStrength": 0,
+        "interventionStartDay": 0,
+        "interventionEndDay": null,
+        "transmissionSchedule": [
+          [
+            0,
+            1.4867
+          ],
+          [
+            30,
+            0.758
+          ],
+          [
+            60,
+            0.3526
+          ],
+          [
+            90,
+            0.3586
+          ],
+          [
+            120,
+            0.6842
+          ],
+          [
+            150,
+            0.3902
+          ],
+          [
+            180,
+            0.3785
+          ],
+          [
+            210,
+            0.4296
+          ],
+          [
+            240,
+            0.6913
+          ],
+          [
+            270,
+            0.5507
+          ],
+          [
+            300,
+            0.5683
+          ],
+          [
+            330,
+            0.4973
+          ],
+          [
+            360,
+            0.3696
+          ]
+        ]
+      }
+    }
+  ]
+}
