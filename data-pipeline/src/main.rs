@@ -1,9 +1,11 @@
 mod cases;
 mod config;
 mod export;
+mod geography_to_fips;
 mod model_data;
 mod population;
 mod types;
+mod vaccinations;
 use anyhow::Result;
 
 fn main() -> Result<()> {
@@ -24,9 +26,14 @@ fn main() -> Result<()> {
     let processed_population = population::process_population(&population_records)?;
 
     cases::normalize_cases(&mut processed_records, &processed_population)?;
+    let vaccination_path = config::raw_vaccinations_path();
+    let vaccination_records = vaccinations::load_vaccinations(&vaccination_path)?;
+    let processed_vaccinations =
+        vaccinations::process_vaccinations(&vaccination_records, &processed_population)?;
 
     let model_population = model_data::prepare_model_population(&processed_population);
     let model_cases = model_data::prepare_model_cases(&processed_records, &model_population)?;
+    let model_vaccinations = model_data::prepare_model_vaccinations(&processed_vaccinations);
 
     let output_directory = config::processed_data_path();
     export::export_cases(&processed_records, &output_directory)?;
@@ -36,6 +43,12 @@ fn main() -> Result<()> {
 
     export::export_json(&model_population, &model_directory.join("population.json"))?;
     export::export_json(&model_cases, &model_directory.join("cases_daily.json"))?;
+
+    export::export_vaccinations(&processed_vaccinations, &output_directory)?;
+    export::export_json(
+        &model_vaccinations,
+        &model_directory.join("vaccinations_daily.json"),
+    )?;
 
     Ok(())
 }

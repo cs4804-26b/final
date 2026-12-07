@@ -62,3 +62,49 @@ pub struct ProcessedPopulationRecord {
     pub state: String,
     pub population: u64,
 }
+
+// Represents the RELEVANT fields from the original CDC vaccination dataset.
+// I renamed a bunch of the columns so that it matches the standard naming in place and to avoid typing super long column names
+#[derive(Debug, Deserialize)]
+pub struct RawVaccinationRecord {
+    #[serde(rename = "Date")]
+    pub date: String,
+
+    #[serde(rename = "Location")]
+    pub abbreviation: String,
+
+    #[serde(rename = "Administered_Dose1_Recip")]
+    pub first_dose: String,
+
+    #[serde(rename = "Administered_Dose1_Pop_Pct")]
+    pub first_dose_percent: f64,
+
+    #[serde(rename = "Series_Complete_Yes")]
+    pub primary_series: String,
+
+    #[serde(rename = "Series_Complete_Pop_Pct")]
+    pub primary_series_percent: f64,
+
+    #[serde(rename = "Additional_Doses")]
+    pub additional_doses: Option<String>,
+}
+
+// Represents the cleaned/standardized state-level vaccination observation.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProcessedVaccinationRecord {
+    pub date: String,
+    pub state: String,
+    pub fips: String,
+    pub abbreviation: String,
+
+    pub first_dose: u64,
+    pub primary_series: u64,
+    pub additional_doses: Option<u64>,
+
+    pub first_dose_coverage: f64,
+    pub primary_series_coverage: f64,
+
+    pub reporting_correction: bool,
+    pub inferred_record: bool,
+}

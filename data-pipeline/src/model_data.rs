@@ -1,12 +1,13 @@
-use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord};
+use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord, ProcessedVaccinationRecord};
 
 use anyhow::{Context, Result, ensure};
 use chrono::{Duration, NaiveDate};
 use std::collections::BTreeMap;
 
-const MODEL_START_DATE: &str = "2020-03-01";
-const MODEL_END_DATE: &str = "2022-03-01";
-const MODEL_DAYS: usize = 731;
+// For easier flexibility/changes all model data will use this same start date and end date constant
+pub const MODEL_START_DATE: &str = "2020-03-01";
+pub const MODEL_END_DATE: &str = "2022-03-01";
+pub const MODEL_DAYS: usize = 731;
 
 /*
 Function: prepare_model_population
@@ -85,4 +86,25 @@ pub fn prepare_model_cases(
     }
 
     Ok(state_cases)
+}
+
+/*
+Function: prepare_model_vaccinations
+Parameters: records - slice of processed vaccination records
+Returns: BTreeMap containing FIPS-keyed vaccination covereage
+Description: extracts cumulative primary series vaccination coverage for every state on every simulation day
+*/
+pub fn prepare_model_vaccinations(
+    records: &[ProcessedVaccinationRecord],
+) -> BTreeMap<String, Vec<f64>> {
+    let mut state_vaccinations = BTreeMap::new();
+
+    for record in records {
+        state_vaccinations
+            .entry(record.fips.clone())
+            .or_insert_with(|| Vec::with_capacity(MODEL_DAYS))
+            .push(record.primary_series_coverage);
+    }
+
+    state_vaccinations
 }

@@ -5,7 +5,7 @@ use std::path::Path;
 use anyhow::Result;
 use serde::Serialize;
 
-use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord};
+use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord, ProcessedVaccinationRecord};
 
 /*
 Function: export_cases_csv
@@ -140,5 +140,46 @@ pub fn export_json<T: Serialize>(data: &T, path: &Path) -> Result<()> {
     serde_json::to_writer_pretty(&mut writer, data)?;
 
     writer.flush()?;
+    Ok(())
+}
+
+/*
+Function: export_vaccinations_csv
+Parameters: records - slice of processed vaccination records
+            path - destination CSV file path
+Returns: successful completion or an error
+Description: serializes vaccination records into a CSV file
+*/
+pub fn export_vaccinations_csv(records: &[ProcessedVaccinationRecord], path: &Path) -> Result<()> {
+    let mut writer = csv::Writer::from_path(path)?;
+
+    for record in records {
+        writer.serialize(record)?;
+    }
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_vaccinations
+Parameters: records - slice of processed vaccination records
+            directory - destination output directory
+Returns: successful completion or an error
+Description: exports processed vaccination data as CSV and JSON
+*/
+pub fn export_vaccinations(records: &[ProcessedVaccinationRecord], directory: &Path) -> Result<()> {
+    fs::create_dir_all(directory)?;
+
+    let csv_path = directory.join("vaccinations.csv");
+    let json_path = directory.join("vaccinations.json");
+
+    export_vaccinations_csv(records, &csv_path)?;
+    export_json(&records, &json_path)?;
+
+    println!("CSV exported to: {}", csv_path.display());
+    println!("JSON exported to: {}", json_path.display());
+
     Ok(())
 }
