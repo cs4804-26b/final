@@ -1,20 +1,13 @@
-import Image from "next/image";
 // Header code from: https://hyperui.dev/components/marketing/headers/
 import { Slider } from "@/components/ui/slider"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarHeader, SidebarProvider,
-} from "@/components/ui/sidebar"
+import { MapView } from "@/components/map-view"
 
 
 export default function Home() {
   return (
       <>
 
-        <header className="bg-gray-100 font-sans">
+        <header className="shrink-0 bg-gray-100 font-sans">
           <div className="mx-auto flex h-16 w-full items-center gap-8 px-4 sm:px-6 lg:px-8 ">
             <a className="block text-teal-600" href="#">
               <span className="sr-only">Home</span>
@@ -83,20 +76,24 @@ export default function Home() {
           </nav>
         </header>
 
-        <div className="relative w-3/7 left-1/2 -translate-x-1/2 flex items-center justify-end top-4/5 md:justify-between bg-gray-100 py-5 rounded-md px-3">
-          <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
-            -
+        <main className="relative min-h-0 w-full flex-1">
+          <MapView />
+
+          <div className="absolute bottom-8 left-1/2 z-[1000] w-3/7 -translate-x-1/2 flex items-center justify-end md:justify-between bg-gray-100 py-5 rounded-md px-3">
+            <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
+              -
+            </div>
+            <Slider
+                defaultValue={[0]}
+                max={100}
+                step={1}
+                className="mx-auto w-full max-w-2xl bg-gray-600 rounded-md"
+            />
+            <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
+              +
+            </div>
           </div>
-          <Slider
-              defaultValue={[75]}
-              max={100}
-              step={1}
-              className="mx-auto w-full max-w-2xl bg-gray-600 rounded-md"
-          />
-          <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
-            +
-          </div>
-        </div>
+        </main>
 
 
 

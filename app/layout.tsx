@@ -5,19 +5,19 @@ import { AppSidebar } from "@/components/app-sidebar";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-      // <html lang="en">
-      <body className="min-h-full flex flex-col ">
-      <SidebarProvider className="[--sidebar-width:40rem] [--sidebar-width-mobile:20rem]">
-        <div className="flex-1">
+     <html lang="en">
+      <body className="h-svh overflow-hidden">
+      <SidebarProvider className="h-svh min-h-0 overflow-hidden [--sidebar-width:40rem] [--sidebar-width-mobile:20rem]">
+        <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden">
           {children}
-          <header className="flex items-center">
-            <SidebarTrigger className="ml-auto flex justify-start" />
-          </header>
+          <div className="absolute top-20 right-3 z-[1000] rounded-md bg-gray-100 shadow-sm">
+            <SidebarTrigger />
+          </div>
         </div>
         <AppSidebar />
       </SidebarProvider>
       </body>
-      // </html>
+      </html>
   );
 }
 
