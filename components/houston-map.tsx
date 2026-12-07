@@ -1,0 +1,120 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet"
+import L from "leaflet"
+import type { Feature, FeatureCollection } from "geojson"
+import "leaflet/dist/leaflet.css"
+
+const DATA_URL = "/data/houston_data.geojson"
+
+const SERVICE_COLORS: Record<string, string> = {
+  LIMITED: "#0d9488",
+}
+const DEFAULT_COLOR = "#6366f1"
+
+function style(feature?: Feature) {
+  const type = feature?.properties?.SERVICE_TY as string | undefined
+  const color = (type && SERVICE_COLORS[type]) || DEFAULT_COLOR
+  
+  return { 
+    color,
+    weight: 1, 
+    fillColor: color, 
+    fillOpacity: 0.35 
+  }
+}
+
+function onEachFeature(feature: Feature, layer: L.Layer) {
+  const p = feature.properties ?? {}
+  const div = document.createElement("div")
+  const name = document.createElement("strong")
+
+  name.textContent = String(p.ENTITY_NAM ?? "Unknown")
+  div.append(name)
+
+  for (const [label, value] of [
+    ["Service type", p.SERVICE_TY],
+    ["Jurisdiction", p.Jurisdiction],
+  ]) 
+  {
+    const row = document.createElement("div")
+    row.textContent = `${label}: ${value ?? "n/a"}`
+    div.append(row)
+  }
+
+  layer.bindPopup(div)
+}
+
+// Fit the map view to the loaded data once.
+function FitBounds({ data }: { data: FeatureCollection }) {
+  const map = useMap()
+
+  useEffect(() => {
+    const bounds = L.geoJSON(data).getBounds()
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [20, 20] })
+  }, [data, map])
+
+  return null
+}
+
+// Leaflet doesn't detect container size changes
+function AutoResize() {
+  const map = useMap()
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize())
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
+  }, [map])
+  
+  return null
+}
+
+export default function HoustonMap() {
+  const [data, setData] = useState<FeatureCollection | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch(DATA_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json() as Promise<FeatureCollection>
+      })
+      .then((json) => {
+        if (!cancelled) setData(json)
+      })
+      .catch((err: Error) => {
+        if (!cancelled) setError(err.message)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  return (
+    <MapContainer
+      center={[29.76, -95.37]}
+      zoom={10}
+      className="h-full w-full"
+    >
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <AutoResize />
+      {data && (
+        <>
+          <GeoJSON data={data} style={style} onEachFeature={onEachFeature} />
+          <FitBounds data={data} />
+        </>
+      )}
+      {error && (
+        <div className="absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">
+          Failed to load map data: {error}
+        </div>
+      )}
+    </MapContainer>
+  )
+}
