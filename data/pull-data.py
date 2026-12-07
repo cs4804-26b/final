@@ -110,7 +110,7 @@ def get_debut_network(details: dict) -> tuple[str | None, str]:
 
     if debut_network.strip().lower() in STREAMING_PLATFORMS:
         dist_type = "Direct to streaming"
-    else if debut_network.strip().lower() in BROADCAST_NETWORKS:
+    elif debut_network.strip().lower() in BROADCAST_NETWORKS:
         dist_type = "Broadcast"
     else:
         dist_type = "Cable"
