@@ -1,3 +1,11 @@
+## NBA three-point arc simulator
+
+The project replays recorded NBA field-goal attempts from 2020–21 through 2024–25 to measure how moving the three-point arc changes each team's scoring margin. The visualization can load the processed files directly from [`data/`](data/).
+
+See [Preprocessing and D3 data fields](PREPROCESSING.md) for the Python pipeline, validation results, and scoring assumptions. The five original season ZIPs are available in the [NBA shot data repository](https://github.com/DomSamangy/NBA_Shots_04_25) under `NBA_2021_Shots.csv.zip` through `NBA_2025_Shots.csv.zip`.
+
+---
+
 Final Project - Interactive Data Visualization  
 ===
 
