@@ -1,6 +1,7 @@
 * {
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 canvas#map {
@@ -12,13 +13,81 @@ canvas#map {
 }
 
 canvas {
-  background: radial-gradient(circle,#0b1f4f, #021223)
+  background: radial-gradient(circle, #0b1f4f, #021223);
 }
 
-section {
+.popup {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.popup>section {
+  display: block;
+  position: relative;
+  width: max-content;
+  height: max-content;
+  background: #020813;
+  color: #aaa;
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.popup header {
+  display: flex;
+  justify-content: space-between;
+  height: 4rem;
+  background: #101523;
+}
+
+.popup header h1 {
+  margin-block: auto;
+  margin-inline: 2rem;
+}
+
+.popup header button {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  background: #6f3335;
+  border: none;
+  outline: none;
+}
+
+.popup header svg {
+  width: 60%;
+  height: 60%;
+}
+
+.popup article {
+  margin: 2rem;
+}
+
+
+.popup ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.popup li {
+  border-radius: .3rem;
+  padding: .2rem .5rem;
+}
+
+.popup #genres li {
+  background: #ea8cf4;
+  color: black;
+}
+
+.popup #actors li {
+  background: #faa8b3;
+  color: black;
 }
 
 .hidden {

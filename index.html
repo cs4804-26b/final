@@ -11,8 +11,27 @@
 </head>
 <body>
   <canvas id="map"></canvas>
-  <section class="hidden">
-    This is where the popup should go
-  </section>
+  <div id="movie-popup" class="popup hidden">
+    <section>
+      <header>
+        <h1 id="title">The film title goes here</h1>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100">
+            <path stroke="black" stroke-width="15" stroke-linecap="round" d="M 5 95 L 95 5 M 95 95 L 5 5"/>
+          </svg>
+        </button>
+      </header>
+      <article>
+        <ul id="genres">
+          <li>action</li>
+          <li>adventure</li>
+        </ul>
+        <ul id="actors">
+          <li>John Smith</li>
+          <li>Jane Doe</li>
+        </ul>
+      </article>
+    </section>
+  </div>
 </body>
 </html>
