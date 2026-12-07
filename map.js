@@ -17,12 +17,9 @@ const onClicks = new Set();
 /** @type {number[]?} */
 let mouseDownPos = null;
 
-
-
-const EDGES_FILE = "edges-placeholder.csv" // Path to precomputed edges file
+const EDGES_FILE = "./edges-placeholder.csv" // Path to precomputed edges file
 const NODE_RADIUS = 20; //TO DO: have node radius correspond to movie popularity (setting a default radius for now) */
 const NO_COLLECTION_COLOR = "#e2b18b"; //color of nodes and links not part of a collection
-
 
 /** Maps a collection id to a distinct color @type {d3.ScaleOrdinal} */
 const collectionColor = d3.scaleOrdinal(d3.schemeSet3); //change scheme category to change collection colors
@@ -33,27 +30,86 @@ let strengthScale;
 /** Maps a link weight to a line width @type {d3.ScaleContinuous}*/
 let widthScale;
 
-// TO REPLACE?
-// const nodes = [
-//   { name: "a", r: 50, x: 100, y: 50 },
-//   { name: "b", r: 30, x: 50, y: 50 },
-//   { name: "c", r: 30, x: 100, y: 100 },
-// ];
-// const links = [
-//   { source: 0, target: 1, strength: 5 },
-//   { source: 0, target: 2, strength: 10 },
-// ];
-// const points = [];
+class Movie {
+  /** @type {{name: string, id: number}[]} */
+  actors;
+  /** @type {string[]} */
+  genres;
+  /** @type {number} */
+  id;
+  /** @type {string} */
+  overview;
+  /** @type {number} */
+  popularity;
+  /** @type {Date} */
+  released;
+  /** @type {string} */
+  title;
+  /** @type {number} */
+  score;
+  /** @type {number} */
+  votes;
 
-//Info about nodes, links, and points
-/** @type {{id: number, r: number, collection: number?}[]} */
+  /** @type {number} Simulation space radius. */
+  r;
+  /** @type {number} Simulation space x-coordinate. */
+  x;
+  /** @type {number} Simulation space y-coordinate. */
+  y;
+  /** @type {number} Simulation space x-velocity. */
+  vx;
+  /** @type {number} Simulation space y-velocity. */
+  vy;
+
+  /** @type {number} Canvas space radius. */
+  cr;
+  /** @type {number} Canvas space x-coordinate. */
+  cx;
+  /** @type {number} Canvas space y-coordinate. */
+  cy;
+
+  constructor(object) {
+    this.actors = [];
+    this.actors.push({ name: object.actor_name, id: object.actor_id });
+    this.genres = object.genres.split("|");
+    this.id = +object.id;
+    this.overview = object.overview;
+    this.popularity = +object.popularity;
+    this.released = new Date(object.release_year, object.release_month);
+    this.title = object.title;
+    this.score = +object.score;
+    this.votes = +object.votes;
+    this.r = NODE_RADIUS;
+  }
+
+  addData(object) {
+    this.actors.push({ name: object.actor_name, id: object.actor_name })
+  }
+}
+
+class Link {
+  /** @type {number | Movie} */
+  source;
+  /** @type {number | Movie} */
+  target;
+  /** @type {number} */
+  weight;
+  /** @type {number?} */
+  collection;
+
+  constructor(object) {
+    this.source = object.source;
+    this.target = object.target;
+    this.weight = object.weight;
+    this.collection = object.collection || null;
+  }
+}
+
+// Info about nodes and links
+/** @type {Movie[]} */
 const nodes = [];
-/** @type {{source: number|Object, target: number|Object, weight: number, collection: number?}[]} */
+/** @type {Link[]} */
 const links = [];
-const points = [];
-
-
-
 
 /**
  * Gets the squared distance between two points.
@@ -65,6 +121,22 @@ const points = [];
  */
 const dist2 = (x1, y1, x2, y2) => (x1 - x2) ** 2 + (y1 - y2) ** 2;
 
+/**
+ * Loads movies from a URL.
+ * @param url {string} The URL to load from.
+ */
+const loadMovies = async url => {
+  const csv = await d3.csv(url);
+  const map = new Map();
+  for (const row of csv) {
+    if (!map.has(row.id))
+      map.set(row.id, new Movie(row));
+    else
+      map.get(row.id).addData(row);
+  }
+  for (const node of map.values())
+    nodes.push(node);
+};
 
 /**
  * Loads the edges file, and builds the nodes and links arrays from it. 
@@ -75,38 +147,8 @@ const dist2 = (x1, y1, x2, y2) => (x1 - x2) ** 2 + (y1 - y2) ** 2;
  */
 const loadEdges = async file => {
   const rows = await d3.csv(file, d3.autoType); //parses CSV and waits until finished. Turns numbers into numbers and empty cells into null
-  const nodesById = new Map(); //lookup table from movie ID to node object
-
-  /**
-   * Gets the node with the given id, creating it if it does not exist yet
-   * @param id {number} Movie id.
-   * @returns {Object}
-   */
-  const getNode = id => {
-    if (!nodesById.has(id)) { //if node doesn't exist
-      const node = { id: id, r: NODE_RADIUS, collection: null }; // build the node object {id, r (radius), collection}
-      nodesById.set(id, node); //save node in lookup table
-      nodes.push(node); //appends node to end of 'nodes' array
-    }
-    return nodesById.get(id);
-  };
-
-  for (const row of rows) { //loop over every each
-    const source = getNode(row.source);
-    const target = getNode(row.target);
-    if (row.collection != null) { 
-      //put collectionID on both nodes if row.collection is not null
-      source.collection = row.collection;
-      target.collection = row.collection;
-    }
-    // source and target stay as ids here. forceLink swaps them for the nodes
-    links.push({ //add the edge to the 'links' array
-      source: row.source,
-      target: row.target,
-      weight: row.weight,
-      collection: row.collection,
-    });
-  }
+  for (const row of rows)
+    links.push(new Link(row));
 };
 
 /**
@@ -134,25 +176,24 @@ const withAlpha = (color, opacity) =>
  */
 const toCanvas = (x, y) => {
   return [
-    x * scale - position[0] + canvas.width / 2,
-    y * scale - position[1] + canvas.height / 2,
+    (x - position[0]) * scale + canvas.width / 2,
+    (y - position[1]) * scale + canvas.height / 2,
   ];
 };
 
 /**
  * Draws a node on the canvas.
- * @param node {{x: number, y: number, r: number}} The node to draw.
+ * @param node {Movie} The node to draw.
  */
 const drawNode = node => {
-  const [x, y] = toCanvas(node.x, node.y);
-  const r = node.r * scale;
+  [node.cx, node.cy] = toCanvas(node.x, node.y);
+  node.cr = node.r * scale;
   context.beginPath();
-  context.moveTo(x, y);
-  context.arc(x, y, r, 0, Math.PI * 2, false);
+  context.moveTo(node.cx, node.cy);
+  context.arc(node.cx, node.cy, node.cr, 0, Math.PI * 2, false);
   context.fillStyle = colorOf(node.collection);
   context.fill();
   context.fillStyle = "#000000";
-  points.push({...node, x: x, y: y, r: r});
 };
 
 /**
@@ -176,7 +217,6 @@ const drawLink = link => {
 /** Draws the nodes and links in the graph on the map canvas. */
 const draw = _ => {
   context.clearRect(0, 0, canvas.width, canvas.height);
-  points.splice(0, points.length);
   for (const link of links)
     drawLink(link);
   for (const node of nodes)
@@ -199,23 +239,21 @@ const mapMouseDown = event => {
 const mapMouseUp = event => {
   if (dist2(...mouseDownPos, event.clientX, event.clientY) < 9) {
     // cursor didn't move, this is a click
-    const point = d3.least(points, point => {
-      const d2 = (point.x - event.clientX) ** 2 + (point.y - event.clientY) ** 2;
-      if (d2 < point.r ** 2) return d2;
+    const node = d3.least(nodes, n => {
+      const d2 = (n.cx - event.clientX) ** 2 + (n.cy - event.clientY) ** 2;
+      if (d2 < n.cr ** 2) return d2;
     });
-    if (point) {
+    if (node)
       for (const listener of onClicks)
-        listener(point);
-      return;
-    }
+        listener(node);
   }
 };
 
 /** @param event {MouseEvent} */
 const mapMouseMove = event => {
   if (event.buttons & 1) {
-    position[0] -= event.movementX;
-    position[1] -= event.movementY;
+    position[0] -= event.movementX / scale;
+    position[1] -= event.movementY / scale;
     draw();
   }
 };
@@ -247,8 +285,8 @@ export const init = async _ => { //async to wait for CSV to finish loading
     return;
   }
 
+  await loadMovies("https://raw.githubusercontent.com/simirian/film-data/refs/heads/main/tmdb_movies.csv");
   await loadEdges(EDGES_FILE);
-
 
   /** Scale and weight calculations */
 
@@ -258,12 +296,10 @@ export const init = async _ => { //async to wait for CSV to finish loading
   strengthScale = d3.scaleLinear().domain([0, maxWeight]).range([0.05, 1]);
   widthScale = d3.scaleLinear().domain([0, maxWeight]).range([1, 8]);
 
-
-
   fillScreenWithCanvas();
   window.addEventListener("resize", fillScreenWithCanvas);
 
-  /** Start physics */
+  // Start physics
   simulation = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links) //springs between connected nodes
       .id(node => node.id) //match numbers in source/target to nodes

@@ -7,12 +7,35 @@ const hidePopup = _ => {
     visible.classList.add("hidden");
 };
 
+/**
+ * Shows the movie popup with information about the given movie.
+ * @param movie {Object} The movie to show information about.
+ */
 const showMoviePopup = movie => {
+  console.log(movie);
+
   const popup = document.getElementById("movie-popup");
   if (visible != popup)
     hidePopup();
   visible = popup;
   visible.classList.remove("hidden");
+
+  const title = popup.querySelector("#title");
+  title.textContent = movie.title;
+
+  const genres = popup.querySelector("#genres");
+  genres.replaceChildren(movie.genres.map(genre => {
+    const element = document.createElement("li");
+    element.innerText = genre.name;
+    return element;
+  }));
+
+  const actors = popup.querySelector("#actors");
+  actors.replaceChildren(movie.actors.map(actor => {
+    const element = document.createElement("li");
+    element.innerText = actor.name;
+    return element;
+  }));
 };
 
 const showLinkPopup = link => {
