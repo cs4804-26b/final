@@ -1,0 +1,407 @@
+[
+  {
+    "show": "Mork & Mindy (1978)",
+    "imdb_id": "tt0077053",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 2552,
+    "title": "Mork & Mindy",
+    "genres": [
+      "Comedy",
+      "Family",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 4,
+    "avg_ratings_per_season": {
+      "Season 1": 7.43,
+      "Season 2": 6.98,
+      "Season 3": 7.29,
+      "Season 4": 7.1
+    },
+    "age_rating": "TV-PG",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "ABC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/6qZsNHd5Kafc9AMQyKR5W6RRqIf.jpg"
+  },
+  {
+    "show": "Futurama (1999)",
+    "imdb_id": "tt0149460",
+    "isCutShort": "0",
+    "hasCliffhanger": "0",
+    "tmdb_id": 615,
+    "title": "Futurama",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 11,
+    "avg_ratings_per_season": {
+      "Season 1": 8.07,
+      "Season 2": 7.88,
+      "Season 3": 7.98,
+      "Season 4": 7.99,
+      "Season 5": 8.12,
+      "Season 6": 7.47,
+      "Season 7": 7.64,
+      "Season 8": 7.54,
+      "Season 9": 7.34,
+      "Season 10": 7.6,
+      "Season 11": 6.79
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "FOX",
+    "poster_url": "https://image.tmdb.org/t/p/w92/eM8bbTn8C8vUwwS6upzzm7gX31u.jpg"
+  },
+  {
+    "show": "The Expanse (2015)",
+    "imdb_id": "tt3230854",
+    "isCutShort": "0",
+    "hasCliffhanger": "0",
+    "tmdb_id": 63639,
+    "title": "The Expanse",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 6,
+    "avg_ratings_per_season": {
+      "Season 1": 7.97,
+      "Season 2": 8.37,
+      "Season 3": 8.72,
+      "Season 4": 8.4,
+      "Season 5": 8.24,
+      "Season 6": 8.13
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "Syfy",
+    "poster_url": "https://image.tmdb.org/t/p/w92/8djpxDeWpINnGhjpFXQjnBe6zbx.jpg"
+  },
+  {
+    "show": "Seinfeld (1989)",
+    "imdb_id": "tt0098904",
+    "isCutShort": "0",
+    "hasCliffhanger": "0",
+    "tmdb_id": 1400,
+    "title": "Seinfeld",
+    "genres": [
+      "Comedy"
+    ],
+    "number_of_seasons": 9,
+    "avg_ratings_per_season": {
+      "Season 1": 7.34,
+      "Season 2": 7.92,
+      "Season 3": 8.15,
+      "Season 4": 8.4,
+      "Season 5": 8.4,
+      "Season 6": 8.17,
+      "Season 7": 8.4,
+      "Season 8": 8.4,
+      "Season 9": 8.21
+    },
+    "age_rating": "TV-PG",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg"
+  },
+  {
+    "show": "Chuck (2007)",
+    "imdb_id": "tt0934814",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 1404,
+    "title": "Chuck",
+    "genres": [
+      "Action & Adventure",
+      "Comedy",
+      "Drama"
+    ],
+    "number_of_seasons": 5,
+    "avg_ratings_per_season": {
+      "Season 1": 8.14,
+      "Season 2": 8.5,
+      "Season 3": 8.63,
+      "Season 4": 8.21,
+      "Season 5": 8.12
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/vEZvGVVMjk1TRs59nfypTI5lAXj.jpg"
+  },
+  {
+    "show": "The Sopranos (1999)",
+    "imdb_id": "tt0141842",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 1398,
+    "title": "The Sopranos",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "number_of_seasons": 6,
+    "avg_ratings_per_season": {
+      "Season 1": 8.54,
+      "Season 2": 8.55,
+      "Season 3": 8.69,
+      "Season 4": 8.39,
+      "Season 5": 8.68,
+      "Season 6": 8.71
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "HBO",
+    "poster_url": "https://image.tmdb.org/t/p/w92/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg"
+  },
+  {
+    "show": "Deadwood (2004)",
+    "imdb_id": "tt0348914",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 1406,
+    "title": "Deadwood",
+    "genres": [
+      "Western",
+      "Crime",
+      "Drama"
+    ],
+    "number_of_seasons": 3,
+    "avg_ratings_per_season": {
+      "Season 1": 8.29,
+      "Season 2": 8.32,
+      "Season 3": 8.32
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "HBO",
+    "poster_url": "https://image.tmdb.org/t/p/w92/fWwxYAuqY4Na7fKI3Qq2nFWCwG8.jpg"
+  },
+  {
+    "show": "ALF (1986)",
+    "imdb_id": "tt0090390",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 4658,
+    "title": "ALF",
+    "genres": [
+      "Comedy",
+      "Family",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 4,
+    "avg_ratings_per_season": {
+      "Season 1": 7.41,
+      "Season 2": 7.63,
+      "Season 3": 7.32,
+      "Season 4": 7.29
+    },
+    "age_rating": "TV-G",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/shRed7ZrCRjdIMEYNx2YBVFkkNu.jpg"
+  },
+  {
+    "show": "Dallas (1978)",
+    "imdb_id": "tt0077000",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 40,
+    "title": "Dallas",
+    "genres": [
+      "Soap",
+      "Drama",
+      "Family"
+    ],
+    "number_of_seasons": 14,
+    "avg_ratings_per_season": {
+      "Season 1": 7.66,
+      "Season 2": 7.54,
+      "Season 3": 7.7,
+      "Season 4": 7.65,
+      "Season 5": 7.66,
+      "Season 6": 7.79,
+      "Season 7": 7.7,
+      "Season 8": 7.57,
+      "Season 9": 7.65,
+      "Season 10": 7.51,
+      "Season 11": 7.26,
+      "Season 12": 7.34,
+      "Season 13": 7.07,
+      "Season 14": 6.96
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "CBS",
+    "poster_url": "https://image.tmdb.org/t/p/w92/jmqo8bgHrhKYPc0RK5F71GHa8rm.jpg"
+  },
+  {
+    "show": "StartUp (2016)",
+    "imdb_id": "tt5028002",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 66310,
+    "title": "StartUp",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "number_of_seasons": 3,
+    "avg_ratings_per_season": {
+      "Season 1": 7.95,
+      "Season 2": 7.94,
+      "Season 3": 7.61
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Crackle",
+    "poster_url": "https://image.tmdb.org/t/p/w92/mXiB1e0x3iaRaaPPVhC1c7rgwPr.jpg"
+  },
+  {
+    "show": "Scrubs (2001)",
+    "imdb_id": "tt0285403",
+    "isCutShort": "0",
+    "hasCliffhanger": "0",
+    "tmdb_id": 4556,
+    "title": "Scrubs",
+    "genres": [
+      "Comedy"
+    ],
+    "number_of_seasons": 9,
+    "avg_ratings_per_season": {
+      "Season 1": 8.1,
+      "Season 2": 8.05,
+      "Season 3": 8.17,
+      "Season 4": 8.14,
+      "Season 5": 8.23,
+      "Season 6": 8.05,
+      "Season 7": 7.9,
+      "Season 8": 8.07,
+      "Season 9": 6.21
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "ABC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/w7ri7byEYLdciSZOwWHj6TUAX7j.jpg"
+  },
+  {
+    "show": "Merlin (2008)",
+    "imdb_id": "tt1199099",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 7225,
+    "title": "Merlin",
+    "genres": [
+      "Action & Adventure",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 5,
+    "avg_ratings_per_season": {
+      "Season 1": 7.88,
+      "Season 2": 8.05,
+      "Season 3": 8.13,
+      "Season 4": 8.26,
+      "Season 5": 8.17
+    },
+    "age_rating": "TV-PG",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "BBC One",
+    "poster_url": "https://image.tmdb.org/t/p/w92/8eR5Jg7CxsuCOEBU5wW0opObxpi.jpg"
+  },
+  {
+    "show": "Nurse Jackie (2009)",
+    "imdb_id": "tt1190689",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 18053,
+    "title": "Nurse Jackie",
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "number_of_seasons": 7,
+    "avg_ratings_per_season": {
+      "Season 1": 7.73,
+      "Season 2": 7.76,
+      "Season 3": 7.6,
+      "Season 4": 8.05,
+      "Season 5": 7.95,
+      "Season 6": 7.92,
+      "Season 7": 7.91
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "Showtime",
+    "poster_url": "https://image.tmdb.org/t/p/w92/efKrmVB9Jwmh6HxFjED6FyeOUpW.jpg"
+  },
+  {
+    "show": "Living with Yourself (2019)",
+    "imdb_id": "tt8880894",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 81532,
+    "title": "Living with Yourself",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "number_of_seasons": 1,
+    "avg_ratings_per_season": {
+      "Season 1": 7.38
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Netflix",
+    "poster_url": "https://image.tmdb.org/t/p/w92/fLo2TqZ4UHHZU0UJbhi3lraCJNu.jpg"
+  },
+  {
+    "show": "Brand New Cherry Flavor (2021)",
+    "imdb_id": "tt11343600",
+    "isCutShort": "0",
+    "hasCliffhanger": "1",
+    "tmdb_id": 129418,
+    "title": "Brand New Cherry Flavor",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "number_of_seasons": 1,
+    "avg_ratings_per_season": {
+      "Season 1": 7.22
+    },
+    "age_rating": "TV-MA",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Netflix",
+    "poster_url": "https://image.tmdb.org/t/p/w92/cX4acZbi2l4v051NJZfonqY0E3X.jpg"
+  },
+  {
+    "show": "Parks and Recreation (2009)",
+    "imdb_id": "tt1266020",
+    "isCutShort": "0",
+    "hasCliffhanger": "0",
+    "tmdb_id": 8592,
+    "title": "Parks and Recreation",
+    "genres": [
+      "Comedy"
+    ],
+    "number_of_seasons": 7,
+    "avg_ratings_per_season": {
+      "Season 1": 7.15,
+      "Season 2": 7.95,
+      "Season 3": 8.38,
+      "Season 4": 8.16,
+      "Season 5": 8.05,
+      "Season 6": 7.97,
+      "Season 7": 8.24
+    },
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC",
+    "poster_url": "https://image.tmdb.org/t/p/w92/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg"
+  }
+]

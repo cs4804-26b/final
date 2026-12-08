@@ -170,7 +170,7 @@ def get_show_from_imdb_id(imdb_id: str, imdb_lookup: dict[tuple[str, int], list[
 
 
 def process_json_file(input_path: str = "data.json", cutshort_json: str = "cutshort.json", cutshort_csv: str = "cutshort.csv",
-    other_json: str = "other_shows.json", other_csv: str = "other_shows.csv", unmatched_log: str = "unmatched_shows.json") -> list[dict]:
+    other_json: str = "other_shows.json", other_csv: str = "other_shows.csv", unmatched_log: str = "unmatched_shows.json"):
     """
     Process the input JSON file, enrich it with TMDb data, and save results to a json and csv file
     """
@@ -216,11 +216,12 @@ def process_json_file(input_path: str = "data.json", cutshort_json: str = "cutsh
             "hasCliffhanger": entry.get("hasCliffhanger"),
             **tmdb_info,
         }
-        if entry.get("isCutShort"):
+        if int(record["isCutShort"]) == 1:
             cutshort.append(record)
         else:
             other.append(record)
-        time.sleep(0.12)
+            # print(f"Processed {dataset_key}: isCutShort = {record['isCutShort']}")
+        time.sleep(0.1)  # To avoid hitting TMDb rate limits
 
     with open(cutshort_json, "w", encoding = "utf-8") as jf:
         json.dump(cutshort, jf, indent = 2)
@@ -252,9 +253,10 @@ def process_json_file(input_path: str = "data.json", cutshort_json: str = "cutsh
                     flat_row["genres"] = ", ".join(flat_row["genres"] or [])
                     flat_row["avg_ratings_per_season"] = json.dumps(flat_row["avg_ratings_per_season"])
                     writer.writerow(flat_row)
+    
 
-    print(f"Done. Matched: {len(cutshort) + len(other)} | Unmatched: {len(unmatched)} (saved to {unmatched_log})")
-    return cutshort + other
+    print(f"Done. Cutshort: {len(cutshort)} | Other: {len(other)} | Unmatched: {len(unmatched)} (saved to {unmatched_log})")
+    return
 
 
 if __name__ == "__main__":
