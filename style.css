@@ -1,151 +1,400 @@
+/* Contagion Map styles.
+   Palette: built around the chart's red (simulated) and violet (reported).
+   Map circles shade from lavender to deep red as cases rise, getting darker
+   the whole way. Arrows are deep indigo, darker than any circle. Light mode only. */
 
-/* General page styling */
-* {
-    box-sizing: border-box;
+:root {
+  color-scheme: light;
+  --bg: #f6f4fb;
+  --ink: #1d1530;
+  --ink-2: #6b6382;
+  --rule: #ddd7ea;
+  --land: #ffffff;
+  --land-edge: #c3b9db;
+  --focus: #6a4ce2;
+
+  --ramp-low: #c4b2ee;
+  --ramp-mid: #b257b8;
+  --ramp-high: #a3102b;
+  --sim: #d7263d;
+  --real: #6a4ce2;
+  --spread: #2a1d5c;
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
+
+* { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    color: #222222;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-/* Main page container */
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 25px;
+h1, h2, p { margin: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Page heading */
-h1, h2, h3 {
-    color: #111111;
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---- Header: title and one line, on a shared baseline ---------------------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 26px 40px 18px;
+  border-bottom: 1px solid var(--rule);
 }
 
-p {
-    color: #555555;
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
-/* Dashboard sections */
-.dashboard,
-.panel,
-.card {
-    background: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-    padding: 18px;
+.sub { color: var(--ink-2); font-size: 15px; }
+
+/* ---- Stage: map on the left, assumptions on the right ------------------------ */
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  align-items: start;
 }
 
-/* Map container */
-#mapWrap {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-    overflow: hidden;
+.map-area { padding: 22px 36px 18px 40px; min-width: 0; }
+
+.controls {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 22px 32px 22px 28px;
+  border-left: 1px solid var(--rule);
 }
+
+/* ---- Date and numbers --------------------------------------------------------- */
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 44px;
+}
+
+.date {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 54px;
+  line-height: 0.9;
+  min-width: 7.2em; /* keeps the numbers from jumping as the month name changes */
+}
+
+.stats { display: flex; flex-wrap: wrap; gap: 4px 34px; margin: 0; }
+.stats dt { font-size: 12.5px; color: var(--ink-2); }
+.stats dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.stats small {
+  margin-left: 6px;
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* ---- Timeline --------------------------------------------------------------------- */
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.track { flex: 1; min-width: 0; }
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.play {
+  flex: none;
+  width: 84px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 15px "Barlow", sans-serif;
+  cursor: pointer;
+}
+
+.play:hover { background: var(--real); }
+
+input[type="range"] {
+  width: 100%;
+  margin: 4px 0 0;
+  accent-color: var(--real);
+  cursor: pointer;
+}
+
+/* ---- Map ---------------------------------------------------------------------------- */
+
+.map-wrap { position: relative; margin-top: 6px; }
 
 #usMap {
-    display: block;
-    width: 100%;
-    background: #ffffff;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 290px);
+  min-height: 300px;
 }
 
-/* State boundaries */
+/* White states with a soft shadow, so the map stands off the tinted page. */
+.land { filter: drop-shadow(0 2px 6px rgba(42, 29, 92, 0.16)); }
+
 .state-shape {
-    fill: #f1f1f1;
-    stroke: #555555;
-    stroke-width: 0.8px;
+  fill: var(--land);
+  stroke: var(--land-edge);
+  stroke-width: 1.2px;
 }
 
-/* Infection markers */
 .state-marker {
-    stroke: #ffffff;
-    stroke-width: 1px;
-    cursor: pointer;
+  fill-opacity: 0.9;
+  stroke: var(--bg);
+  stroke-width: 1px;
+  cursor: pointer;
+  transition: r 90ms linear;
 }
 
-/* Tooltip */
-#tooltip {
-    display: none;
-    position: absolute;
-    z-index: 10;
-    background: #ffffff;
-    color: #222222;
-    border: 1px solid #aaaaaa;
-    border-radius: 5px;
-    padding: 10px;
-    font-size: 13px;
-    line-height: 1.5;
-    pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+.state-marker.is-selected { stroke: var(--ink); stroke-width: 2.5px; }
+
+.spread-arc {
+  fill: none;
+  stroke: var(--spread);
+  stroke-linecap: butt;
+  stroke-dasharray: 7 5;
+  animation: flow 0.8s linear infinite;
+  pointer-events: none;
 }
 
-/* Buttons */
-button {
-    background: #222222;
-    color: #ffffff;
-    border: 1px solid #222222;
-    border-radius: 5px;
-    padding: 9px 16px;
-    cursor: pointer;
-    font-size: 14px;
+.arrowhead { fill: var(--spread); }
+
+@keyframes flow { to { stroke-dashoffset: -12; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spread-arc { animation: none; stroke-dasharray: none; }
+  .state-marker { transition: none; }
 }
 
-button:hover {
-    background: #444444;
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--ink-2);
+  text-align: center;
 }
 
-/* Sliders */
-input[type="range"] {
-    accent-color: #333333;
-    cursor: pointer;
+.status[hidden] { display: none; }
+
+.tooltip {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  min-width: 180px;
+  max-width: 250px;
+  padding: 9px 12px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
 }
 
-/* Labels and controls */
-label {
-    color: #333333;
+.tooltip strong { display: block; font-size: 15px; font-family: var(--display); font-weight: 600; }
+.tooltip .muted { opacity: 0.72; }
+.tooltip ul { margin: 3px 0 0; padding-left: 15px; }
+
+/* ---- Map legend ----------------------------------------------------------------------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-2);
 }
 
-input,
-select {
-    accent-color: #333333;
+#sizeLegend { display: block; }
+
+
+/* ---- Assumptions ------------------------------------------------------------------------ */
+
+.controls h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 24px;
+  margin-bottom: 14px;
 }
 
-/* Status message */
-#status {
-    color: #555555;
+.scenario { margin: 0 0 20px; padding: 0; border: 0; display: grid; gap: 6px; }
+
+.scenario label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
 }
 
-/* Dashboard values */
-.dashboard strong,
-.card strong {
-    color: #111111;
+input[type="radio"],
+input[type="checkbox"] { accent-color: var(--real); }
+
+.slider { margin-bottom: 16px; }
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
 }
 
-/* Dividers */
-hr {
-    border: 0;
-    border-top: 1px solid #dddddd;
-    margin: 18px 0;
+.slider-head output {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-/* Loading message */
-#loading-message {
-    color: #444444;
+.control-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
 }
 
-/* Responsive layout */
-@media (max-width: 768px) {
-    .container {
-        padding: 12px;
-    }
+.toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 14px; }
 
-    .dashboard,
-    .panel,
-    .card {
-        padding: 12px;
-    }
+.reset {
+  padding: 6px 16px;
+  border: 1px solid var(--ink-2);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px "Barlow", sans-serif;
+  cursor: pointer;
+}
+
+.reset:hover { border-color: var(--ink); }
+
+/* ---- Chart: a narrow label column beside a wide plot ------------------------------------- */
+
+.chart-area {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 40px 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.chart-side h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.chart-legend {
+  margin: 12px 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.chart-legend li { display: flex; align-items: center; gap: 8px; }
+.swatch { display: inline-block; width: 20px; height: 0; }
+.swatch.sim { border-top: 3px solid var(--sim); }
+.swatch.real { border-top: 2px solid var(--real); }
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--real);
+  font: 500 14px "Barlow", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.chart-wrap { position: relative; min-width: 0; }
+
+#chart { display: block; width: 100%; height: auto; cursor: crosshair; }
+#chart .axis text { fill: var(--ink-2); font: 12px "Barlow", sans-serif; }
+#chart .axis line,
+#chart .axis path { stroke: var(--rule); }
+#chart .grid line { stroke: var(--rule); }
+#chart .grid path { display: none; }
+#chart .line-sim { fill: none; stroke: var(--sim); stroke-width: 2.5px; }
+#chart .line-real { fill: none; stroke: var(--real); stroke-width: 1.5px; }
+#chart .day-line { stroke: var(--ink); stroke-width: 1px; }
+#chart .hover-line { stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 3 3; }
+#chart .dot-sim { fill: var(--sim); stroke: var(--bg); stroke-width: 2px; }
+#chart .dot-real { fill: var(--real); stroke: var(--bg); stroke-width: 2px; }
+
+.data-table { margin-top: 14px; font-size: 13px; }
+.data-table summary { cursor: pointer; color: var(--ink-2); }
+.data-table table { margin-top: 6px; border-collapse: collapse; }
+.data-table th,
+.data-table td { padding: 2px 10px 2px 0; text-align: right; }
+.data-table th:first-child,
+.data-table td:first-child { text-align: left; }
+.data-table th { font-weight: 600; border-bottom: 1px solid var(--rule); }
+
+.foot { padding: 0 40px 30px 264px; }
+.foot p { max-width: 90ch; font-size: 12.5px; color: var(--ink-2); }
+
+/* ---- Narrow screens ------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .top { padding: 18px 18px 14px; }
+  h1 { font-size: 36px; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .map-area { padding: 16px 18px; }
+  .controls { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--rule); padding: 18px; }
+  .date { font-size: 40px; min-width: 0; }
+  .chart-area { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
+  .foot { padding: 0 18px 24px; }
 }

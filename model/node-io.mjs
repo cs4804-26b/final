@@ -8,5 +8,6 @@ export const readRepoText = (path) => fs.readFileSync(repoUrl(path), "utf8");
 export const readRepoJson = (path) => JSON.parse(readRepoText(path));
 export const repoFileExists = (path) => fs.existsSync(repoUrl(path));
 
-/** Use as loadInputs({ fetchJson: readRepoJsonAsync }) in Node. */
+/** Use as loadInputs({ fetchJson: readRepoJsonAsync, fetchText: readRepoTextAsync }) in Node. */
 export const readRepoJsonAsync = async (path) => readRepoJson(path);
+export const readRepoTextAsync = async (path) => readRepoText(path);
