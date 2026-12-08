@@ -775,7 +775,7 @@
       "Season 3": 7.61
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Crackle"
   },
   {
@@ -928,22 +928,22 @@
   },
   {
     "show": "Freaks and Geeks (1999)",
-    "imdb_id": "tt8778064",
+    "imdb_id": "tt0193676",
     "isCutShort": "1",
     "hasCliffhanger": "1",
-    "tmdb_id": 84647,
-    "title": "The Society",
+    "tmdb_id": 2382,
+    "title": "Freaks and Geeks",
     "genres": [
       "Drama",
-      "Sci-Fi & Fantasy"
+      "Comedy"
     ],
     "number_of_seasons": 1,
     "avg_ratings_per_season": {
-      "Season 1": 7.43
+      "Season 1": 8.69
     },
-    "age_rating": "TV-MA",
-    "distribution_type": "Direct to streaming",
-    "debut_network_or_platform": "Netflix"
+    "age_rating": "TV-14",
+    "distribution_type": "Broadcast",
+    "debut_network_or_platform": "NBC"
   },
   {
     "show": "Teenage Bounty Hunters (2020)",
@@ -1173,26 +1173,27 @@
   },
   {
     "show": "Las Vegas (2003)",
-    "imdb_id": "tt0112167",
+    "imdb_id": "tt0364828",
     "isCutShort": "1",
     "hasCliffhanger": "1",
-    "tmdb_id": 1649,
-    "title": "Sliders",
+    "tmdb_id": 2389,
+    "title": "Las Vegas",
     "genres": [
+      "Drama",
       "Action & Adventure",
-      "Sci-Fi & Fantasy"
+      "Crime"
     ],
     "number_of_seasons": 5,
     "avg_ratings_per_season": {
-      "Season 1": 7.44,
-      "Season 2": 7.24,
-      "Season 3": 6.67,
-      "Season 4": 6.67,
-      "Season 5": 5.43
+      "Season 1": 7.58,
+      "Season 2": 7.72,
+      "Season 3": 7.75,
+      "Season 4": 7.75,
+      "Season 5": 7.4
     },
-    "age_rating": "TV-PG",
+    "age_rating": "TV-14",
     "distribution_type": "Broadcast",
-    "debut_network_or_platform": "FOX"
+    "debut_network_or_platform": "NBC"
   },
   {
     "show": "The Dead Zone (2002)",
@@ -1299,23 +1300,25 @@
   },
   {
     "show": "Friday the 13th: The Series (1987)",
-    "imdb_id": "tt1641349",
+    "imdb_id": "tt0092357",
     "isCutShort": "1",
     "hasCliffhanger": "1",
-    "tmdb_id": 32754,
-    "title": "Terra Nova",
+    "tmdb_id": 2263,
+    "title": "Friday the 13th: The Series",
     "genres": [
-      "Sci-Fi & Fantasy",
       "Mystery",
-      "Action & Adventure"
+      "Sci-Fi & Fantasy",
+      "Drama"
     ],
-    "number_of_seasons": 1,
+    "number_of_seasons": 3,
     "avg_ratings_per_season": {
-      "Season 1": 7.22
+      "Season 1": 6.84,
+      "Season 2": 7.02,
+      "Season 3": 6.99
     },
-    "age_rating": "TV-14",
-    "distribution_type": "Broadcast",
-    "debut_network_or_platform": "FOX"
+    "age_rating": "TV-MA",
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "Syndication"
   },
   {
     "show": "Forever Knight (1992)",
@@ -1850,26 +1853,24 @@
   },
   {
     "show": "Timeless (2016)",
-    "imdb_id": "tt2384811",
+    "imdb_id": "tt5511582",
     "isCutShort": "1",
     "hasCliffhanger": "0",
-    "tmdb_id": 46511,
-    "title": "Utopia",
+    "tmdb_id": 66786,
+    "title": "Timeless",
     "genres": [
-      "Mystery",
       "Drama",
-      "Comedy",
-      "Sci-Fi & Fantasy",
-      "Action & Adventure"
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
     ],
     "number_of_seasons": 2,
     "avg_ratings_per_season": {
-      "Season 1": 8.32,
-      "Season 2": 8.55
+      "Season 1": 8.01,
+      "Season 2": 8.25
     },
-    "age_rating": "TV-MA",
+    "age_rating": "TV-PG",
     "distribution_type": "Broadcast",
-    "debut_network_or_platform": "Channel 4"
+    "debut_network_or_platform": "NBC"
   },
   {
     "show": "Sledge Hammer! (1986)",
@@ -2406,24 +2407,26 @@
   },
   {
     "show": "Final Space (2018)",
-    "imdb_id": "tt2654580",
+    "imdb_id": "tt6317068",
     "isCutShort": "1",
     "hasCliffhanger": "1",
-    "tmdb_id": 51019,
-    "title": "Almost Human",
+    "tmdb_id": 74387,
+    "title": "Final Space",
     "genres": [
-      "Drama",
-      "Crime",
+      "Animation",
+      "Action & Adventure",
       "Sci-Fi & Fantasy",
-      "Action & Adventure"
+      "Comedy"
     ],
-    "number_of_seasons": 1,
+    "number_of_seasons": 3,
     "avg_ratings_per_season": {
-      "Season 1": 7.95
+      "Season 1": 8.46,
+      "Season 2": 8.1,
+      "Season 3": 8.15
     },
     "age_rating": "TV-14",
-    "distribution_type": "Broadcast",
-    "debut_network_or_platform": "FOX"
+    "distribution_type": "Cable",
+    "debut_network_or_platform": "Adult Swim"
   },
   {
     "show": "The Booth at the End (2011)",
@@ -2795,46 +2798,6 @@
     "age_rating": "TV-14",
     "distribution_type": "Cable",
     "debut_network_or_platform": "BBC America"
-  },
-  {
-    "show": "Happy (2017)",
-    "imdb_id": "tt2452242",
-    "isCutShort": "1",
-    "hasCliffhanger": "0",
-    "tmdb_id": 72339,
-    "title": "HAPPY!",
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Comedy",
-      "Action & Adventure"
-    ],
-    "number_of_seasons": 2,
-    "avg_ratings_per_season": {
-      "Season 1": 8.09,
-      "Season 2": 7.79
-    },
-    "age_rating": "TV-MA",
-    "distribution_type": "Cable",
-    "debut_network_or_platform": "Syfy"
-  },
-  {
-    "show": "Midnight Club (2022)",
-    "imdb_id": "tt13444912",
-    "isCutShort": "1",
-    "hasCliffhanger": "1",
-    "tmdb_id": 126254,
-    "title": "The Midnight Club",
-    "genres": [
-      "Mystery",
-      "Drama"
-    ],
-    "number_of_seasons": 1,
-    "avg_ratings_per_season": {
-      "Season 1": 7.28
-    },
-    "age_rating": "TV-MA",
-    "distribution_type": "Direct to streaming",
-    "debut_network_or_platform": "Netflix"
   },
   {
     "show": "American Vandal (2017)",
@@ -4129,7 +4092,7 @@
       "Season 1": 7.7
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Apple TV"
   },
   {
@@ -5021,23 +4984,23 @@
   },
   {
     "show": "Julie and the Phantoms (2020)",
-    "imdb_id": "tt6905686",
+    "imdb_id": "tt10183988",
     "isCutShort": "1",
     "hasCliffhanger": "1",
-    "tmdb_id": 82816,
-    "title": "Lovecraft Country",
+    "tmdb_id": 106292,
+    "title": "Julie and the Phantoms",
     "genres": [
-      "Drama",
-      "Mystery",
+      "Family",
+      "Comedy",
       "Sci-Fi & Fantasy"
     ],
     "number_of_seasons": 1,
     "avg_ratings_per_season": {
-      "Season 1": 7.64
+      "Season 1": 8.58
     },
-    "age_rating": "TV-MA",
-    "distribution_type": "Cable",
-    "debut_network_or_platform": "HBO"
+    "age_rating": "TV-G",
+    "distribution_type": "Direct to streaming",
+    "debut_network_or_platform": "Netflix"
   },
   {
     "show": "Infinity Train (2019)",
@@ -5304,7 +5267,7 @@
       "Season 2": 7.5
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "BET+"
   },
   {
@@ -5473,12 +5436,16 @@
     "title": "DC Super Hero Girls",
     "genres": [
       "Animation",
-      "Family"
+      "Action & Adventure",
+      "Family",
+      "Sci-Fi & Fantasy",
+      "Kids",
+      "Comedy"
     ],
     "number_of_seasons": 2,
     "avg_ratings_per_season": {
-      "Season 1": 7.9,
-      "Season 2": 8.5
+      "Season 1": 7.95,
+      "Season 2": 8.49
     },
     "age_rating": "TV-PG",
     "distribution_type": "Cable",
@@ -5855,7 +5822,7 @@
       "Season 1": 7.28
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Apple TV"
   },
   {
@@ -6253,7 +6220,7 @@
       "Season 2": 7.85
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "CBS All Access"
   },
   {
@@ -6931,7 +6898,7 @@
       "Season 1": 7.59
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Apple TV"
   },
   {
@@ -7970,7 +7937,7 @@
       "Season 2": 6.2
     },
     "age_rating": "NR",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "CW seed"
   },
   {
@@ -8154,7 +8121,7 @@
       "Season 1": 6.98
     },
     "age_rating": "TV-14",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Facebook Watch"
   },
   {
@@ -8552,7 +8519,7 @@
       "Season 2": 7.79
     },
     "age_rating": "B-15",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "Facebook Watch"
   },
   {
@@ -8656,7 +8623,7 @@
       "Season 2": 7.54
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "CBS All Access"
   },
   {
@@ -8694,7 +8661,7 @@
       "Season 1": 7.92
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "DC Universe"
   },
   {
@@ -9202,7 +9169,7 @@
     "debut_network_or_platform": "ABC"
   },
   {
-    "show": "Señora Acero: La Coyote (2014)",
+    "show": "Se\u00f1ora Acero: La Coyote (2014)",
     "imdb_id": "tt3904068",
     "isCutShort": "1",
     "hasCliffhanger": "-1",
@@ -10198,7 +10165,7 @@
       "Season 1": 7.93
     },
     "age_rating": "TV-MA",
-    "distribution_type": "Cable",
+    "distribution_type": "Direct to streaming",
     "debut_network_or_platform": "CBS All Access"
   },
   {

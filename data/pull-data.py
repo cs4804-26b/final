@@ -12,15 +12,15 @@ BASE = "https://api.themoviedb.org/3"
 
 # on-demand platforms
 STREAMING_PLATFORMS = {
-    "Netflix", "Crackle", "Prime Video", "HBO Max", "Youtube Premium", "Hulu", 
-    "Disney+", "AMC+", "Peacock", "Paramount+", "Apple TV", "BET+", "CBS All Access",
-    "CW Seed", "Facebook Watch", "DC Universe"
+    "netflix", "crackle", "prime video", "hbo max", "youtube premium", "hulu", 
+    "disney+", "amc+", "peacock", "paramount+", "apple tv", "bet+", "cbs all access",
+    "cw seed", "facebook watch", "dc universe"
 }
 
 # networks accessible via antenna
 BROADCAST_NETWORKS = {
-    "NBC", "ABC", "FOX", "CBS", "The CW", "Telemundo", "Channel 4", "BBC One",
-    "Citytv", "UPN", "The WB"
+    "nbc", "abc", "fox", "cbs", "the cw", "telemundo", "channel 4", "bbc one",
+    "citytv", "upn", "the wb"
 }
 
 def normalize_imdb_id(raw_id: str | None) -> str | None:
