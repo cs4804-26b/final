@@ -9,7 +9,37 @@
         button:hover {background: #fff; color: #7f75ae;}
         button:disabled {opacity:0.3; cursor: default;}
 
-        #continue {display: block; margin: 10px auto 30px;opacity:0; visibility: hidden;}
+        #continue {
+            margin: 10px auto 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            color: #fff;
+            border:none;
+            cursor: pointer;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            transition: color 0.2s;
+            
+            opacity: 0;
+            visibility: hidden;
+        }
+        #continue .chevron {
+            width: 36px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: nudge 1.4s ease-in-out infinite;
+        }
+
+        #continue:hover {color: #000;}
+        #continue:hover .chevron {animation-duration: 0.7s;}
+
+        @keyframes nudge {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(8px); }
+        }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -24,7 +54,7 @@
                     <rect x="400" y="40" width="150" height="100" fill="#000" stroke="#aba9b2"/>
                 </g>
 
-                <g id="cancel" opacity="0">
+                <g id="cancel">
                     <circle cx="470" cy="90" r="25" fill="#BF3317"/>
                     <circle cx="470" cy="90" r="22" fill="#000"/>
                     <rect x="448" y="86" width="44" height="8" fill="#BF3317" transform="rotate(45, 470, 90)"/>
@@ -44,18 +74,6 @@
                     </defs>
                     <use href="#person-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
                     <use href="#person-shape" fill="#000"/>
-                </g>
-
-                <g id="arm" opacity="0" transform="scale (0.90) translate(375,10) rotate(40, 110, 100)">
-                    <defs>
-                        <g id="arm-shape">
-                            <rect x="100" y="100" width="20" height="40"/>
-                            <circle cx="110" cy="95" r="10"/>
-                        </g>
-                    </defs>
-                    <use href="#arm-shape" fill="white" stroke="#aba9b2" stroke-width="3" stroke-linejoin="round"/>
-                    <use href="#arm-shape" fill="#000"/>
-
                 </g>
 
                 <g id="person-back" opacity="0" transform="translate(310, 0)">
@@ -100,7 +118,12 @@
             </text>
 
         </svg>
-        <button id="continue">See why shows get canceled</button>
+        <button id="continue">
+            <span class="label">Find out why</span>
+            <svg class="chevron" viewBox="0 0 28 16" aria-hidden="true">
+                <polyline points="2,2 14,14 26,2"/>
+            </svg>
+        </button>
     </div>
 
     <section id="charts" hidden>
@@ -114,23 +137,23 @@
 
     <script>
         /** To do:
-         * 
-         * Animate remote coming up
-         * animate remote click
          *fix color scheme
          * sad emoji above lane
          * */
+
+         gsap.set("#cancel", {autoAlpha: 0, transformOrigin: "50% 50%" })
         
         gsap.timeline()
             .to("#person", {x:320, duration: 4, delay: 2}) //moving to couch
             .set("#person", {opacity:0}) //hide front
             .set("#person-back", {opacity:1}) // show back
             .from("#person-back", {y:-25, duration: 0.8, ease:"bounce.out"}) //sit
-            .set("#arm", {opacity: 1}) //show arm
             .from("#caption1", { x: -400, opacity: 0, duration: 2, ease: "power3.out" }, 1)
             .from("#caption2", { x: 400, opacity: 0, duration: 2, ease: "power3.out" })
+            .to("#cancel", { autoAlpha: 1, duration: 0.01 })
+            .from("#cancel", { scale: 0, duration: 0.4, ease: "back.out(2)" }, "<")
+            .from("#cancel", { rotation: 35, duration: 1.2, ease: "elastic.out(1, 0.25)" }, "<0.2")
             .from('#caption3', { y: 0, opacity: 0, duration: 2, ease: "power3.out" })
-            .set("#cancel", {opacity:1})
             .to("#continue", {autoAlpha:1, duration:0.6}, "+=0.5");
 
 
