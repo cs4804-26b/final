@@ -108,3 +108,51 @@ pub struct ProcessedVaccinationRecord {
     pub reporting_correction: bool,
     pub inferred_record: bool,
 }
+
+// Relevant fields from the original BRFSS dataset.
+#[derive(Debug, Deserialize)]
+pub struct RawHealthRecord {
+    #[serde(rename = "Year")]
+    pub year: u16,
+
+    #[serde(rename = "Locationabbr")]
+    pub abbreviation: String,
+
+    #[serde(rename = "LocationID")]
+    pub fips: String,
+
+    #[serde(rename = "QuestionID")]
+    pub question_id: String,
+
+    #[serde(rename = "ResponseID")]
+    pub response_id: String,
+
+    #[serde(rename = "Break_Out")]
+    pub breakout: String,
+
+    #[serde(rename = "Data_value_type")]
+    pub value_type: String,
+
+    #[serde(rename = "Data_value")]
+    pub prevalence: Option<f64>,
+}
+
+// Standardized static health profile for an individual state.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProcessedHealthRecord {
+    pub year: u16,
+    pub state: String,
+    pub fips: String,
+    pub abbreviation: String,
+
+    pub age65_plus: f64,
+    pub obesity: f64,
+    pub diabetes: f64,
+    pub copd: f64,
+    pub kidney_disease: f64,
+    pub heart_disease: f64,
+    pub current_smoking: f64,
+    pub current_asthma: f64,
+    pub fair_or_poor_health: f64,
+}

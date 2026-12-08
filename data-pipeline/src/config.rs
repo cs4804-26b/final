@@ -19,3 +19,7 @@ pub fn model_data_path() -> PathBuf {
 pub fn raw_vaccinations_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/rawData/vaccinations.csv")
 }
+
+pub fn raw_health_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/rawData/brfss.csv")
+}
