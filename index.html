@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contagion Map | United States</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">UNITED STATES · SEIR SIMULATION</p>
+
+        <h1>Contagion Map</h1>
+
+        <p>Explore how an outbreak spreads across the United States over time.</p>
+
+      </div>
+
+      <div id="status">Loading map and simulation…</div>
+
+    </header>
+
+    <section class="dashboard">
+      <section class="panel">
+        <div>
+          <h2>Outbreak by state </h2>
+          
+          <p>Circle size and color show simulated new reported cases per 100,000 people.</p> 
+        
+        </div>
+        <div id="dateDisplay">March 1, 2020</div>
+        <div id="mapWrap">
+          
+          <svg id="usMap" role="img" aria-label="Map of the United States showing simulated COVID-19 cases by state"></svg>
+          
+          <div id="tooltip"></div> 
+        
+        </div>
+        <div>
+          
+          <span class="legend-title">Daily reported cases per 100k</span>
+          <span class="legend-dot small"></span><span>Lower</span>
+          <span class="legend-dot medium"></span><span>Moderate</span>
+          <span class="legend-dot large"></span><span>Higher</span>
+        
+        </div>
+        <div>
+          <hr>
+          <div>
+            <label for="daySlider">Simulation date</label>
+            <div>
+              
+              <button id="playButton" type="button">Play</button>
+              <span id="dayCount">Day 1 of 366</span>
+            
+            </div>
+          </div>
+          <input id="daySlider" type="range" min="0" max="365" value="0" step="1">
+          <div>
+            
+            <span>Mar 1, 2020</span>
+            <span>Mar 1, 2021</span>
+          
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section class="panel">
+          <h2>National overview</h2>
+          <div class="card">
+            
+            <span>Estimated new reported cases</span>
+            <strong id="nationalCases">—</strong>
+            <small>Across the United States on the selected date</small>
+          
+          </div>
+          <div class="card">
+            
+            <span>National daily rate</span>
+            <strong id="nationalRate">—</strong>
+            <small>Reported cases per 100,000 people</small>
+          
+          </div>
+          <div class="card">
+            
+            <span>Highest state rate</span>
+            <strong id="topState">—</strong>
+            <small id="topStateRate">—</small>
+          
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Simulation settings</h2>
+          <p>Adjust a parameter to rerun the SEIR simulation.</p>
+          <div>
+            
+            <div><label for="r0">Basic reproduction number (R₀)</label><output id="r0Value">2.5</output></div>
+            <input id="r0" type="range" min="1" max="4" step="0.1" value="2.5">
+          
+          </div>
+          <div>
+            
+            <div><label for="incubationDays">Incubation period</label><output id="incubationDaysValue">5 days</output></div>
+            <input id="incubationDays" type="range" min="2" max="10" step="0.5" value="5">
+          
+          </div>
+          <div>
+            
+            <div><label for="infectiousDays">Infectious period</label><output id="infectiousDaysValue">7 days</output></div>
+            <input id="infectiousDays" type="range" min="3" max="14" step="0.5" value="7">
+          
+          </div>
+          <div>
+            
+            <div><label for="vaccinationCoverage">Vaccination coverage</label><output id="vaccinationCoverageValue">10%</output></div>
+            <input id="vaccinationCoverage" type="range" min="0" max="0.9" step="0.01" value="0.1">
+          
+          </div>
+          <div>
+            
+            <div><label for="travelRestriction">Travel restriction</label><output id="travelRestrictionValue">0%</output></div>
+            <input id="travelRestriction" type="range" min="0" max="1" step="0.01" value="0">
+          
+          </div>
+        </section>
+      </aside>
+    </section>
+    <footer>Data geography: U.S. Atlas · Simulation: geographic SEIR model</footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #222222;
+    font-family: Arial, sans-serif;
+}
+
+/* Main page container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* Page heading */
+h1, h2, h3 {
+    color: #111111;
+}
+
+p {
+    color: #555555;
+}
+
+/* Dashboard sections */
+.dashboard,
+.panel,
+.card {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+/* Map container */
+#mapWrap {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#usMap {
+    display: block;
+    width: 100%;
+    background: #ffffff;
+}
+
+/* State boundaries */
+.state-shape {
+    fill: #f1f1f1;
+    stroke: #555555;
+    stroke-width: 0.8px;
+}
+
+/* Infection markers */
+.state-marker {
+    stroke: #ffffff;
+    stroke-width: 1px;
+    cursor: pointer;
+}
+
+/* Tooltip */
+#tooltip {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #aaaaaa;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Buttons */
+button {
+    background: #222222;
+    color: #ffffff;
+    border: 1px solid #222222;
+    border-radius: 5px;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #444444;
+}
+
+/* Sliders */
+input[type="range"] {
+    accent-color: #333333;
+    cursor: pointer;
+}
+
+/* Labels and controls */
+label {
+    color: #333333;
+}
+
+input,
+select {
+    accent-color: #333333;
+}
+
+/* Status message */
+#status {
+    color: #555555;
+}
+
+/* Dashboard values */
+.dashboard strong,
+.card strong {
+    color: #111111;
+}
+
+/* Dividers */
+hr {
+    border: 0;
+    border-top: 1px solid #dddddd;
+    margin: 18px 0;
+}
+
+/* Loading message */
+#loading-message {
+    color: #444444;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .dashboard,
+    .panel,
+    .card {
+        padding: 12px;
+    }
+}
