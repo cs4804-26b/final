@@ -1,4 +1,6 @@
-use crate::types::{ProcessedCaseRecord, ProcessedPopulationRecord, ProcessedVaccinationRecord};
+use crate::types::{
+    ProcessedCaseRecord, ProcessedPopulationRecord, ProcessedVaccinationRecord, StateFactorsRecord,
+};
 
 use anyhow::{Context, Result, ensure};
 use chrono::{Duration, NaiveDate};
@@ -107,4 +109,19 @@ pub fn prepare_model_vaccinations(
     }
 
     state_vaccinations
+}
+
+/*
+Function: prepare_model_state_factors
+Parameters: records - processed state factor records
+Returns: FIPS-keyed state factor lookup
+Description: prepares state level transmision and severity scores for simulation
+*/
+pub fn prepare_model_state_factors(
+    records: &[StateFactorsRecord],
+) -> BTreeMap<String, &StateFactorsRecord> {
+    records
+        .iter()
+        .map(|record| (record.fips.clone(), record))
+        .collect()
 }

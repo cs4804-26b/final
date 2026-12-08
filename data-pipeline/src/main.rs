@@ -6,6 +6,7 @@ mod geography_to_fips;
 mod health;
 mod model_data;
 mod population;
+mod state_factors;
 mod types;
 mod vaccinations;
 use anyhow::Result;
@@ -45,6 +46,13 @@ fn main() -> Result<()> {
     let behavior_records = behavior::load_behavior(&behavior_path)?;
     let processed_behavior = behavior::process_behavior(&behavior_records, &processed_population)?;
 
+    let processed_state_factors = state_factors::process_state_factors(
+        &processed_health,
+        &processed_behavior,
+        &processed_population,
+    )?;
+    let model_state_factors = model_data::prepare_model_state_factors(&processed_state_factors);
+
     let output_directory = config::processed_data_path();
     export::export_cases(&processed_records, &output_directory)?;
     export::export_population(&processed_population, &output_directory)?;
@@ -62,5 +70,11 @@ fn main() -> Result<()> {
 
     export::export_behavior(&processed_behavior, &output_directory)?;
     export::export_health(&processed_health, &output_directory)?;
+
+    export::export_state_factors(&processed_state_factors, &output_directory)?;
+    export::export_json(
+        &model_state_factors,
+        &model_directory.join("state_factors.json"),
+    )?;
     Ok(())
 }

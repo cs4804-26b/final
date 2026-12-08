@@ -299,3 +299,21 @@ pub struct ProcessedBehaviorRecord {
     pub gathering_medium: f64,
     pub gathering_large: f64,
 }
+
+// derived state level health and transmission indices
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StateFactorsRecord {
+    pub state: String,
+    pub fips: String,
+    pub population: u64,
+
+    pub age_score: f64,
+    pub chronic_disease_score: f64,
+
+    pub contact_score: f64,
+    pub lack_of_protection_score: f64,
+
+    pub severity_score: f64,
+    pub transmission_score: f64,
+}
