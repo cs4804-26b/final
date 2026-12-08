@@ -1,3 +1,4 @@
+mod behavior;
 mod cases;
 mod config;
 mod export;
@@ -40,6 +41,10 @@ fn main() -> Result<()> {
     let model_cases = model_data::prepare_model_cases(&processed_records, &model_population)?;
     let model_vaccinations = model_data::prepare_model_vaccinations(&processed_vaccinations);
 
+    let behavior_path = config::raw_behavior_path();
+    let behavior_records = behavior::load_behavior(&behavior_path)?;
+    let processed_behavior = behavior::process_behavior(&behavior_records, &processed_population)?;
+
     let output_directory = config::processed_data_path();
     export::export_cases(&processed_records, &output_directory)?;
     export::export_population(&processed_population, &output_directory)?;
@@ -55,6 +60,7 @@ fn main() -> Result<()> {
         &model_directory.join("vaccinations_daily.json"),
     )?;
 
+    export::export_behavior(&processed_behavior, &output_directory)?;
     export::export_health(&processed_health, &output_directory)?;
     Ok(())
 }

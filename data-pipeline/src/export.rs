@@ -6,7 +6,7 @@ use anyhow::Result;
 use serde::Serialize;
 
 use crate::types::{
-    ProcessedCaseRecord, ProcessedHealthRecord, ProcessedPopulationRecord,
+    ProcessedBehaviorRecord, ProcessedCaseRecord, ProcessedHealthRecord, ProcessedPopulationRecord,
     ProcessedVaccinationRecord,
 };
 /*
@@ -218,6 +218,47 @@ pub fn export_health(records: &[ProcessedHealthRecord], directory: &Path) -> Res
     let json_path = directory.join("health.json");
 
     export_health_csv(records, &csv_path)?;
+    export_json(&records, &json_path)?;
+
+    println!("CSV exported to: {}", csv_path.display());
+    println!("JSON exported to: {}", json_path.display());
+
+    Ok(())
+}
+
+/*
+Function: export_behavior_csv
+Parameters: records - slice of processed behavior records
+            path - destination CSV file path
+Returns: successful completion or an error
+Description: serializes processed behavior records into CSV
+*/
+pub fn export_behavior_csv(records: &[ProcessedBehaviorRecord], path: &Path) -> Result<()> {
+    let mut writer = csv::Writer::from_path(path)?;
+
+    for record in records {
+        writer.serialize(record)?;
+    }
+
+    writer.flush()?;
+
+    Ok(())
+}
+
+/*
+Function: export_behavior
+Parameters: records - slice of processed behavior records
+            directory - destination output directory
+Returns: successful completion or an error
+Description: exports processed behavioral data as CSV and JSON
+*/
+pub fn export_behavior(records: &[ProcessedBehaviorRecord], directory: &Path) -> Result<()> {
+    fs::create_dir_all(directory)?;
+
+    let csv_path = directory.join("behavior.csv");
+    let json_path = directory.join("behavior.json");
+
+    export_behavior_csv(records, &csv_path)?;
     export_json(&records, &json_path)?;
 
     println!("CSV exported to: {}", csv_path.display());
