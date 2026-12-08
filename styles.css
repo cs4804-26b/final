@@ -1,0 +1,26 @@
+* {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+canvas#map {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+canvas {
+  background: radial-gradient(circle,#0b1f4f, #021223)
+}
+
+section {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hidden {
+  display: none;
+}
