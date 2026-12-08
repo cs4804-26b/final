@@ -118,6 +118,20 @@ def get_debut_network(details: dict) -> tuple[str | None, str]:
     return debut_network, dist_type
 
 
+def get_show_poster_url(tmdb_id: str) -> str | None:
+    """
+    Given a TMDb ID, fetch the poster URL for the show
+    """
+    try:
+        details = tmdb_get(f"/tv/{tmdb_id}")
+        poster_path = details.get("poster_path")
+        if poster_path:
+            return f"https://image.tmdb.org/t/p/w92{poster_path}"
+    except requests.RequestException as exc:
+        print(f"Error fetching poster for TMDb ID {tmdb_id}: {exc}")
+    return None
+
+
 def get_show_from_imdb_id(imdb_id: str, imdb_lookup: dict[tuple[str, int], list[float]]) -> dict | None:
     """
     Given an IMDb id, get the corresponding TMDb show details 
@@ -151,11 +165,12 @@ def get_show_from_imdb_id(imdb_id: str, imdb_lookup: dict[tuple[str, int], list[
         "age_rating": age_rating,
         "distribution_type": distribution_type,
         "debut_network_or_platform": debut_network,
+        "poster_url": get_show_poster_url(tv_id),
     }
 
 
-def process_json_file(input_path: str = "data.json", output_json: str = "enriched_shows.json", output_csv: str = "enriched_shows.csv",
-    unmatched_log: str = "unmatched_shows.json") -> list[dict]:
+def process_json_file(input_path: str = "data.json", cutshort_json: str = "cutshort.json", cutshort_csv: str = "cutshort.csv",
+    other_json: str = "other_shows.json", other_csv: str = "other_shows.csv", unmatched_log: str = "unmatched_shows.json") -> list[dict]:
     """
     Process the input JSON file, enrich it with TMDb data, and save results to a json and csv file
     """
@@ -165,7 +180,8 @@ def process_json_file(input_path: str = "data.json", output_json: str = "enriche
     with open(input_path, encoding= "utf-8") as f:
         raw_data = json.load(f)
 
-    results = []
+    cutshort = []
+    other = []
     unmatched = []
 
     for dataset_key, entry in raw_data.items():
@@ -200,28 +216,45 @@ def process_json_file(input_path: str = "data.json", output_json: str = "enriche
             "hasCliffhanger": entry.get("hasCliffhanger"),
             **tmdb_info,
         }
-        results.append(record)
+        if entry.get("isCutShort"):
+            cutshort.append(record)
+        else:
+            other.append(record)
         time.sleep(0.12)
 
-    with open(output_json, "w", encoding = "utf-8") as jf:
-        json.dump(results, jf, indent = 2)
+    with open(cutshort_json, "w", encoding = "utf-8") as jf:
+        json.dump(cutshort, jf, indent = 2)
+
+    with open(other_json, "w", encoding = "utf-8") as jf:
+        json.dump(other, jf, indent = 2)
 
     with open(unmatched_log, "w", encoding = "utf-8") as uf:
         json.dump(unmatched, uf, indent = 2)
 
-    if results:
-        fieldnames = list(results[0].keys())
-        with open(output_csv, "w", newline = "", encoding = "utf-8") as cf:
+    if cutshort:
+        fieldnames = list(cutshort[0].keys())
+        with open(cutshort_csv, "w", newline = "", encoding = "utf-8") as cf:
             writer = csv.DictWriter(cf, fieldnames = fieldnames)
             writer.writeheader()
-            for row in results:
+            for row in cutshort:
                 flat_row = dict(row)
                 flat_row["genres"] = ", ".join(flat_row["genres"] or [])
                 flat_row["avg_ratings_per_season"] = json.dumps(flat_row["avg_ratings_per_season"])
                 writer.writerow(flat_row)
+    
+    if other:
+            fieldnames = list(other[0].keys())
+            with open(other_csv, "w", newline = "", encoding = "utf-8") as cf:
+                writer = csv.DictWriter(cf, fieldnames = fieldnames)
+                writer.writeheader()
+                for row in other:
+                    flat_row = dict(row)
+                    flat_row["genres"] = ", ".join(flat_row["genres"] or [])
+                    flat_row["avg_ratings_per_season"] = json.dumps(flat_row["avg_ratings_per_season"])
+                    writer.writerow(flat_row)
 
-    print(f"Done. Matched: {len(results)} | Unmatched: {len(unmatched)} (saved to {unmatched_log})")
-    return results
+    print(f"Done. Matched: {len(cutshort) + len(other)} | Unmatched: {len(unmatched)} (saved to {unmatched_log})")
+    return cutshort + other
 
 
 if __name__ == "__main__":
