@@ -30,6 +30,8 @@ export const SLIDERS = [
   { key: "infectiousDays", label: "Infectious period (days)", min: 3, max: 14, step: 0.5, default: 7 },
   { key: "vaccinationUptake", label: "Vaccine uptake (share of the real rollout)", min: 0, max: 1.5, step: 0.05, default: 1 },
   { key: "vaccinationStartDay", label: "Vaccination start (day)", min: 0, max: NUM_DAYS - 1, step: 1, default: REAL_VACCINATION_START_DAY },
+  // Used only when useHistoricalVaccinations is false (a hypothetical rollout).
+  { key: "vaccinationCoverage", label: "Vaccinated (hypothetical rollout)", min: 0, max: 0.9, step: 0.01, default: 0.65 },
   { key: "immunityDays", label: "Immunity lasts (days)", min: 60, max: 1095, step: 15, default: 255 },
   { key: "travelRestriction", label: "Travel restriction", min: 0, max: 1, step: 0.01, default: 0 },
 ];
@@ -82,10 +84,12 @@ export const DEFAULTS = {
   // How long immunity from infection or vaccination lasts, on average: people
   // leave R for S at rate 1/immunityDays (an SEIRS model). Infinity = permanent.
   immunityDays: CALIBRATION.immunityDays,
-  // Vaccination without real data (inputs.vaccination missing, or
-  // useRealVaccination false): coverage x efficacy moved S -> R over vaccRampDays.
-  useRealVaccination: true,
-  vaccinationCoverage: 0.1,
+  // true: follow the real vaccination data (inputs.vaccination), scaled by
+  // vaccinationUptake and shifted by vaccinationStartDay.
+  // false, or no data loaded: a hypothetical rollout, vaccinationCoverage x
+  // efficacy moved S -> R over vaccRampDays from vaccinationStartDay.
+  useHistoricalVaccinations: true,
+  vaccinationCoverage: 0.65, // about the real share fully vaccinated by early 2022
   // seeding
   seedStates: ["36", "53", "06"], // NY, WA, CA; used only when seedPerMillionByState is null
   seedPerMillion: 50, // infectious per million in each of seedStates
@@ -311,7 +315,7 @@ export function runSimulation(params, inputs) {
   const vacDone = new Float64Array(n);
   const vacEnd = p.vaccinationStartDay + p.vaccRampDays;
   // Real vaccination: people made immune by vaccine each day, per state.
-  const realVax = p.useRealVaccination && inputs.vaccination ? vaccineDoses(p, inputs, N, T) : null;
+  const realVax = p.useHistoricalVaccinations && inputs.vaccination ? vaccineDoses(p, inputs, N, T) : null;
   const wane = Number.isFinite(p.immunityDays) ? 1 / p.immunityDays : 0;
   const seedSet = new Set(p.seedStates);
   const contact = contactMultipliers(p.transmissionSchedule, T);
