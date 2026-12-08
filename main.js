@@ -61,6 +61,7 @@ const state = {
 };
 
 let names = {}; // fips -> state name
+let realCoverage = null; // real share fully vaccinated by the timeline's end (set on load)
 let centroids = {}; // fips -> [x, y] on the map
 let realNational = null; // population-weighted real curve
 let totalPop = 0;
@@ -83,14 +84,26 @@ const chartTip = d3.select("#chartTip");
 function runModel() {
   const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
   const params = clampParams(state.params, state.inputs.numDays);
-  // Historical data is used exactly as it happened: the locked vaccination
-  // sliders must not scale or shift it.
-  if (state.useHistoricalVaccinations) Object.assign(params, { vaccinationUptake: 1, vaccinationStartDay: REAL_VACCINATION_START_DAY });
-  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations }, state.inputs);
+  state.sim = runSimulation({ ...base, ...params, ...vaccinationParams(params), numDays: state.inputs.numDays, trackSpread: true }, state.inputs);
   state.scales = makeScales();
   drawSizeLegend();
   drawChart();
   renderDay();
+}
+
+// How the model vaccinates.
+// - Historical data on: the real rollout exactly as it happened.
+// - Off: the same real rollout (its timing and its differences between
+//   states), scaled so the country reaches the "Vaccinated" share and shifted
+//   to start on "Vaccines start". The sliders start at the real values, so
+//   unticking the box alone changes nothing; moving a slider does.
+// - No vaccination data loaded: the model's simple 90-day ramp.
+function vaccinationParams(params) {
+  if (!realCoverage) return { useHistoricalVaccinations: false };
+  if (state.useHistoricalVaccinations) {
+    return { useHistoricalVaccinations: true, vaccinationUptake: 1, vaccinationStartDay: REAL_VACCINATION_START_DAY };
+  }
+  return { useHistoricalVaccinations: true, vaccinationUptake: params.vaccinationCoverage / realCoverage };
 }
 
 // Scales are fixed across the whole run (not per day), so circle sizes can be
@@ -670,6 +683,16 @@ async function initialize() {
     ]);
     state.inputs = inputs;
     state.sliders = getSliders(inputs.numDays);
+    // The "Vaccinated" slider defaults to the real share of the country fully
+    // vaccinated by the end of the timeline (rounded to the slider's step), so
+    // its default reproduces the real rollout.
+    if (inputs.vaccination) {
+      const last = inputs.numDays - 1;
+      const pop = d3.sum(inputs.fips, (f) => inputs.population[f]);
+      const real = d3.sum(inputs.fips, (f) => inputs.vaccination[f][last] * inputs.population[f]) / pop;
+      realCoverage = Math.round(real * 100) / 100;
+      state.sliders.find((s) => s.key === "vaccinationCoverage").default = realCoverage;
+    }
     state.params = Object.fromEntries(state.sliders.map((s) => [s.key, s.default]));
     totalPop = d3.sum(inputs.fips, (f) => inputs.population[f]);
     if (inputs.realCases) {
