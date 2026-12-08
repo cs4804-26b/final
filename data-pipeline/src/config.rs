@@ -11,3 +11,19 @@ pub fn raw_population_path() -> PathBuf {
 pub fn processed_data_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/processed")
 }
+
+pub fn model_data_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data")
+}
+
+pub fn raw_vaccinations_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/rawData/vaccinations.csv")
+}
+
+pub fn raw_health_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/rawData/brfss.csv")
+}
+
+pub fn raw_behavior_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../data/rawData/health-behavior.csv")
+}
