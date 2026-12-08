@@ -5,16 +5,10 @@ d3.csv("shows_with_posters.csv").then(data => {
     shows = data;
 
     console.log("Shows loaded:", shows.length);
-    console.log("CSV columns:", data.columns);
-    console.log("First show:", shows[0]);
-
-    console.log("Shows with posters:",
-        shows.filter(d => d.poster_url).length
-    );
-
-    console.log("First poster URL:", shows[0].poster_url);
 
     createGrid();
+    setupNavigation();
+    setupComparison();
     selectShow(0);
 
 }).catch(error => {
@@ -51,12 +45,12 @@ function createGrid() {
         .attr("role", "button")
         .attr("aria-label", d => d.show || d.title)
         .on("click", (event, d) => {
-            selectShow(shows.indexOf(d));
+            handleShowClick(d);
         })
         .on("keydown", (event, d) => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                selectShow(shows.indexOf(d));
+                handleShowClick(d);
             }
         });
 
@@ -93,6 +87,15 @@ function createGrid() {
 
             return `translate(${x}, ${y})`;
         });
+}
+
+function handleShowClick(show) {
+
+    if (comparisonMode || isTransitioning) {
+        return;
+    }
+
+    selectShow(shows.indexOf(show));
 }
 
 function selectShow(index) {
@@ -156,3 +159,15 @@ d3.select("#next")
     .on("click", () => {
         selectShow(selectedIndex + 1);
     });
+
+function setupNavigation() {
+    d3.select("#prev")
+        .on("click", () => {
+            selectShow(selectedIndex - 1);
+        });
+
+    d3.select("#next")
+        .on("click", () => {
+            selectShow(selectedIndex + 1);
+        });
+}
