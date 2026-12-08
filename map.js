@@ -264,8 +264,19 @@ const mapMouseMove = event => {
 };
 
 /** @param event {WheelEvent} */
+// note: change this if toCanvas changes
 const mapWheel = event => {
-  scale = Math.max(0.1, Math.min(10, scale * (1 + event.deltaY / 100)));
+  event.preventDefault(); // stop page scrolling
+  const delta = -event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.002) * (event.ctrlKey ? 10 : 1);
+  const newScale = Math.max(0.1, Math.min(10, scale * 2 ** delta));
+  //cursor offset from the canvas center in screen pixels
+  const rect = canvas.getBoundingClientRect();
+  const dx = event.clientX - rect.left - canvas.width / 2;
+  const dy = event.clientY - rect.top - canvas.height / 2;
+  //move position so the world point under the cursor stays under the cursor
+  position[0] += dx / scale - dx / newScale;
+  position[1] += dy / scale - dy / newScale;
+  scale = newScale;
   draw();
 };
 
@@ -318,5 +329,5 @@ export const init = async _ => { //async to wait for CSV to finish loading
   canvas.addEventListener("mousedown", mapMouseDown);
   canvas.addEventListener("mouseup", mapMouseUp);
   canvas.addEventListener("mousemove", mapMouseMove);
-  window.addEventListener("wheel", mapWheel);
+  canvas.addEventListener("wheel", mapWheel, { passive: false }); //passive: false so event.preventDefault() works
 };
