@@ -20,6 +20,14 @@ function mark(sel,label,action){sel.attr('class','interactive').attr('tabindex',
 function label(g,x,y,t,attrs={}){let l=g.append('text').attr('x',x).attr('y',y).text(t);Object.entries(attrs).forEach(([k,v])=>l.attr(k,v));return l;}
 function card(parent,cls,big,small,color){const a=document.createElement('div');a.className=cls;const b=document.createElement('strong');b.textContent=big;if(color)b.style.color=color;const s=document.createElement('span');s.textContent=small;a.append(b,s);parent.append(a);}
 function init(data){records=data.records;meta=data.meta;
+  renderListingStory();
+  const named = records.filter(record => record.species);
+  const speciesCount = new Set(named.map(record => record.species)).size;
+  const namesAvailable = records.some(record => Object.hasOwn(record, 'species'));
+  text('species-count', namesAvailable ? fmt(speciesCount) : 'Unavailable');
+  text('species-scope', namesAvailable
+    ? `Based on ${fmt(named.length)} of ${fmt(records.length)} collected records with an assigned species-level name.`
+    : 'Scientific names are unavailable in this export.');
   [[meta.records,'Collected records'],[meta.distinctUrls,'Distinct recorded URLs'],[meta.sellers,'Observed sellers'],[meta.completeReviews,'Complete three-review records']].forEach(d=>card($('metrics'),'metric',fmt(d[0]),d[1]));
   text('market-insight',`Only ${pct(meta.votes.Yes,meta.records)} received a Yes vote. ${pct(meta.votes.Maybe,meta.records)} remained uncertain — a reminder that search results are not ground truth.`);
   ['All agree','Two agree','All differ','Incomplete'].forEach(k=>card($('agreement'),'agree-card',fmt(meta.agreement[k]||0),k+' · '+pct(meta.agreement[k]||0,meta.records)+' of all records'));
@@ -28,6 +36,31 @@ function init(data){records=data.records;meta=data.meta;
   text('method-stats',`${fmt(meta.records-meta.distinctUrls)} records beyond the distinct URL count; ${meta.duplicateVoteConflicts} URLs have conflicting stored votes. ${meta.correctionsUsed} structurally plausible proposed species corrections used. Duplicate records retained to avoid arbitrarily discarding reviews.`);
   renderUnit();renderHeat();renderFlow();renderTax();renderFeatures();
 }
+
+const liveStatuses = [
+  ['Live', 'Marked live', 'live'],
+  ['Not live', 'Marked not live', 'not-live'],
+  ['Unknown', 'Live status unknown', 'unknown']
+];
+
+function renderListingStory() {
+  const live = count(records, 'live', 'Live');
+  text('live-summary', `${fmt(live)} of ${fmt(records.length)} collected records (${pct(live, records.length)}) were marked as live animals.`);
+  for (const [value, label, style] of liveStatuses) {
+    const total = count(records, 'live', value);
+    const segment = document.createElement('span');
+    segment.className = style;
+    segment.style.flexGrow = total;
+    $('live-bar').append(segment);
+    const item = document.createElement('li');
+    const swatch = document.createElement('i');
+    swatch.className = 'swatch ' + style;
+    swatch.setAttribute('aria-hidden', 'true');
+    item.append(swatch, `${label} · ${fmt(total)} (${pct(total, records.length)})`);
+    $('live-legend').append(item);
+  }
+}
+
 function renderUnit(){const w=970,cols=90,step=10.6,h=Math.ceil(records.length/cols)*step+12;let s=d3.select('#unit svg');if(s.empty()){s=svg('unit',w,h,'Unit chart of collected listing records');s.selectAll('rect').data(records).enter().append('rect').attr('width',8.4).attr('height',8.4).attr('rx',1).attr('x',(d,i)=>7+i%cols*step).attr('y',(d,i)=>6+Math.floor(i/cols)*step).attr('fill','#b6c2b8');}
   const ordered=records.slice().sort((a,b)=>votes.indexOf(a.vote)-votes.indexOf(b.vote));const positions=new Map(ordered.map((r,i)=>[r,i]));
   let squares=s.selectAll('rect');if(!reduceMotion)squares=squares.transition().duration(500);

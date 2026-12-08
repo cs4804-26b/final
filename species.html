@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Species explorer | Wildlife on Tokopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/listings.js"></script>
+  <script defer src="species.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Wildlife on Tokopedia</a>
+      <nav aria-label="Dashboard">
+        <a href="index.html#listings">Live listings</a>
+        <a href="species.html" aria-current="true">Species explorer</a>
+        <a href="index.html#methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap chapter">
+    <p id="error" role="alert" hidden>Could not load species data.</p>
+    <section id="species-catalog" hidden>
+      <h1>Species explorer</h1>
+      <div class="species-controls">
+        <label class="species-search">Search species
+          <input id="species-search" type="search" placeholder="Scientific or common name" autocomplete="off">
+        </label>
+        <label>Animal type
+          <select id="species-type">
+            <option value="">All types</option>
+            <option value="mammal">Mammals</option>
+            <option value="avian">Avians</option>
+            <option value="aquatic">Aquatic (fish and shellfish)</option>
+            <option value="reptile">Reptiles</option>
+            <option value="other">Other or unclassified</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="species-sort">
+            <option value="">Scientific name (A–Z)</option>
+            <option value="name-desc">Scientific name (Z–A)</option>
+            <option value="most">Most listing records</option>
+            <option value="fewest">Fewest listing records</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" id="species-results" role="status"></p>
+      <ul id="species-list" class="species-grid" aria-label="Matching species"></ul>
+    </section>
+    <section id="species-profile" hidden>
+      <a id="species-back" class="species-back" href="species.html">← Back to species explorer</a>
+      <article id="species-detail"></article>
+    </section>
+  </main>
+</body>
+</html>

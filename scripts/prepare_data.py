@@ -19,6 +19,18 @@ def name_key(value):
     return clean(value).casefold()
 
 
+def species_key(name):
+    key = name_key(name)
+    if not re.fullmatch(r'[a-z][a-z-]+ [a-z][a-z-]+(?: [a-z][a-z-]+)?', key):
+        return None
+    words = key.split()
+    if (set(words) & {'sp', 'spp', 'cf', 'aff', 'unknown', 'unidentified', 'species', 'indet', 'hybrid', 'genus', 'includes'}
+            or key == 'ball python'):
+        return None
+    # Count named subspecies under their parent species.
+    return ' '.join(words[:2]).capitalize()
+
+
 def score(value):
     try:
         n = float(value)
@@ -57,6 +69,20 @@ def main():
     parser.add_argument('--output', default='data/listings.json')
     args = parser.parse_args()
     records = read(args.listings)
+    supabase = bool(records and 'scientific_name' in records[0])
+    if supabase:
+        columns = {
+            'URL': 'url', 'Seller URL': 'seller_url', 'Title': 'title',
+            'Description': 'description', 'Price': 'price', 'Number Sold': 'number_sold',
+            'Category': 'category', 'Tertiary Vote': 'tertiary_vote', 'Confidence': 'confidence_1',
+            'Review 2': 'confidence_2', 'Review 3': 'confidence_3', 'Species Change ': 'species_change',
+            'Appendix Change ': 'appendix_change', 'Scientific Name': 'scientific_name',
+            'Species (common name)': 'species_common_name', 'CITES Appendix': 'cites_appendix',
+            'Live Animal (Y/N)': 'live_animal', 'Type': 'product_type',
+        }
+        for row in records:
+            for target, source in columns.items():
+                row[target] = '' if row[source] == 'null' else row[source]
     reference = defaultdict(list)
     reference_counts = Counter()
     for r in read(args.cites):
@@ -68,6 +94,7 @@ def main():
     urls = Counter(clean(r['URL']) for r in records if clean(r['URL']))
     url_votes = defaultdict(set)
     output = []
+    species_reference = {}
     for r in records:
         raw_vote = clean(r['Tertiary Vote']).title()
         label = raw_vote if raw_vote in ('Yes','Maybe','No') else 'Unknown'
@@ -103,7 +130,24 @@ def main():
             if not 0 <= rating <= 5: rating = None
         except (ValueError, TypeError): rating = None
         live = clean(r['Live Animal (Y/N)']).upper()
+        species = species_key(name)
+        if species and matches and name_key(name) not in species_reference:
+            entries = []
+            for match in matches:
+                entry = {
+                    'name': clean(match['Scientific Name']),
+                    'appendix': clean(match['Listing']),
+                    'listedUnder': clean(match.get('Listed under')),
+                    'party': clean(match.get('Party')),
+                    'notes': list(dict.fromkeys(note for column in ('Full note', '# Full note')
+                                                if (note := clean(match.get(column)).replace('**', '')))),
+                }
+                if entry not in entries:
+                    entries.append(entry)
+            species_reference[name_key(name)] = entries
         output.append({'vote':label,'scores':scores,'agreement':agreement,
+            'species':species,'scientificName':name if species else None,
+            'commonName':clean(r.get('Species (common name)')) if species and not correction_valid else None,
             'average':round(statistics.mean(scores),3) if complete else None,
             'ref':ref_status,'originalRef':status(original_matches, original),
             'manual':corrected_app if corrected_app != 'Unknown' else original_app,
@@ -120,11 +164,15 @@ def main():
             'referenceCounts':dict(reference_counts),'votes':dict(Counter(r['vote'] for r in output)),
             'agreement':dict(Counter(r['agreement'] for r in output)), 'referenceMatches':dict(Counter(r['ref'] for r in output)),
             'correctionsUsed':sum(r['corrected'] for r in output),'completeReviews':sum(r['average'] is not None for r in output),
-            'source':'Data FIXED Tokopedia export; CITES export dated 2026-12-06 (06_49); optional seller export',
+            'source':('Supabase Tokopedia listings export' if supabase else 'Tokopedia Data FIXED export') +
+                     '; CITES reference file: ' + Path(args.cites).name,
             'unit':'listing record; duplicate URLs retained'}
-    dest = Path(args.output); dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps({'meta':meta,'records':output},ensure_ascii=False,allow_nan=False,separators=(',',':')), encoding='utf-8')
-    dest.with_suffix('.js').write_text('window.WILDLIFE_DATA = '+dest.read_text(encoding='utf-8')+';\n', encoding='utf-8')
-    print(json.dumps(meta,indent=2))
+    dest = Path(args.output)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps({'meta': meta, 'records': output, 'speciesReference': species_reference},
+                         ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+    dest.write_text(payload, encoding='utf-8')
+    dest.with_suffix('.js').write_text('window.WILDLIFE_DATA = ' + payload + ';\n', encoding='utf-8')
+    print(json.dumps(meta, indent=2))
 
 if __name__ == '__main__': main()
