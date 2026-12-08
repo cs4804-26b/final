@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" font-family="system-ui, sans-serif" font-size="12">
 <rect width="960" height="420" fill="white"/>
-<text x="55" y="22" font-size="14" font-weight="600">Model calibration: national reported cases per 100k per day</text>
+<text x="55" y="22" font-size="14" font-weight="600">Year one: national reported cases per 100k per day</text>
 <line x1="55" x2="710" y1="380" y2="380" stroke="#eee"/>
 <text x="49" y="384" text-anchor="end" fill="#555">0</text>
 <line x1="55" x2="710" y1="312" y2="312" stroke="#eee"/>
