@@ -306,6 +306,11 @@ input[type="radio"],
 input[type="checkbox"] { accent-color: var(--real); }
 
 .slider { margin-bottom: 16px; }
+.slider:has(input:disabled) { opacity: 0.4; }
+.slider input:disabled { cursor: not-allowed; }
+
+/* Same gap above (the scenario's 20px margin) and below, so it sits midway. */
+.vax-toggle { margin-bottom: 20px; }
 
 .slider-head {
   display: flex;

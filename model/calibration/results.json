@@ -41,7 +41,7 @@
           "interventionEndDay": null,
           "transmissionSchedule": null,
           "immunityDays": null,
-          "useRealVaccination": false,
+          "useHistoricalVaccinations": false,
           "vaccinationCoverage": 0.1,
           "vaccinationStartDay": 288
         }
@@ -75,7 +75,7 @@
           "interventionEndDay": 234,
           "transmissionSchedule": null,
           "immunityDays": null,
-          "useRealVaccination": false,
+          "useHistoricalVaccinations": false,
           "vaccinationCoverage": 0.1,
           "vaccinationStartDay": 288
         }
@@ -162,7 +162,7 @@
             ]
           ],
           "immunityDays": null,
-          "useRealVaccination": false,
+          "useHistoricalVaccinations": false,
           "vaccinationCoverage": 0.1,
           "vaccinationStartDay": 288
         }
@@ -301,7 +301,7 @@
             ]
           ],
           "immunityDays": null,
-          "useRealVaccination": false,
+          "useHistoricalVaccinations": false,
           "vaccinationCoverage": 0.1,
           "vaccinationStartDay": 288
         }
@@ -498,7 +498,7 @@
             ]
           ],
           "immunityDays": 248,
-          "useRealVaccination": true,
+          "useHistoricalVaccinations": true,
           "vaccinationCoverage": 0.1,
           "vaccinationStartDay": 288,
           "vaccinationUptake": 1

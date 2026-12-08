@@ -28,10 +28,10 @@ export const SLIDERS = [
   { key: "r0", label: "Basic reproduction number (R0)", min: 1.0, max: 4.0, step: 0.1, default: 2.5 },
   { key: "incubationDays", label: "Incubation period (days)", min: 2, max: 10, step: 0.5, default: 5 },
   { key: "infectiousDays", label: "Infectious period (days)", min: 3, max: 14, step: 0.5, default: 7 },
-  { key: "vaccinationUptake", label: "Vaccine uptake (share of the real rollout)", min: 0, max: 1.5, step: 0.05, default: 1 },
+  // The two vaccination sliders set a hypothetical rollout. With historical
+  // vaccination data on (the default), the site locks them and the real data is used.
+  { key: "vaccinationCoverage", label: "Vaccination coverage", min: 0, max: 0.9, step: 0.01, default: 0.1 },
   { key: "vaccinationStartDay", label: "Vaccination start (day)", min: 0, max: NUM_DAYS - 1, step: 1, default: REAL_VACCINATION_START_DAY },
-  // Used only when useHistoricalVaccinations is false (a hypothetical rollout).
-  { key: "vaccinationCoverage", label: "Vaccinated (hypothetical rollout)", min: 0, max: 0.9, step: 0.01, default: 0.65 },
   { key: "immunityDays", label: "Immunity lasts (days)", min: 60, max: 1095, step: 15, default: 255 },
   { key: "travelRestriction", label: "Travel restriction", min: 0, max: 1, step: 0.01, default: 0 },
 ];
@@ -78,7 +78,9 @@ export const DEFAULTS = {
   r0: CALIBRATION.r0,
   incubationDays: 5,
   infectiousDays: 7,
-  vaccinationUptake: 1, // with real vaccination data: 1 = the real rollout, 0.5 = half as many people, ...
+  // With real vaccination data: 1 = the real rollout, 0.5 = half as many people, ...
+  // (not a site slider; the site uses the real data as it happened)
+  vaccinationUptake: 1,
   vaccinationStartDay: REAL_VACCINATION_START_DAY, // with real data, moving this shifts the real rollout in time
   travelRestriction: 0, // 0 = normal travel, 1 = no travel between states
   // How long immunity from infection or vaccination lasts, on average: people
@@ -89,7 +91,7 @@ export const DEFAULTS = {
   // false, or no data loaded: a hypothetical rollout, vaccinationCoverage x
   // efficacy moved S -> R over vaccRampDays from vaccinationStartDay.
   useHistoricalVaccinations: true,
-  vaccinationCoverage: 0.65, // about the real share fully vaccinated by early 2022
+  vaccinationCoverage: 0.1,
   // seeding
   seedStates: ["36", "53", "06"], // NY, WA, CA; used only when seedPerMillionByState is null
   seedPerMillion: 50, // infectious per million in each of seedStates

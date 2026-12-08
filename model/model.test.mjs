@@ -119,10 +119,10 @@ test("seedStartDay delays the outbreak", () => {
 });
 
 test("clampParams clamps slider keys only", () => {
-  const c = clampParams({ r0: 9, incubationDays: 0, vaccinationUptake: -1, immunityDays: 1e9, travelRestriction: "0.5", seedPerMillion: 1e6 });
+  const c = clampParams({ r0: 9, incubationDays: 0, vaccinationCoverage: -1, immunityDays: 1e9, travelRestriction: "0.5", seedPerMillion: 1e6 });
   assert.strictEqual(c.r0, 4);
   assert.strictEqual(c.incubationDays, 2);
-  assert.strictEqual(c.vaccinationUptake, 0);
+  assert.strictEqual(c.vaccinationCoverage, 0);
   assert.strictEqual(c.immunityDays, 1095);
   assert.strictEqual(c.travelRestriction, 0.5);
   assert.strictEqual(c.seedPerMillion, 1e6, "non-slider keys pass through");
@@ -370,8 +370,8 @@ test("real vaccination: follows the data; uptake and start day act on it", () =>
   assert(Math.abs(late.final.R[0] / 1e7 - 0.6) < 1e-6 && late.final.R[0] > 0, "shifted still ends at 60% here");
   const later = runSimulation({ ...base, vaccinationStartDay: 330 }, inp);
   assert(Math.abs(later.final.R[0] / 1e7 - 0.35) < 1e-6, "shifted by 42 days: " + later.final.R[0] / 1e7);
-  const off = runSimulation({ ...base, useRealVaccination: false, vaccinationCoverage: 0 }, inp);
-  assert.strictEqual(off.final.R[0], 0, "useRealVaccination false ignores the data");
+  const off = runSimulation({ ...base, useHistoricalVaccinations: false, vaccinationCoverage: 0 }, inp);
+  assert.strictEqual(off.final.R[0], 0, "useHistoricalVaccinations false ignores the data");
 });
 
 await atest("loadInputs reads the real vaccination data", async () => {

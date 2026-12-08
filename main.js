@@ -9,6 +9,7 @@ import {
   dayToDate,
   UNCALIBRATED,
   REPO_ROOT,
+  REAL_VACCINATION_START_DAY,
 } from "./model/model.js";
 
 const TOPOLOGY_PATH = "data/rawData/states-10m.json";
@@ -24,7 +25,7 @@ const SLIDER_LABELS = {
   r0: "R₀ (transmissibility)",
   incubationDays: "Incubation",
   infectiousDays: "Infectious period",
-  vaccinationUptake: "Vaccine uptake",
+  vaccinationCoverage: "Vaccinated",
   vaccinationStartDay: "Vaccines start",
   immunityDays: "Immunity lasts",
   travelRestriction: "Travel cut",
@@ -56,7 +57,7 @@ const state = {
   playing: false,
   timer: null,
   scales: null,
-  useHistoricalVaccinations: true,
+  useHistoricalVaccinations: true, // the "Use historical vaccination data" checkbox
 };
 
 let names = {}; // fips -> state name
@@ -82,7 +83,10 @@ const chartTip = d3.select("#chartTip");
 function runModel() {
   const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
   const params = clampParams(state.params, state.inputs.numDays);
-  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations}, state.inputs);
+  // Historical data is used exactly as it happened: the locked vaccination
+  // sliders must not scale or shift it.
+  if (state.useHistoricalVaccinations) Object.assign(params, { vaccinationUptake: 1, vaccinationStartDay: REAL_VACCINATION_START_DAY });
+  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations }, state.inputs);
   state.scales = makeScales();
   drawSizeLegend();
   drawChart();
@@ -286,7 +290,9 @@ function fillStateTip(f) {
   const { sim, day, inputs } = state;
   const rate = sim.cases[f][day];
   const real = inputs.realCases?.[f]?.[day];
-  const vaccinationCoverage = inputs.vaccinations?.[f]?.[day];
+  // Real share fully vaccinated (before 2021-03-05, the model's estimated ramp
+  // from the rollout's start on 2020-12-14 to the first CDC value).
+  const vaccinationCoverage = inputs.vaccination?.[f]?.[day];
   const n = inputs.fips.length;
   const i = inputs.fips.indexOf(f);
   const sources = inputs.fips
@@ -299,7 +305,7 @@ function fillStateTip(f) {
     <span class="muted">${fmtDate(day, "short")}</span><br>
     ${fmt1(rate)} simulated cases per 100k<br>
     <span class="muted">${real != null ? `${fmt1(real)} reported that day` : "No reported data for this day"}</span>
-    ${vaccinationCoverage != null ? `<br>${(vaccinationCoverage * 100).toFixed(1)}% historically vaccinated (primary series)` : ""}
+    ${vaccinationCoverage ? `<br>${(vaccinationCoverage * 100).toFixed(1)}% historically vaccinated (primary series)` : ""}
     ${sources.length ? `<br><span class="muted">Infections from other states today:</span>
       <ul>${sources.map((s) => `<li>${names[s.g]}: ${fmtInt(s.v)}</li>`).join("")}</ul>` : ""}
     <br><span class="muted">Click to chart this state</span>`);
@@ -439,8 +445,9 @@ function drawVariantTags(sim, real, T) {
 // Dashed line on the day vaccination starts (the slider's value); hidden when
 // the vaccine slider is at 0% or the start is off the timeline.
 function drawVaccineMark(T) {
-  const day = Math.round(state.params.vaccinationStartDay);
-  const on = state.params.vaccinationUptake > 0 && day >= 0 && day < T;
+  const historical = state.useHistoricalVaccinations;
+  const day = historical ? REAL_VACCINATION_START_DAY : Math.round(state.params.vaccinationStartDay);
+  const on = (historical || state.params.vaccinationCoverage > 0) && day >= 0 && day < T;
   const g = chartSvg.select(".vax-mark").style("display", on ? null : "none");
   $("vaxLegend").hidden = !on;
   if (!on) return;
@@ -511,7 +518,7 @@ function formatSlider(key, v) {
     case "incubationDays":
     case "infectiousDays": return `${v} days`;
     case "immunityDays": return v >= 365 ? `${+(v / 365).toFixed(1)} yr` : `${Math.round(v / 30.4)} mo`;
-    case "vaccinationUptake": return `${Math.round(v * 100)}% of real`;
+    case "vaccinationCoverage": return `${Math.round(v * 100)}%`;
     case "travelRestriction": return `${Math.round(v * 100)}%`;
     case "vaccinationStartDay": return fmtDate(v, "short");
     default: return String(v);
@@ -561,13 +568,20 @@ function buildControls() {
   updateVaccinationControls();
 }
 
+// With historical data on, the real rollout is used as it happened, so the
+// two vaccination sliders are locked and read "Real data". Off, they set a
+// hypothetical rollout.
+const VACCINE_SLIDERS = ["vaccinationCoverage", "vaccinationStartDay"];
 function updateVaccinationControls() {
-  $("vaccinationCoverage").disabled = state.useHistoricalVaccinations;
-  $("vaccinationStartDay").disabled = state.useHistoricalVaccinations;
+  for (const key of VACCINE_SLIDERS) $(key).disabled = state.useHistoricalVaccinations;
+  updateOutputs();
 }
 
 function updateOutputs() {
-  for (const s of state.sliders) $(`${s.key}Value`).textContent = formatSlider(s.key, state.params[s.key]);
+  for (const s of state.sliders) {
+    const locked = state.useHistoricalVaccinations && VACCINE_SLIDERS.includes(s.key);
+    $(`${s.key}Value`).textContent = locked ? "Real data" : formatSlider(s.key, state.params[s.key]);
+  }
 }
 
 // Rerun at most once per animation frame while a slider is dragged.

@@ -140,11 +140,11 @@ const BASE_YEAR1 = {
   interventionStrength: 0, interventionStartDay: 0, interventionEndDay: Infinity,
   transmissionSchedule: null,
   // as originally designed: permanent immunity, 10% vaccinated over a 90-day ramp
-  immunityDays: Infinity, useRealVaccination: false, vaccinationCoverage: 0.1, vaccinationStartDay: 288,
+  immunityDays: Infinity, useHistoricalVaccinations: false, vaccinationCoverage: 0.1, vaccinationStartDay: 288,
 };
 const BASE_FULL = {
   ...BASE_YEAR1,
-  useRealVaccination: true, vaccinationUptake: 1, vaccinationStartDay: 288,
+  useHistoricalVaccinations: true, vaccinationUptake: 1, vaccinationStartDay: 288,
 };
 
 /** Fit `spec` parameters (built into model params by `buildPartial`) from several starts. */

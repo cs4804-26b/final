@@ -145,8 +145,8 @@ E's values are copied into `CALIBRATION` in `model.js` and used by `DEFAULTS` (`
 | `r0` | 1.0 to 4.0 | 2.5 | The virus's transmissibility, before behavior change |
 | `incubationDays` | 2 to 10 | 5 | |
 | `infectiousDays` | 3 to 14 | 7 | |
-| `vaccinationUptake` | 0 to 1.5 | 1 | Scales the real vaccination curves: 1 = what really happened, 0 = no vaccines, 1.5 = half again as many people (each state capped at 95%) |
-| `vaccinationStartDay` | 0 to numDays − 1 | 288 | Shifts the real rollout in time. Day 288 = 2020-12-14, when it really began |
+| `vaccinationCoverage` | 0 to 0.9 | 0.10 | Hypothetical rollout: share of the population vaccinated over 90 days |
+| `vaccinationStartDay` | 0 to numDays − 1 | 288 | Hypothetical rollout's start. Day 288 = 2020-12-14, when the real one began |
 | `immunityDays` | 60 to 1095 | Calibrated | Average time before immunity from infection or vaccination fades |
 | `travelRestriction` | 0 to 1 | 0 | 1 = no contact between states |
 
@@ -187,7 +187,8 @@ R0 is very sensitive because effective R stayed near 1 most of the time. That is
 | `reportingRate` | 0.25 | About 1 in 4 infections were reported (CDC estimate) |
 | `vaccineEfficacy` | 0.9 | Roughly the efficacy of the 2020-21 mRNA vaccines against symptomatic disease |
 | `vaccRampDays` | 90 | Fallback ramp only: coverage is reached linearly over 90 days |
-| `useRealVaccination` | true | Follow `inputs.vaccination` when loaded; false = the fallback ramp with `vaccinationCoverage` (default 0.1) |
+| `useHistoricalVaccinations` | true | Follow `inputs.vaccination` when loaded; false = a hypothetical 90-day ramp to `vaccinationCoverage` from `vaccinationStartDay`. The site's "Use historical vaccination data" checkbox; while it is on, the site locks the two vaccination sliders |
+| `vaccinationUptake` | 1 | Historical mode only, not a site slider: scales the real curves (0 = none, each state capped at 95%). In historical mode `vaccinationStartDay` also shifts the real curves; the site keeps it at 288 |
 | `stepsPerDay` | 4 | Euler substeps |
 | `distanceExponent`, `minDistanceKm` | 2, 100 km | Gravity flows (section 3) |
 
@@ -198,7 +199,7 @@ R0 is very sensitive because effective R stayed near 1 most of the time. That is
 - **Couple states through a flow matrix.** This is the simplest way to make geography matter, and the travel-restriction slider has a visible effect.
 - **Build gravity flows from the map file when no flow data exists.** Distance makes neighboring states matter more than distant ones, with no extra data source.
 - **Fading immunity (SEIRS).** With permanent immunity, about a third of the country is immune after year one and most of the rest is vaccinated during year two, so no contact level can produce the Delta and Omicron waves. Letting immunity fade, at one fitted rate, is the smallest change that makes the second year possible. It also stands in for immune escape by new variants, which the model does not represent separately.
-- **Real vaccination, per state.** `data/vaccinations_daily.json` gives each state's share fully vaccinated by day. The CDC series starts on 2021-03-05 at about 8%, although vaccination began on 2020-12-14, so `prepareVaccination()` fills the gap with a straight ramp from 0. Each day's increase, times `vaccineEfficacy`, moves people from S to R. Day-to-day dips from data corrections are ignored. The sliders scale the real curves (`vaccinationUptake`) or shift them in time (`vaccinationStartDay`), so the what-ifs start from what really happened. Without the file, the model uses the old 90-day ramp.
+- **Real vaccination, per state.** `data/vaccinations_daily.json` gives each state's share fully vaccinated by day. The CDC series starts on 2021-03-05 at about 8%, although vaccination began on 2020-12-14, so `prepareVaccination()` fills the gap with a straight ramp from 0. Each day's increase, times `vaccineEfficacy`, moves people from S to R. Day-to-day dips from data corrections are ignored. On the site, the "Use historical vaccination data" checkbox (on by default) uses this data as it happened and locks the vaccination sliders; turning it off switches to a hypothetical rollout set by those sliders. Without the file, the model always uses the hypothetical ramp.
 - **The timeline follows the data.** Day 0 is always 2020-03-01. When `cases_daily.json` is loaded, its length sets the number of days (366 through 2021-03-01, or 731 through 2022-03-01). The default calibration (version E) covers all 731 days. On a longer timeline the contact level stays at its last value.
 - **Same output shape as the real data**, so the visuals need only one drawing path.
 - **Performance.** A run takes about 5 ms for 366 days and 10 ms for 731 days in Node, fast enough to rerun live on every slider move (debounced by 30 ms). A precomputed-scenario cache was not needed.
