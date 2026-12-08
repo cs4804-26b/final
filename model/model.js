@@ -92,6 +92,9 @@ export const DEFAULTS = {
   vaccRampDays: 90,
   stepsPerDay: 4,
   numDays: NUM_DAYS, // overridden by inputs.numDays when the real data sets it
+  // output option: also return `spread`, the modeled infections passed between
+  // states each day (for the map's spread animation). Off by default.
+  trackSpread: false,
 };
 
 /**
@@ -218,7 +221,15 @@ export function contactMultipliers(schedule, numDays) {
  *   cases:    { fips: number[numDays] }  reported new cases per 100k per day,
  *   national: number[numDays]            same, for all states combined,
  *   final:    { S, E, I, R: number[] }   compartments after the last day, ordered like fips
+ *   spread:   Float32Array | null        only with params.trackSpread (see below)
  * }
+ *
+ * spread[day * n * n + i * n + j] (n = fips.length) is the number of new
+ * infections in state fips[i] on that day caused by contact with infectious
+ * residents of state fips[j], estimated from start-of-day values:
+ *   beta_t * c * flows[i][j] * I_j/N_j * S_i
+ * These are modeled infections (not reported cases), and they come from the
+ * flow matrix (gravity model unless flows.json exists), not from travel records.
  */
 export function runSimulation(params, inputs) {
   const p = { ...DEFAULTS, ...(inputs && inputs.numDays ? { numDays: inputs.numDays } : {}), ...params };
@@ -257,6 +268,7 @@ export function runSimulation(params, inputs) {
   const out = fips.map(() => new Array(T).fill(0));
   const national = new Array(T).fill(0);
   const newSym = new Float64Array(n);
+  const spread = p.trackSpread ? new Float32Array(T * n * n) : null;
 
   for (let day = 0; day < T; day++) {
     if (day === p.seedStartDay) {
@@ -286,6 +298,14 @@ export function runSimulation(params, inputs) {
         const off = i * n;
         for (let j = 0; j < n; j++) m += F[off + j] * frac[j];
         mix[i] = m;
+      }
+      if (spread) {
+        const base = day * n * n;
+        for (let i = 0; i < n; i++) {
+          const k = beta * c * S[i];
+          const off = i * n;
+          for (let j = 0; j < n; j++) spread[base + off + j] = k * F[off + j] * frac[j];
+        }
       }
     }
 
@@ -329,6 +349,7 @@ export function runSimulation(params, inputs) {
     cases,
     national,
     final: { S: Array.from(S), E: Array.from(E), I: Array.from(I), R: Array.from(R) },
+    spread,
   };
 }
 
@@ -453,6 +474,7 @@ export const DATA_PATHS = {
   populationFallback: "data/processed/population.json", // used if population.json is missing
   flows: "data/flows.json", // optional: { "fips": [...], "matrix": [[...]] }
   cases: "data/cases_daily.json", // optional: { "06": [cases per 100k, 7-day avg], ... }
+  casesCsvFallback: "data/processed/cases.csv", // real cases if cases_daily.json is missing (does not set numDays)
   topology: "data/rawData/states-10m.json", // used for gravity flows when flows.json is missing
 };
 
@@ -470,29 +492,63 @@ async function defaultFetchJson(path) {
   return r.json();
 }
 
+async function defaultFetchText(path) {
+  const r = await fetch(new URL(path, REPO_ROOT));
+  if (!r.ok) throw new Error(`could not load ${path}: HTTP ${r.status}`);
+  return r.text();
+}
+
+/**
+ * Real cases from the processed CSV (data/processed/cases.csv): one row per
+ * state and date, with a rollingAverageCasesPer100k column. Returns
+ * { fips: number[numDays] } starting at START_DATE; missing values are null.
+ */
+export function parseCasesCsv(text, fips, numDays = NUM_DAYS) {
+  const lines = text.split(/\r?\n/);
+  const head = lines[0].split(",");
+  const [cDate, cFips, cAvg] = ["date", "fips", "rollingAverageCasesPer100k"].map((name) => head.indexOf(name));
+  if (cDate < 0 || cFips < 0 || cAvg < 0) throw new Error("cases CSV needs date, fips and rollingAverageCasesPer100k columns");
+  const out = Object.fromEntries(fips.map((f) => [f, new Array(numDays).fill(null)]));
+  const start = Date.parse(START_DATE + "T00:00:00Z");
+  for (let k = 1; k < lines.length; k++) {
+    const r = lines[k].split(",");
+    const series = out[r[cFips]];
+    if (!series || r[cAvg] === "" || r[cAvg] === undefined) continue;
+    const day = Math.round((Date.parse(r[cDate] + "T00:00:00Z") - start) / 864e5);
+    if (day >= 0 && day < numDays) series[day] = Number(r[cAvg]);
+  }
+  return out;
+}
+
 /**
  * Load the model inputs from the data files.
  *
- * options: { paths?: partial DATA_PATHS, fetchJson?: (path) => Promise<json> }
- *   fetchJson gets a path relative to the repo root. It defaults to fetch()
- *   from REPO_ROOT; Node scripts pass a file reader (see readRepoJson in tests).
+ * options: { paths?: partial DATA_PATHS, fetchJson?: (path) => Promise<json>,
+ *            fetchText?: (path) => Promise<string>, realCases?: boolean }
+ *   fetchJson/fetchText get a path relative to the repo root. They default to
+ *   fetch() from REPO_ROOT; Node scripts pass file readers (see node-io.mjs).
+ *   realCases: false skips loading the real case data.
  *
  * - population.json is required (falls back to data/processed/population.json).
  * - flows.json is used if present. Otherwise flows are built with
  *   makeGravityFlows() from state centroids in the TopoJSON file.
  * - cases_daily.json is optional. If present, it is returned as `realCases`
  *   and its length sets `numDays`, so the timeline follows the real data.
+ *   Otherwise realCases comes from data/processed/cases.csv if that loads
+ *   (numDays stays at NUM_DAYS), or is null.
  *
- * returns { fips, population, flows, flowsSource, numDays, realCases }
+ * returns { fips, population, flows, flowsSource, numDays, realCases, realCasesSource }
  */
 export async function loadInputs(options = {}) {
   const paths = { ...DATA_PATHS, ...(options.paths || {}) };
   const fetchJson = options.fetchJson || defaultFetchJson;
+  const fetchText = options.fetchText || defaultFetchText;
+  const wantCases = options.realCases !== false;
 
-  const [popMain, flowsFile, realCases] = await Promise.all([
+  const [popMain, flowsFile, casesFile] = await Promise.all([
     fetchJsonOrNull(fetchJson, paths.population),
     fetchJsonOrNull(fetchJson, paths.flows),
-    fetchJsonOrNull(fetchJson, paths.cases),
+    wantCases ? fetchJsonOrNull(fetchJson, paths.cases) : null,
   ]);
   const popFile = popMain || (paths.populationFallback && (await fetchJsonOrNull(fetchJson, paths.populationFallback)));
   if (!popFile) throw new Error(`could not load population from ${paths.population} or ${paths.populationFallback}`);
@@ -515,14 +571,24 @@ export async function loadInputs(options = {}) {
   }
 
   let numDays = NUM_DAYS;
-  if (realCases) {
-    const lengths = new Set(fips.map((f) => (realCases[f] ? realCases[f].length : -1)));
+  let realCases = null, realCasesSource = null;
+  if (casesFile) {
+    const lengths = new Set(fips.map((f) => (casesFile[f] ? casesFile[f].length : -1)));
     if (lengths.has(-1)) throw new Error(`${paths.cases} is missing some states`);
     if (lengths.size !== 1) throw new Error(`${paths.cases}: states have different numbers of days`);
     numDays = [...lengths][0];
+    realCases = casesFile;
+    realCasesSource = paths.cases;
+  } else if (wantCases && paths.casesCsvFallback) {
+    try {
+      realCases = parseCasesCsv(await fetchText(paths.casesCsvFallback), fips, numDays);
+      realCasesSource = paths.casesCsvFallback;
+    } catch {
+      realCases = null;
+    }
   }
 
-  const inputs = { fips, population, flows, flowsSource, numDays, realCases };
+  const inputs = { fips, population, flows, flowsSource, numDays, realCases, realCasesSource };
   validateInputs(inputs);
   return inputs;
 }

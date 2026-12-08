@@ -181,7 +181,7 @@ Time axis: day 0 = 2020-03-01. `dayToDate(day)` converts a day index to a date. 
 |---|---|---|
 | `data/population.json` | `{ "06": 39512223, ... }`, keyed by 2-digit state FIPS. A `[{fips, population}]` list also works, and `data/processed/population.json` is used if this file is missing | Yes |
 | `data/flows.json` | `{ "fips": ["01", ...], "matrix": [[...], ...] }`, with rows and columns in `fips` order | No (gravity flows otherwise) |
-| `data/cases_daily.json` | `{ "06": [numbers], ... }`: reported cases per 100k, 7-day average, one value per day from 2020-03-01; every state the same length | No (366 days otherwise) |
+| `data/cases_daily.json` | `{ "06": [numbers], ... }`: reported cases per 100k, 7-day average, one value per day from 2020-03-01; every state the same length | No (366 days otherwise; real cases then come from `data/processed/cases.csv`) |
 | `data/rawData/states-10m.json` | us-atlas TopoJSON | Needed if there is no `flows.json` |
 | Model output | `{ "06": [numDays numbers], ... }`, same as `cases_daily.json` | |
 
@@ -211,6 +211,10 @@ sliders.forEach((s) => document.getElementById(s.key).addEventListener("input", 
 ```
 
 The controls can be generated from `getSliders()`, as `model-demo.html` does. ES modules don't load from `file://`, so serve the repo root locally, for example with `python -m http.server` or `npx serve`. GitHub Pages works as is. In the browser, missing optional files show up as 404s in the console; that is expected.
+
+### Spread between states (`trackSpread`)
+
+With `trackSpread: true`, `runSimulation()` also returns `spread`, a `Float32Array` of `numDays × n × n` values. `spread[day * n * n + i * n + j]` is the number of new infections in state `fips[i]` that day caused by contact with infectious residents of `fips[j]`, estimated as `beta_t × c × flows[i][j] × I_j/N_j × S_i` from start-of-day values. The site draws the largest of these each day as animated arcs. They are **modeled** infections passed along the flow matrix (the gravity model unless `flows.json` exists), not travel records or contact tracing. Tracking adds about 3 ms to a run.
 
 ## 9. Limitations (for the process book)
 

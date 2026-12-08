@@ -1,359 +1,589 @@
+// main.js: the Contagion Map page. Draws the state map, the spread arcs, the
+// controls and the simulated-vs-reported chart, and reruns the model when an
+// assumption changes. The model itself is in model/model.js.
 import {
-    loadInputs,
-    runSimulation,
-    DEFAULTS,
-    dayToDate
+  loadInputs,
+  runSimulation,
+  clampParams,
+  getSliders,
+  dayToDate,
+  UNCALIBRATED,
+  REPO_ROOT,
 } from "./model/model.js";
-const excludedTerritories = new Set(["60", "66", "69", "72", "78"]);
-const svg = d3.select("#usMap");
+
+const TOPOLOGY_PATH = "data/rawData/states-10m.json";
+const MAP_W = 960;
+const MAP_H = 600;
+const ARCS_PER_DAY = 40; // most flows drawn on one day (the largest ones)
+const ARC_MIN_SHARE = 0.004; // skip flows under 0.4% of the run's largest flow
+const PLAY_MS = 70; // milliseconds per simulated day while playing
+
+// Short slider labels (the model's own labels are longer).
+const SLIDER_LABELS = {
+  r0: "R₀ (transmissibility)",
+  incubationDays: "Incubation",
+  infectiousDays: "Infectious period",
+  vaccinationCoverage: "Vaccinated",
+  vaccinationStartDay: "Vaccines start",
+  travelRestriction: "Travel cut",
+};
+
+// ---- State -------------------------------------------------------------------
+
+const state = {
+  inputs: null,
+  sliders: [],
+  params: {},
+  scenario: "calibrated",
+  showSpread: true,
+  sim: null,
+  day: 0,
+  selected: null, // fips of the charted state, or null for the whole country
+  playing: false,
+  timer: null,
+  scales: null,
+};
+
+let names = {}; // fips -> state name
+let centroids = {}; // fips -> [x, y] on the map
+let realNational = null; // population-weighted real curve
+let totalPop = 0;
+
+const fmt1 = d3.format(",.1f");
+const fmtInt = d3.format(",.0f");
+const fmtDate = (day, style = "long") =>
+  dayToDate(day).toLocaleDateString("en-US", { month: style, day: "numeric", year: "numeric", timeZone: "UTC" });
+
+// ---- Elements -------------------------------------------------------------------
+
+const $ = (id) => document.getElementById(id);
+const mapSvg = d3.select("#usMap");
 const tooltip = d3.select("#tooltip");
-const statusText = document.getElementById("status");
-const daySlider = document.getElementById("daySlider");
-const playButton = document.getElementById("playButton");
-let inputs;
-let simulation;
-let states;
-let stateMarkers;
-let currentDay = 0;
-let isPlaying = false;
-let playTimer = null;
-let currentParams = { ...DEFAULTS };
-let mapWidth = 960;
-const mapHeight = 570;
-const numberFormat = new Intl.NumberFormat("en-US");
-const oneDecimal = new Intl.NumberFormat("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const chartSvg = d3.select("#chart");
+const chartTip = d3.select("#chartTip");
 
-//format simulation date
-function formatDate(day) {
-    return dayToDate(day).toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-        timeZone: "UTC"
-    });
+// ---- Simulation -------------------------------------------------------------------
+
+function runModel() {
+  const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
+  const params = clampParams(state.params, state.inputs.numDays);
+  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true }, state.inputs);
+  state.scales = makeScales();
+  drawSizeLegend();
+  drawChart();
+  renderDay();
 }
 
-//update status message
-function setStatus(message) {
-    statusText.textContent = message;
+// Scales are fixed across the whole run (not per day), so circle sizes can be
+// compared between dates. The domain covers both the simulation and the real
+// data, so the default view and the real numbers share one scale.
+function makeScales() {
+  const { sim, inputs } = state;
+  let maxRate = 1;
+  for (const f of inputs.fips) {
+    maxRate = Math.max(maxRate, d3.max(sim.cases[f]));
+    if (inputs.realCases) maxRate = Math.max(maxRate, d3.max(inputs.realCases[f]) || 0);
+  }
+  let maxEdge = 0;
+  for (const v of sim.spread) if (v > maxEdge) maxEdge = v;
+
+  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return {
+    maxRate,
+    radius: d3.scaleSqrt().domain([0, maxRate]).range([1.5, 24]).clamp(true),
+    color: d3.scaleSequentialSqrt(d3.piecewise(d3.interpolateLab, [cssVar("--ramp-low"), cssVar("--ramp-mid"), cssVar("--ramp-high")]))
+      .domain([0, maxRate]).clamp(true),
+    // Arrow width grows linearly with the flow, so a few big flows stand out
+    // and the many small ones stay hairline-thin and faint.
+    arcWidth: d3.scaleLinear().domain([0, maxEdge || 1]).range([0.35, 9]),
+    arcOpacity: d3.scalePow().exponent(0.5).domain([0, maxEdge || 1]).range([0.12, 0.95]),
+    maxEdge,
+  };
 }
 
-//get daily case rate for state
-function getCaseRate(fips, day) {
-    return simulation.cases[fips]?.[day] ?? 0;
-}
+// ---- Map --------------------------------------------------------------------------
 
-
-// Update the map
-function updateMap() {
-    if (!simulation || !stateMarkers) return;
-
-    // Get case rates for all states
-    const values = inputs.fips.map((fips) =>
-        getCaseRate(fips, currentDay)
-    );
-    const maxRate = Math.max(1, d3.max(values) || 1);
-
-    //scale marker size based on case rate 
-    const radius = d3.scaleSqrt()
-        .domain([0, maxRate])
-        .range([2.5, 18]);
-
-    // update marker sizes and colors
-    stateMarkers
-        .attr("r", (d) => radius(getCaseRate(d.id, currentDay)))
-        .attr("fill", (d) => {
-            const rate = getCaseRate(d.id, currentDay);
-            return d3.interpolateReds(0.18 + 0.78 * (rate / maxRate));
-        })
-        .attr("opacity", (d) =>
-            getCaseRate(d.id, currentDay) === 0 ? 0.35 : 0.92
-        );
-
-    updateDashboard();
-}
-
-
-// update national statistics
-function updateDashboard() {
-    const date = formatDate(currentDay);
-    const nationalRate = simulation.national[currentDay] ?? 0;
-
-    //calculate total population
-    const totalPopulation = inputs.fips.reduce(
-        (sum, fips) => sum + inputs.population[fips], 0
-    );
-    const estimatedCases = nationalRate * totalPopulation / 100000;
-
-    //find the state with the highest case rate
-    let highestState = { name: "—", rate: -1 };
-    for (const feature of states.features) {
-        const rate = getCaseRate(feature.id, currentDay);
-        if (rate > highestState.rate) {
-            highestState = {
-                name: feature.properties.name,
-                rate
-            };
-        }
-    }
-
-    //update dashboard value
-    document.getElementById("dateDisplay").textContent = date;
-    document.getElementById("dayCount").textContent =
-        `Day ${currentDay + 1} of ${simulation.numDays}`;
-    document.getElementById("nationalCases").textContent =
-        numberFormat.format(Math.round(estimatedCases));
-    document.getElementById("nationalRate").textContent =
-        `${oneDecimal.format(nationalRate)} per 100k`;
-    document.getElementById("topState").textContent = highestState.name;
-    document.getElementById("topStateRate").textContent =
-        `${oneDecimal.format(Math.max(0, highestState.rate))} cases per 100k`;
-
-    daySlider.value = currentDay;
-}
-
-
-// Display state information when hovering over the map
-function showTooltip(event, feature) {
-    const rate = getCaseRate(feature.id, currentDay);
-    const population = inputs.population[feature.id] || 0;
-    const estimatedCases = rate * population / 100000;
-    tooltip
-        .style("display", "block")
-        .html(`
-            <strong>${feature.properties.name}</strong>
-            Daily reported rate: ${oneDecimal.format(rate)} per 100k<br>
-            Estimated reported cases: ${numberFormat.format(Math.round(estimatedCases))}
-        `);
-    moveTooltip(event);
-}
-
-// Move tooltip with the mouse
-function moveTooltip(event) {
-    const mapBounds = document.getElementById("mapWrap").getBoundingClientRect();
-    tooltip
-        .style("left", `${event.clientX - mapBounds.left + 12}px`)
-        .style("top", `${event.clientY - mapBounds.top + 12}px`);
-}
-
-//hide tooltip when leaving a state marker
-function hideTooltip() {
-    tooltip.style("display", "none");
-}
-
-
-//Draw the map
 function drawMap(topology) {
-    //keeps the 50 states (Removes the five territories)
-    const statesObject = {
-        ...topology.objects.states,
-        geometries: topology.objects.states.geometries.filter(
-            (geometry) =>
-                !excludedTerritories.has(String(geometry.id).padStart(2, "0"))
-        )
-    };
+  const keep = new Set(state.inputs.fips);
+  const statesObject = {
+    ...topology.objects.states,
+    geometries: topology.objects.states.geometries.filter((g) => keep.has(String(g.id).padStart(2, "0"))),
+  };
+  const features = topojson.feature(topology, statesObject).features;
+  const projection = d3.geoAlbersUsa().fitExtent([[10, 10], [MAP_W - 10, MAP_H - 10]], { type: "FeatureCollection", features });
+  const path = d3.geoPath(projection);
 
-    //convert TopoJSON into geographic features 
-    states = topojson.feature(topology, statesObject);
-    mapWidth = Math.max(
-        320,
-        document.getElementById("mapWrap").clientWidth
-    );
+  for (const f of features) {
+    const id = String(f.id).padStart(2, "0");
+    names[id] = f.properties.name;
+    centroids[id] = path.centroid(f);
+  }
 
-    //Create map projection 
-    const projection = d3.geoAlbersUsa()
-        .fitExtent(
-            [[18, 18], [mapWidth - 18, mapHeight - 18]],
-            states
-        );
-    const path = d3.geoPath(projection);
+  mapSvg.attr("viewBox", `0 0 ${MAP_W} ${MAP_H}`).attr("preserveAspectRatio", "xMidYMid meet");
+  mapSvg.selectAll("*").remove();
 
-    //set SVG dimensions
-    svg
-        .attr("viewBox", `0 0 ${mapWidth} ${mapHeight}`)
-        .attr("preserveAspectRatio", "xMidYMid meet");
-    svg.selectAll("*").remove();
+  mapSvg.append("defs").append("marker")
+    .attr("id", "arrow")
+    .attr("viewBox", "0 0 10 10")
+    .attr("refX", 8).attr("refY", 5)
+    .attr("markerWidth", 2.6).attr("markerHeight", 2.6) // in stroke widths: heads grow with the line
+    .attr("orient", "auto-start-reverse")
+    .append("path").attr("class", "arrowhead").attr("d", "M0,0 L10,5 L0,10 z");
 
-    //draw state boundaries
-    svg.append("g")
-        .selectAll("path")
-        .data(states.features)
-        .join("path")
-        .attr("class", "state-shape")
-        .attr("d", path)
-        .append("title")
-        .text((d) => d.properties.name);
+  mapSvg.append("g").attr("class", "land")
+    .selectAll("path").data(features).join("path")
+    .attr("class", "state-shape")
+    .attr("d", path)
+    .on("pointerenter", (event, d) => showStateTip(event, String(d.id).padStart(2, "0")))
+    .on("pointermove", moveTip)
+    .on("pointerleave", hideTip)
+    .on("click", (event, d) => selectState(String(d.id).padStart(2, "0")));
 
-    //calculate state marker positions (Alaska and Hawaii use inset map positions)
-    const markerData = states.features
-        .map((feature) => ({
-            id: String(feature.id).padStart(2, "0"),
-            properties: feature.properties,
-            point: path.centroid(feature)
-        }))
-        .filter((d) =>
-            Number.isFinite(d.point[0]) &&
-            Number.isFinite(d.point[1])
-        );
+  mapSvg.append("g").attr("class", "arcs");
 
-    //draw state infetion marker
-    stateMarkers = svg.append("g")
-        .selectAll("circle")
-        .data(markerData)
-        .join("circle")
-        .attr("class", "state-marker")
-        .attr("cx", (d) => d.point[0])
-        .attr("cy", (d) => d.point[1])
-        .attr("r", 2.5)
-        .on("pointerenter", (event, d) => {
-            showTooltip(event, {
-                id: d.id,
-                properties: d.properties
-            });
-        })
-        .on("pointermove", moveTooltip)
-        .on("pointerleave", hideTooltip);
-
-    updateMap();
+  const markers = state.inputs.fips.filter((f) => centroids[f] && Number.isFinite(centroids[f][0]));
+  mapSvg.append("g").attr("class", "markers")
+    .selectAll("circle").data(markers, (d) => d).join("circle")
+    .attr("class", "state-marker")
+    .attr("cx", (f) => centroids[f][0])
+    .attr("cy", (f) => centroids[f][1])
+    .attr("tabindex", 0)
+    .attr("role", "button")
+    .attr("aria-label", (f) => `${names[f]}: chart this state`)
+    .on("pointerenter", (event, f) => showStateTip(event, f))
+    .on("pointermove", moveTip)
+    .on("pointerleave", hideTip)
+    .on("click", (event, f) => selectState(f))
+    .on("keydown", (event, f) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectState(f);
+      }
+    });
 }
 
-//run SEIR simulation again with updated parameters 
-function rerunSimulation() {
-    setStatus("Running simulation…");
-
-    simulation = runSimulation(currentParams, inputs);
-
-    setStatus("Simulation ready");
-    updateMap();
-}
-
-//update parameter slider value
-function updateControlOutputs() {
-    document.getElementById("r0Value").textContent =
-        Number(currentParams.r0).toFixed(1);
-    document.getElementById("incubationDaysValue").textContent =
-        `${currentParams.incubationDays} days`;
-    document.getElementById("infectiousDaysValue").textContent =
-        `${currentParams.infectiousDays} days`;
-    document.getElementById("vaccinationCoverageValue").textContent =
-        `${Math.round(currentParams.vaccinationCoverage * 100)}%`;
-    document.getElementById("travelRestrictionValue").textContent =
-        `${Math.round(currentParams.travelRestriction * 100)}%`;
-}
-
-//connect simulation parameter controls
-function connectControls() {
-    const controlKeys = [
-        "r0",
-        "incubationDays",
-        "infectiousDays",
-        "vaccinationCoverage",
-        "travelRestriction"
-    ];
-    for (const key of controlKeys) {
-        const control = document.getElementById(key);
-
-        control.addEventListener("input", () => {
-            currentParams[key] = Number(control.value);
-
-            updateControlOutputs();
-            rerunSimulation();
-        });
+/** The day's largest flows between states: [{ from, to, value }]. */
+function topFlows(day) {
+  const { sim, inputs } = state;
+  const n = inputs.fips.length;
+  const base = day * n * n;
+  const min = state.scales.maxEdge * ARC_MIN_SHARE;
+  const edges = [];
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const v = sim.spread[base + i * n + j];
+      if (v > min) edges.push({ to: inputs.fips[i], from: inputs.fips[j], value: v });
     }
-
-    updateControlOutputs();
+  }
+  edges.sort((a, b) => b.value - a.value);
+  return edges
+    .slice(0, ARCS_PER_DAY)
+    .filter((e) => centroids[e.from] && centroids[e.to])
+    .reverse(); // smallest first, so the big arrows are drawn on top
 }
 
+/**
+ * A gentle curve from one state to another, bending to the left of travel.
+ * It stops at the edge of the destination circle so the arrowhead stays visible.
+ */
+function arcPath({ from, to }) {
+  const [x1, y1] = centroids[from];
+  const [x2, y2] = centroids[to];
+  const dx = x2 - x1, dy = y2 - y1;
+  const bend = 0.2;
+  const cx = (x1 + x2) / 2 - dy * bend;
+  const cy = (y1 + y2) / 2 + dx * bend;
+  const rTo = state.scales.radius(state.sim.cases[to][state.day]) + 1;
+  const ex = x2 - cx, ey = y2 - cy;
+  const len = Math.hypot(ex, ey) || 1;
+  return `M${x1},${y1} Q${cx},${cy} ${x2 - (ex / len) * rTo},${y2 - (ey / len) * rTo}`;
+}
 
-//stop playback
+function renderMap() {
+  const { sim, day, scales } = state;
+  const rate = (f) => sim.cases[f][day];
+
+  mapSvg.select(".markers").selectAll("circle")
+    .attr("r", (f) => scales.radius(rate(f)))
+    .attr("fill", (f) => scales.color(rate(f)))
+    .classed("is-selected", (f) => f === state.selected)
+    .sort((a, b) => rate(b) - rate(a)); // small circles on top of big ones
+
+  const edges = state.showSpread ? topFlows(day) : [];
+  mapSvg.select(".arcs").selectAll("path")
+    .data(edges, (e) => `${e.from}>${e.to}`)
+    .join("path")
+    .attr("class", "spread-arc")
+    .attr("marker-end", "url(#arrow)")
+    .attr("d", arcPath)
+    .attr("stroke-width", (e) => scales.arcWidth(e.value))
+    .attr("stroke-opacity", (e) => scales.arcOpacity(e.value))
+    .order();
+}
+
+// Circles for a few round values, side by side, labeled underneath.
+function drawSizeLegend() {
+  const { radius, color, maxRate } = state.scales;
+  const top = d3.ticks(0, maxRate, 4).filter((v) => v > 0).pop() || maxRate;
+  const values = [top / 10, top / 2, top].map((v) => +d3.format(".2~r")(v));
+  const rMax = radius(top);
+  const gap = 14;
+  const xs = [];
+  let x = 4;
+  for (const v of values) {
+    const r = Math.max(radius(v), 2);
+    xs.push(x + r);
+    x += 2 * r + gap;
+  }
+  const w = x, h = rMax * 2 + 20;
+  const svg = d3.select("#sizeLegend").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`);
+  svg.selectAll("*").remove();
+  values.forEach((v, k) => {
+    const r = radius(v);
+    svg.append("circle").attr("cx", xs[k]).attr("cy", rMax * 2 - r + 2).attr("r", r)
+      .attr("fill", color(v)).attr("fill-opacity", 0.88);
+    svg.append("text").attr("x", xs[k]).attr("y", h - 2).attr("text-anchor", "middle")
+      .attr("fill", "var(--ink-2)").attr("font-size", 11).text(fmtInt(v));
+  });
+}
+
+// ---- Tooltip -------------------------------------------------------------------------
+
+// The hovered state's tooltip is rebuilt whenever the day changes, so it
+// keeps up with playback and the timeline.
+let hovered = null;
+
+function showStateTip(event, f) {
+  hovered = f;
+  tooltip.style("display", "block");
+  fillStateTip(f);
+  moveTip(event);
+}
+
+function fillStateTip(f) {
+  const { sim, day, inputs } = state;
+  const rate = sim.cases[f][day];
+  const real = inputs.realCases?.[f]?.[day];
+  const n = inputs.fips.length;
+  const i = inputs.fips.indexOf(f);
+  const sources = inputs.fips
+    .map((g, j) => ({ g, v: sim.spread[day * n * n + i * n + j] }))
+    .filter((s) => s.v >= 1)
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 3);
+  tooltip.html(`
+    <strong>${names[f]}</strong>
+    <span class="muted">${fmtDate(day, "short")}</span><br>
+    ${fmt1(rate)} simulated cases per 100k<br>
+    <span class="muted">${real != null ? `${fmt1(real)} reported that day` : "No reported data for this day"}</span>
+    ${sources.length ? `<br><span class="muted">Infections from other states today:</span>
+      <ul>${sources.map((s) => `<li>${names[s.g]}: ${fmtInt(s.v)}</li>`).join("")}</ul>` : ""}
+    <span class="muted">Click to chart this state</span>`);
+}
+
+function moveTip(event) {
+  const box = $("mapWrap").getBoundingClientRect();
+  const tip = tooltip.node();
+  let x = event.clientX - box.left + 14;
+  let y = event.clientY - box.top + 14;
+  if (x + tip.offsetWidth > box.width) x = event.clientX - box.left - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > box.height) y = event.clientY - box.top - tip.offsetHeight - 14;
+  tooltip.style("left", `${x}px`).style("top", `${y}px`);
+}
+
+function hideTip() {
+  hovered = null;
+  tooltip.style("display", "none");
+}
+
+// ---- Readout ---------------------------------------------------------------------------
+
+function renderReadout() {
+  const { sim, day, inputs } = state;
+  const national = sim.national[day];
+  $("dateDisplay").textContent = fmtDate(day);
+  $("nationalRate").textContent = `${fmt1(national)} per 100k`;
+  $("nationalReal").textContent = realNational ? `reported ${fmt1(realNational[day])}` : "";
+  $("nationalCases").textContent = fmtInt((national * totalPop) / 1e5);
+  const top = d3.greatest(inputs.fips, (f) => sim.cases[f][day]);
+  $("topState").textContent = names[top] ?? "—";
+  $("topStateRate").textContent = `${fmt1(sim.cases[top][day])} per 100k`;
+  $("dayCount").textContent = `Day ${day + 1} of ${sim.numDays}`;
+  $("daySlider").value = day;
+}
+
+function renderDay() {
+  renderMap();
+  renderReadout();
+  moveChartMarker();
+  if (hovered) fillStateTip(hovered);
+}
+
+// ---- Chart -------------------------------------------------------------------------------
+
+const CH = { w: 1000, h: 280, m: { top: 10, right: 34, bottom: 28, left: 44 } };
+const chartX = d3.scaleUtc().range([CH.m.left, CH.w - CH.m.right]);
+const chartY = d3.scaleLinear().range([CH.h - CH.m.bottom, CH.m.top]);
+
+function chartSeries() {
+  const { sim, selected, inputs } = state;
+  if (!selected) return { sim: sim.national, real: realNational };
+  return { sim: sim.cases[selected], real: inputs.realCases?.[selected] ?? null };
+}
+
+function setupChart() {
+  chartSvg.attr("viewBox", `0 0 ${CH.w} ${CH.h}`);
+  chartSvg.append("g").attr("class", "grid");
+  chartSvg.append("g").attr("class", "axis x-axis").attr("transform", `translate(0,${CH.h - CH.m.bottom})`);
+  chartSvg.append("g").attr("class", "axis y-axis").attr("transform", `translate(${CH.m.left},0)`);
+  chartSvg.append("path").attr("class", "line-real");
+  chartSvg.append("path").attr("class", "line-sim");
+  chartSvg.append("line").attr("class", "day-line");
+  chartSvg.append("line").attr("class", "hover-line").style("display", "none");
+  chartSvg.append("circle").attr("class", "dot-real").attr("r", 4).style("display", "none");
+  chartSvg.append("circle").attr("class", "dot-sim").attr("r", 4).style("display", "none");
+  chartSvg.append("rect").attr("class", "hit")
+    .attr("x", CH.m.left).attr("y", CH.m.top)
+    .attr("width", CH.w - CH.m.left - CH.m.right).attr("height", CH.h - CH.m.top - CH.m.bottom)
+    .attr("fill", "transparent")
+    .on("pointermove", chartHover)
+    .on("pointerleave", chartLeave)
+    .on("click", (event) => {
+      stopPlayback();
+      state.day = chartDayAt(event);
+      renderDay();
+    });
+}
+
+function drawChart() {
+  const { sim, real } = chartSeries();
+  const T = state.sim.numDays;
+  chartX.domain([dayToDate(0), dayToDate(T - 1)]);
+  chartY.domain([0, Math.max(1, d3.max(sim), real ? d3.max(real) : 0)]).nice();
+
+  chartSvg.select(".grid")
+    .call(d3.axisLeft(chartY).ticks(5).tickSize(-(CH.w - CH.m.left - CH.m.right)).tickFormat(""))
+    .attr("transform", `translate(${CH.m.left},0)`);
+  chartSvg.select(".x-axis").call(d3.axisBottom(chartX).ticks(d3.utcMonth.every(T > 400 ? 3 : 2)).tickFormat(d3.utcFormat("%b %Y")).tickSizeOuter(0));
+  chartSvg.select(".y-axis").call(d3.axisLeft(chartY).ticks(5).tickSizeOuter(0));
+
+  const line = d3.line()
+    .defined((v) => v != null && Number.isFinite(v))
+    .x((v, t) => chartX(dayToDate(t)))
+    .y((v) => chartY(v));
+  chartSvg.select(".line-sim").attr("d", line(sim));
+  chartSvg.select(".line-real").attr("d", real ? line(real) : null);
+
+  $("chartTitle").textContent = state.selected ? names[state.selected] : "United States";
+  $("nationalButton").hidden = !state.selected;
+  drawTable(sim, real);
+  moveChartMarker();
+}
+
+function moveChartMarker() {
+  const x = chartX(dayToDate(state.day));
+  chartSvg.select(".day-line").attr("x1", x).attr("x2", x).attr("y1", CH.m.top).attr("y2", CH.h - CH.m.bottom);
+}
+
+function chartDayAt(event) {
+  const [mx] = d3.pointer(event, chartSvg.node());
+  const t = Math.round((chartX.invert(mx) - dayToDate(0)) / 864e5);
+  return Math.max(0, Math.min(state.sim.numDays - 1, t));
+}
+
+function chartHover(event) {
+  const t = chartDayAt(event);
+  const { sim, real } = chartSeries();
+  const x = chartX(dayToDate(t));
+  chartSvg.select(".hover-line").style("display", null)
+    .attr("x1", x).attr("x2", x).attr("y1", CH.m.top).attr("y2", CH.h - CH.m.bottom);
+  chartSvg.select(".dot-sim").style("display", null).attr("cx", x).attr("cy", chartY(sim[t]));
+  const rv = real?.[t];
+  chartSvg.select(".dot-real").style("display", rv != null ? null : "none").attr("cx", x).attr("cy", rv != null ? chartY(rv) : 0);
+
+  chartTip.style("display", "block").html(`
+    <strong>${fmtDate(t, "short")}</strong>
+    Simulated: ${fmt1(sim[t])} per 100k<br>
+    Reported: ${rv != null ? `${fmt1(rv)} per 100k` : "no data"}`);
+  const wrap = document.querySelector(".chart-wrap").getBoundingClientRect();
+  const tip = chartTip.node();
+  const px = (x / CH.w) * wrap.width;
+  const left = px + 14 + tip.offsetWidth > wrap.width ? px - tip.offsetWidth - 14 : px + 14;
+  chartTip.style("left", `${left}px`).style("top", "8px");
+}
+
+function chartLeave() {
+  chartSvg.selectAll(".hover-line, .dot-sim, .dot-real").style("display", "none");
+  chartTip.style("display", "none");
+}
+
+function drawTable(sim, real) {
+  const rows = [];
+  for (let t = 0; t < sim.length; t++) {
+    if (dayToDate(t).getUTCDate() !== 1) continue;
+    rows.push(`<tr><td>${fmtDate(t, "short")}</td><td>${fmt1(sim[t])}</td><td>${real?.[t] != null ? fmt1(real[t]) : "—"}</td></tr>`);
+  }
+  $("tableBody").innerHTML = rows.join("");
+}
+
+function selectState(f) {
+  state.selected = state.selected === f ? null : f;
+  drawChart();
+  renderMap();
+}
+
+// ---- Controls ------------------------------------------------------------------------------
+
+function formatSlider(key, v) {
+  switch (key) {
+    case "r0": return v.toFixed(1);
+    case "incubationDays":
+    case "infectiousDays": return `${v} days`;
+    case "vaccinationCoverage":
+    case "travelRestriction": return `${Math.round(v * 100)}%`;
+    case "vaccinationStartDay": return fmtDate(v, "short");
+    default: return String(v);
+  }
+}
+
+function buildControls() {
+  const container = d3.select("#sliders");
+  const items = container.selectAll(".slider").data(state.sliders).join("div").attr("class", "slider");
+  const head = items.append("div").attr("class", "slider-head");
+  head.append("label").attr("for", (s) => s.key).text((s) => SLIDER_LABELS[s.key] ?? s.label);
+  head.append("output").attr("id", (s) => `${s.key}Value`).attr("for", (s) => s.key);
+  items.append("input")
+    .attr("type", "range")
+    .attr("id", (s) => s.key)
+    .attr("min", (s) => s.min).attr("max", (s) => s.max).attr("step", (s) => s.step)
+    .property("value", (s) => s.default)
+    .on("input", (event, s) => {
+      state.params[s.key] = Number(event.target.value);
+      updateOutputs();
+      scheduleRun();
+    });
+  updateOutputs();
+
+  d3.selectAll("input[name=scenario]").on("change", (event) => {
+    state.scenario = event.target.value;
+    runModel();
+  });
+  d3.select("#spreadToggle").on("change", (event) => {
+    state.showSpread = event.target.checked;
+    renderMap();
+  });
+  d3.select("#resetButton").on("click", () => {
+    for (const s of state.sliders) {
+      state.params[s.key] = s.default;
+      $(s.key).value = s.default;
+    }
+    updateOutputs();
+    runModel();
+  });
+  d3.select("#nationalButton").on("click", () => selectState(state.selected));
+}
+
+function updateOutputs() {
+  for (const s of state.sliders) $(`${s.key}Value`).textContent = formatSlider(s.key, state.params[s.key]);
+}
+
+// Rerun at most once per animation frame while a slider is dragged.
+let runQueued = false;
+function scheduleRun() {
+  if (runQueued) return;
+  runQueued = true;
+  requestAnimationFrame(() => {
+    runQueued = false;
+    runModel();
+  });
+}
+
+// ---- Timeline -------------------------------------------------------------------------------
+
 function stopPlayback() {
-    isPlaying = false;
-    playButton.textContent = "Play";
-
-    if (playTimer !== null) {
-        clearInterval(playTimer);
-        playTimer = null;
-    }
+  state.playing = false;
+  clearInterval(state.timer);
+  state.timer = null;
+  $("playButton").textContent = "Play";
+  $("playButton").setAttribute("aria-pressed", "false");
 }
 
-
-//start playback
 function startPlayback() {
-    if (currentDay >= simulation.numDays - 1) {
-        currentDay = 0;
-        updateMap();
+  if (state.day >= state.sim.numDays - 1) state.day = 0;
+  state.playing = true;
+  $("playButton").textContent = "Pause";
+  $("playButton").setAttribute("aria-pressed", "true");
+  state.timer = setInterval(() => {
+    if (state.day >= state.sim.numDays - 1) {
+      stopPlayback();
+      return;
     }
-    isPlaying = true;
-    playButton.textContent = "Pause";
-    playTimer = setInterval(() => {
-        if (currentDay >= simulation.numDays - 1) {
-            stopPlayback();
-            return;
-        }
-        currentDay += 1;
-        updateMap();
-    }, 120);
+    state.day += 1;
+    renderDay();
+  }, PLAY_MS);
 }
 
-
-//Connect timeline controls
 function connectTimeline() {
-    daySlider.max = simulation.numDays - 1;
-    daySlider.addEventListener("input", () => {
-        stopPlayback();
-
-        currentDay = Number(daySlider.value);
-        updateMap();
-    });
-    playButton.addEventListener("click", () => {
-        if (isPlaying) {
-            stopPlayback();
-        } else {
-            startPlayback();
-        }
-    });
+  const T = state.inputs.numDays;
+  $("daySlider").max = T - 1;
+  $("startLabel").textContent = fmtDate(0, "short");
+  $("endLabel").textContent = fmtDate(T - 1, "short");
+  $("daySlider").addEventListener("input", (event) => {
+    stopPlayback();
+    state.day = Number(event.target.value);
+    renderDay();
+  });
+  $("playButton").addEventListener("click", () => (state.playing ? stopPlayback() : startPlayback()));
 }
 
-//load map and simulation data
+// ---- Link to a view: #day=120&state=36&scenario=simple ---------------------------------------
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const day = Number(h.get("day"));
+  if (Number.isInteger(day) && day >= 0 && day < state.inputs.numDays) state.day = day;
+  if (state.inputs.fips.includes(h.get("state"))) state.selected = h.get("state");
+  if (h.get("scenario") === "simple") {
+    state.scenario = "simple";
+    document.querySelector("input[name=scenario][value=simple]").checked = true;
+  }
+}
+
+// ---- Start ------------------------------------------------------------------------------------
+
 async function initialize() {
-    try {
-        setStatus("Loading data…");
-
-        //load simulation input data
-        inputs = await loadInputs();
-
-        //load US geographic data
-        const topologyResponse = await fetch(
-            "./data/rawData/states-10m.json"
-        );
-        if (!topologyResponse.ok) {
-            throw new Error(
-                `Could not load states-10m.json (${topologyResponse.status})`
-            );
+  try {
+    const [inputs, topology] = await Promise.all([
+      loadInputs(),
+      d3.json(new URL(TOPOLOGY_PATH, REPO_ROOT).href),
+    ]);
+    state.inputs = inputs;
+    state.sliders = getSliders(inputs.numDays);
+    state.params = Object.fromEntries(state.sliders.map((s) => [s.key, s.default]));
+    totalPop = d3.sum(inputs.fips, (f) => inputs.population[f]);
+    if (inputs.realCases) {
+      realNational = d3.range(inputs.numDays).map((t) => {
+        let sum = 0, pop = 0;
+        for (const f of inputs.fips) {
+          const v = inputs.realCases[f][t];
+          if (v != null) { sum += v * inputs.population[f]; pop += inputs.population[f]; }
         }
-
-        const topology = await topologyResponse.json();
-
-        // Set default simulation parameters
-        currentParams = {
-            ...DEFAULTS,
-            numDays: inputs.numDays
-        };
-        //run initial simulation
-        simulation = runSimulation(currentParams, inputs);
-
-        //draw map and connect controls
-        drawMap(topology);
-        connectControls();
-        connectTimeline();
-        setStatus("Simulation ready");
-
-    } catch (error) {
-        console.error(error);
-        setStatus("Could not load the map or simulation data");
-        document.getElementById("dateDisplay").textContent =
-            "Map unavailable";
+        return pop ? sum / pop : null;
+      });
     }
+
+    drawMap(topology);
+    setupChart();
+    buildControls();
+    connectTimeline();
+    readHash();
+    runModel();
+    $("status").hidden = true;
+  } catch (error) {
+    console.error(error);
+    $("status").textContent =
+      "The map data didn't load. Serve this folder with a local web server (for example: python -m http.server) and reload the page.";
+  }
 }
 
 initialize();

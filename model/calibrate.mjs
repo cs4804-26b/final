@@ -24,7 +24,7 @@ const OUT_DIR = new URL("./calibration/", import.meta.url);
 
 // ---- Data -------------------------------------------------------------------
 
-const inputs = { ...(await loadInputs({ fetchJson: readRepoJsonAsync })), numDays: T };
+const inputs = { ...(await loadInputs({ fetchJson: readRepoJsonAsync, realCases: false })), numDays: T };
 const totalPop = inputs.fips.reduce((a, f) => a + inputs.population[f], 0);
 
 function realNational() {

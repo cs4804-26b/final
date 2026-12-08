@@ -1,11 +1,11 @@
 // Tests for model.js. Run with: node model.test.mjs
 import assert from "node:assert";
-import { readRepoJson, readRepoJsonAsync, readRepoText } from "./node-io.mjs";
+import { readRepoJson, readRepoJsonAsync, readRepoText, readRepoTextAsync } from "./node-io.mjs";
 import {
   runSimulation as runCalibrated, makeFakeInputs, clampParams, validateInputs, dayToDate,
   NUM_DAYS, SLIDERS, DEFAULTS, getSliders,
   centroidsFromTopology, makeGravityFlows, distanceKm, loadInputs, DATA_PATHS,
-  UNCALIBRATED, CALIBRATION, contactMultipliers,
+  UNCALIBRATED, CALIBRATION, contactMultipliers, parseCasesCsv,
 } from "./model.js";
 
 // Most tests check the SEIR mechanics, so they run the uncalibrated model
@@ -234,7 +234,10 @@ const memFetch = (files) => async (path) => {
 };
 
 await atest("loadInputs with the real repo data", async () => {
-  const real = await loadInputs({ fetchJson: fileFetch });
+  const real = await loadInputs({ fetchJson: fileFetch, fetchText: readRepoTextAsync });
+  assert(real.realCases, "real cases load (cases_daily.json or the processed CSV)");
+  assert.strictEqual(real.realCases["36"].length, real.numDays);
+  assert(real.realCases["36"][45] > 10, "NY had a large spring wave in the real data");
   assert.strictEqual(real.fips.length, 51);
   assert.deepStrictEqual([...real.fips].sort(), [...inputs.fips].sort(), "same 51 FIPS codes as the fake inputs");
   const expectDays = real.realCases ? real.realCases[real.fips[0]].length : NUM_DAYS;
@@ -328,6 +331,39 @@ await atest("calibrated defaults track the real national curve", async () => {
   const rmse = Math.sqrt(sim.reduce((a, v, t) => a + (v - sum[t] / totalPop) ** 2, 0) / T);
   console.log(`   national RMSE vs real: ${rmse.toFixed(2)} cases per 100k per day`);
   assert(rmse < 4, "calibrated defaults should fit the real curve (RMSE " + rmse + ")");
+});
+
+// ---- Spread between states ------------------------------------------------------
+
+test("trackSpread: off by default; on, it matches the cross-state infections", () => {
+  assert.strictEqual(runSimulation({}, inputs).spread, null);
+  const n = inputs.fips.length;
+  const params = { r0: 2.5, trackSpread: true, numDays: 80 };
+  const res = runSimulation(params, inputs);
+  assert.strictEqual(res.spread.length, 80 * n * n);
+  const day = 40, i = inputs.fips.indexOf("56"); // into WY, unseeded
+  let fromOthers = 0;
+  for (let j = 0; j < n; j++) {
+    const v = res.spread[day * n * n + i * n + j];
+    assert(v >= 0, "non-negative");
+    if (j === i) assert.strictEqual(v, 0, "no spread from a state to itself");
+    fromOthers += v;
+  }
+  assert(fromOthers > 0, "WY receives infections from other states");
+  const ny = inputs.fips.indexOf("36");
+  const fromNY = res.spread[day * n * n + i * n + ny];
+  const fromVT = res.spread[day * n * n + i * n + inputs.fips.indexOf("50")];
+  assert(fromNY > fromVT, "a seeded, large state exports more than an unseeded small one");
+  const shut = runSimulation({ ...params, travelRestriction: 1 }, inputs);
+  assert(shut.spread.every((v) => v === 0), "no travel, no spread between states");
+});
+
+test("parseCasesCsv reads the processed CSV format", () => {
+  const csv = "date,state,fips,rollingAverageCasesPer100k\n2020-02-29,X,36,9\n2020-03-01,X,36,1.5\n2020-03-03,X,36,\n2020-03-03,X,06,2\n2021-03-02,X,36,7\n";
+  const out = parseCasesCsv(csv, ["36", "06"], 3);
+  assert.deepStrictEqual(out["36"], [1.5, null, null]);
+  assert.deepStrictEqual(out["06"], [null, null, 2]);
+  assert.throws(() => parseCasesCsv("a,b\n1,2", ["36"]), /columns/);
 });
 
 // ---- Speed (last) ------------------------------------------------------------
