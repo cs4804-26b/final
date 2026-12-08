@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="comparison.css">
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div id="container">
+        <div id="visualization">
+            <div id="explorer-header">
+                <div id="explorer-heading">
+                    <h1>Show Explorer</h1>
+                    <p>Every Show has a Beginning. Not all of them End</p>
+                </div>
+                <button id="compare-toggle" type="button">
+                    Compare Random Shows
+                    <span class="compare-arrow">→</span>
+                </button>
+            </div>
+            <svg id="show-grid"></svg>
+        </div>
+        <div id="sidebar">
+            <h2 id="show-title">Select Show</h2>
+            <div id="show-info"></div>
+
+            <div id="navigation">
+                <button id="prev" type="button">Previous</button>
+                <span id="show-counter"></span>
+                <button id="next" type="button">Next</button>
+            </div>
+        </div>
+    </div>
+    <section id="comparison-section" hidden>
+        <div id="comparison-header">
+            <div>
+                <h2>Show Comparison</h2>
+                <p>Five randomly selected television shows.</p>
+            </div>
+            <div id="comparison-controls">
+                <button id="randomize-comparison" type="button">Randomize Again</button>
+                <button id="exit-comparison" type="button">Back to Explorer</button>
+            </div>
+        </div>
+        <div id="comparison-grid"></div>
+    </section>
+
+    <script src="comparison.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>

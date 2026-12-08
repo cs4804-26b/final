@@ -1,0 +1,180 @@
+[hidden] {
+    display: none !important;
+}
+
+#comparison-section {
+    min-height: 100vh;
+    padding: 16px;
+    background-color: var(--background);
+}
+
+#comparison-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+#comparison-header h2 {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+#comparison-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+#comparison-controls {
+    display: flex;
+    gap: 12px;
+}
+
+#comparison-controls button {
+    padding: 12px 20px;
+    font-family: var(--font-body);
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#comparison-controls button:hover {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+#comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.comparison-card {
+    background-color: var(--sidebar);
+    border-top: 4px solid var(--card-color);
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.comparison-poster {
+    width: 75%;
+    height: 145px;
+    object-fit: contain;
+    align-self: center;
+    border-radius: 4px;
+}
+
+.comparison-card h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--card-color);
+    margin: 8px 0;
+}
+
+.comparison-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin: 4px 0;
+}
+
+.comparison-info strong {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.comparison-info span {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+    #comparison-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #comparison-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+#compare-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background-color: var(--accent);
+    color: var(--background);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+
+    font-family: var(--font-heading);
+    font-size: 22px;
+    letter-spacing: 1.5px;
+
+    padding: 12px 22px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: background-color 0.25s,
+                color 0.25s,
+                box-shadow 0.25s,
+                transform 0.25s;
+    
+    margin-top: 5px;
+    margin-left: auto;
+    margin-right: 0;
+    align-self: flex-start;
+}
+
+#compare-toggle:hover {
+    background-color: transparent;
+    color: var(--accent);
+    box-shadow: 0 0 15px rgba(229, 181, 103, 0.2);
+    transform: translateY(-2px);
+}
+
+#compare-toggle:active {
+    transform: translateY(0);
+}
+
+.compare-arrow {
+    font-family: var(--font-body);
+    font-size: 20px;
+    transition: transform 0.25s;
+}
+
+#compare-toggle:hover .compare-arrow {
+    transform: translateX(4px);
+}
+
+#compare-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
