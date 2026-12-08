@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Data Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script></head>
+<body>  
+    <div id="container">
+        <div id="visualization">
+            <h1>Show Explorer</h1>
+            <p>Every Show has a Beginning. Not all of them End</p>
+            <svg id="show-grid"></svg>
+        </div>
+
+        <div id="sidebar">
+            <h2>Selected Show</h2>
+            <div id="show-info"></div>
+            <div id="navigation">
+                <button id="prev">Previous</button>
+                <span id="show-counter"></span>
+                <button id="next">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
