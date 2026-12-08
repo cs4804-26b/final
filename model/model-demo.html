@@ -90,7 +90,7 @@ stateSel.append("option").attr("value", "US").text("All states (national)");
   .forEach((f) => stateSel.append("option").attr("value", f).text(ABBR[f] ? `${ABBR[f]} (${f})` : f));
 
 const fmt = {
-  vaccinationCoverage: d3.format(".0%"),
+  vaccinationUptake: d3.format(".0%"),
   travelRestriction: d3.format(".0%"),
   vaccinationStartDay: (d) => `${d} (${d3.utcFormat("%b %-d, %Y")(dayToDate(d))})`,
 };

@@ -34,8 +34,14 @@
         <div class="track">
           <label for="daySlider" class="visually-hidden">Simulation date</label>
           <input id="daySlider" type="range" min="0" max="365" value="0" step="1">
-          <div class="ends"><span id="startLabel">Mar 1, 2020</span><span id="dayCount">Day 1 of 366</span><span id="endLabel">Mar 1, 2021</span></div>
+          <div class="ends"><span id="startLabel">Mar 1, 2020</span><span id="dayCount">Day 1 of 731</span><span id="endLabel">Mar 1, 2022</span></div>
         </div>
+        <fieldset class="speed">
+          <legend class="visually-hidden">Playback speed</legend>
+          <label><input type="radio" name="speed" value="1" checked><span>1×</span></label>
+          <label><input type="radio" name="speed" value="1.5"><span>1.5×</span></label>
+          <label><input type="radio" name="speed" value="2"><span>2×</span></label>
+        </fieldset>
       </div>
 
       <div id="mapWrap" class="map-wrap">
@@ -55,16 +61,12 @@
 
       <fieldset class="scenario">
         <legend class="visually-hidden">Starting point</legend>
-        <label><input type="radio" name="scenario" value="calibrated" checked><span>Calibrated to 2020</span></label>
+        <label><input type="radio" name="scenario" value="calibrated" checked><span>Calibrated to real data</span></label>
         <label><input type="radio" name="scenario" value="simple"><span>Simple: starts in NY, WA, CA</span></label>
       </fieldset>
 
-      <label class="toggle">
-        <input
-          id="historicalVaccinations"
-          type="checkbox"
-          checked
-        >
+      <label class="toggle vax-toggle">
+        <input id="historicalVaccinations" type="checkbox" checked>
         Use historical vaccination data
       </label>
       <div id="sliders"></div>
@@ -82,6 +84,7 @@
       <ul class="chart-legend">
         <li><span class="swatch sim"></span>Simulated</li>
         <li><span class="swatch real"></span>Reported</li>
+        <li id="vaxLegend"><span class="swatch vax"></span>Vaccines start</li>
       </ul>
       <button id="nationalButton" type="button" class="link" hidden>Back to the whole country</button>
       <details class="data-table">
@@ -99,8 +102,8 @@
   </section>
 
   <footer class="foot">
-    <p>Data: New York Times, U.S. Census Bureau, U.S. Atlas.<br>
-      Model: a geographic SEIR model per state, linked by a gravity model of travel and calibrated to reported national cases.</p>
+    <p>Data: New York Times, U.S. Census Bureau, CDC (vaccinations), U.S. Atlas.<br>
+      Model: a geographic SEIRS model per state (immunity fades over time), linked by a gravity model of travel, driven by real vaccination data and calibrated to reported national cases. The fitted monthly contact level also absorbs changes the model leaves out, such as the Delta and Omicron variants.</p>
   </footer>
 
   <script type="module" src="./main.js"></script>

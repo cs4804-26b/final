@@ -8,6 +8,8 @@
 // This is a "what-if" explorer, not a forecast. See model/README.md.
 
 export const START_DATE = "2020-03-01";
+// The real US vaccine rollout began 2020-12-14, day 288 of the timeline.
+export const REAL_VACCINATION_START_DAY = 288;
 export const NUM_DAYS = 366; // default timeline: 2020-03-01 .. 2021-03-01 inclusive
 
 /** Date (UTC midnight) for a day index. dayToDate(0) -> 2020-03-01. */
@@ -26,8 +28,11 @@ export const SLIDERS = [
   { key: "r0", label: "Basic reproduction number (R0)", min: 1.0, max: 4.0, step: 0.1, default: 2.5 },
   { key: "incubationDays", label: "Incubation period (days)", min: 2, max: 10, step: 0.5, default: 5 },
   { key: "infectiousDays", label: "Infectious period (days)", min: 3, max: 14, step: 0.5, default: 7 },
+  // The two vaccination sliders set a hypothetical rollout. With historical
+  // vaccination data on (the default), the site locks them and the real data is used.
   { key: "vaccinationCoverage", label: "Vaccination coverage", min: 0, max: 0.9, step: 0.01, default: 0.1 },
-  { key: "vaccinationStartDay", label: "Vaccination start (day)", min: 0, max: NUM_DAYS - 1, step: 1, default: 288 },
+  { key: "vaccinationStartDay", label: "Vaccination start (day)", min: 0, max: NUM_DAYS - 1, step: 1, default: REAL_VACCINATION_START_DAY },
+  { key: "immunityDays", label: "Immunity lasts (days)", min: 60, max: 1095, step: 15, default: 255 },
   { key: "travelRestriction", label: "Travel restriction", min: 0, max: 1, step: 0.01, default: 0 },
 ];
 
@@ -36,29 +41,35 @@ export function getSliders(numDays = NUM_DAYS) {
   return SLIDERS.map((s) => (s.key === "vaccinationStartDay" ? { ...s, max: numDays - 1 } : { ...s }));
 }
 
-// Calibrated by model/calibrate.mjs (version D in model/calibration/results.json)
-// against the real national 7-day average of reported cases, 2020-03-01 .. 2021-03-01.
-// To recalibrate: run `node model/calibrate.mjs` and copy version D's values here.
+// Calibrated by model/calibrate.mjs (version E in model/calibration/results.json)
+// against the real national 7-day average of reported cases, 2020-03-01 .. 2022-03-01,
+// with real vaccination data. To recalibrate: run `node model/calibrate.mjs --only E`
+// and copy version E's values here.
 export const CALIBRATION = {
   r0: 2.5, // fixed during the fit: the virus's own transmissibility (original strain)
   reportingRate: 0.25, // fixed during the fit: about 1 in 4 infections reported
-  baseCoupling: 0.03, // fitted
-  // Contact level over time (1 = normal contact). Fitted monthly knots; this is
-  // the real-world behavior change (distancing, closures) the sliders act on top of.
+  baseCoupling: 0.144, // fitted
+  immunityDays: 255, // fitted (248), rounded to the slider step: immunity fades over ~8 months
+  // Contact level over time (1 = normal contact). Fitted monthly knots. In year
+  // one this is mostly behavior (distancing, closures); in year two it also
+  // absorbs the Delta (summer 2021) and Omicron (winter 2021-22) variants,
+  // which the model does not represent. The sliders act on top of it.
   transmissionSchedule: [
-    [0, 1.487], [30, 0.758], [60, 0.353], [90, 0.359], [120, 0.684], [150, 0.39], [180, 0.379],
-    [210, 0.43], [240, 0.691], [270, 0.551], [300, 0.568], [330, 0.497], [360, 0.37],
+    [0, 1.629], [30, 0.737], [60, 0.296], [90, 0.417], [120, 0.619], [150, 0.387], [180, 0.384],
+    [210, 0.387], [240, 0.69], [270, 0.531], [300, 0.538], [330, 0.438], [360, 0.337], [390, 0.725],
+    [420, 0.585], [450, 0.499], [480, 0.818], [510, 1.341], [540, 0.98], [570, 0.624], [600, 0.778],
+    [630, 0.438], [660, 1.995], [690, 1.213], [720, 0.102],
   ],
   // Infectious per million on 2020-03-01: proportional to each state's real
   // reported cases in March 2020, with one fitted scale factor.
   seedPerMillionByState: {
-    "01": 20.4, "02": 18.8, "04": 16.2, "05": 20, "06": 20.4, "08": 50, "09": 69.6, "10": 29.8,
-    "11": 65.3, "12": 27.3, "13": 33.1, "15": 15, "16": 22.6, "17": 42.1, "18": 26.5, "19": 13.4,
-    "20": 13.3, "21": 11.9, "22": 99.8, "23": 22.4, "24": 23.5, "25": 83.7, "26": 66.5, "27": 11.3,
-    "28": 31.8, "29": 18.8, "30": 17.9, "31": 8.6, "32": 35.1, "33": 24, "34": 174.3, "35": 14.2,
-    "36": 374.8, "37": 13.5, "38": 15.5, "39": 17, "40": 13.2, "41": 15.9, "42": 31.9, "44": 35.6,
-    "45": 19.3, "46": 11.6, "47": 28.3, "48": 11.3, "49": 26.3, "50": 46, "51": 12.9, "53": 76.7,
-    "54": 8.7, "55": 24.3, "56": 20,
+    "10": 26.8, "11": 58.8, "12": 24.6, "13": 29.8, "15": 13.5, "16": 20.4, "17": 37.9, "18": 23.9,
+    "19": 12.1, "20": 12, "21": 10.7, "22": 90, "23": 20.2, "24": 21.2, "25": 75.5, "26": 59.9,
+    "27": 10.2, "28": 28.7, "29": 16.9, "30": 16.1, "31": 7.8, "32": 31.6, "33": 21.7, "34": 157.1,
+    "35": 12.8, "36": 337.9, "37": 12.2, "38": 14, "39": 15.3, "40": 11.9, "41": 14.3, "42": 28.7,
+    "44": 32.1, "45": 17.4, "46": 10.5, "47": 25.5, "48": 10.2, "49": 23.7, "50": 41.4, "51": 11.6,
+    "53": 69.2, "54": 7.8, "55": 21.9, "56": 18, "01": 18.4, "02": 17, "04": 14.6, "05": 18,
+    "06": 18.4, "08": 45, "09": 62.7,
   },
 };
 
@@ -67,10 +78,20 @@ export const DEFAULTS = {
   r0: CALIBRATION.r0,
   incubationDays: 5,
   infectiousDays: 7,
-  useHistoricalVaccinations: false,
-  vaccinationCoverage: 0.1,
-  vaccinationStartDay: 288, // ~2020-12-14, start of the real US rollout
+  // With real vaccination data: 1 = the real rollout, 0.5 = half as many people, ...
+  // (not a site slider; the site uses the real data as it happened)
+  vaccinationUptake: 1,
+  vaccinationStartDay: REAL_VACCINATION_START_DAY, // with real data, moving this shifts the real rollout in time
   travelRestriction: 0, // 0 = normal travel, 1 = no travel between states
+  // How long immunity from infection or vaccination lasts, on average: people
+  // leave R for S at rate 1/immunityDays (an SEIRS model). Infinity = permanent.
+  immunityDays: CALIBRATION.immunityDays,
+  // true: follow the real vaccination data (inputs.vaccination), scaled by
+  // vaccinationUptake and shifted by vaccinationStartDay.
+  // false, or no data loaded: a hypothetical rollout, vaccinationCoverage x
+  // efficacy moved S -> R over vaccRampDays from vaccinationStartDay.
+  useHistoricalVaccinations: true,
+  vaccinationCoverage: 0.1,
   // seeding
   seedStates: ["36", "53", "06"], // NY, WA, CA; used only when seedPerMillionByState is null
   seedPerMillion: 50, // infectious per million in each of seedStates
@@ -100,10 +121,15 @@ export const DEFAULTS = {
 
 /**
  * The model without the calibrated behavior and seeds: constant contact,
- * seeds only in NY, WA and CA. Pass as params to see a "pure SEIR" run:
+ * seeds only in NY, WA and CA, permanent immunity. Pass as params to see a "pure SEIR" run:
  * runSimulation({ ...UNCALIBRATED, r0: 1.5 }, inputs).
  */
-export const UNCALIBRATED = { transmissionSchedule: null, seedPerMillionByState: null, baseCoupling: 0.05 };
+export const UNCALIBRATED = {
+  transmissionSchedule: null,
+  seedPerMillionByState: null,
+  baseCoupling: 0.05,
+  immunityDays: Infinity,
+};
 
 /**
  * Clamp the slider keys of `params` to the slider ranges for a timeline of
@@ -159,6 +185,7 @@ export function validateInputs(inputs, tol = 1e-6) {
 
 function checkParams(p) {
   const pos = ["incubationDays", "infectiousDays", "vaccRampDays", "stepsPerDay", "numDays"];
+  if (!(p.immunityDays > 0)) throw new Error(`parameter immunityDays must be positive (Infinity = permanent), got ${p.immunityDays}`);
   for (const k of pos) {
     if (!(Number.isFinite(p[k]) && p[k] > 0)) throw new Error(`parameter ${k} must be a positive number, got ${p[k]}`);
   }
@@ -166,7 +193,7 @@ function checkParams(p) {
   for (const k of unit) {
     if (!(Number.isFinite(p[k]) && p[k] >= 0 && p[k] <= 1)) throw new Error(`parameter ${k} must be in [0, 1], got ${p[k]}`);
   }
-  const nonneg = ["r0", "seedPerMillion"];
+  const nonneg = ["r0", "seedPerMillion", "vaccinationUptake"];
   for (const k of nonneg) {
     if (!(Number.isFinite(p[k]) && p[k] >= 0)) throw new Error(`parameter ${k} must be a non-negative number, got ${p[k]}`);
   }
@@ -185,6 +212,33 @@ function checkParams(p) {
   if (!Number.isInteger(p.stepsPerDay) || !Number.isInteger(p.numDays)) {
     throw new Error("stepsPerDay and numDays must be integers");
   }
+}
+
+/**
+ * People made immune by vaccine per day, per state, from the real coverage
+ * curves in inputs.vaccination (share of each state fully vaccinated, by day).
+ * vaccinationStartDay shifts the real rollout in time; vaccinationUptake scales
+ * it (coverage capped at 95%). Returns a Float64Array indexed [i * T + day].
+ */
+function vaccineDoses(p, inputs, N, T) {
+  const n = inputs.fips.length;
+  const shift = Math.round(p.vaccinationStartDay - REAL_VACCINATION_START_DAY);
+  const out = new Float64Array(n * T);
+  for (let i = 0; i < n; i++) {
+    const cov = inputs.vaccination[inputs.fips[i]];
+    const at = (t) => {
+      const k = t - shift;
+      if (k < 0) return 0;
+      return Math.min(0.95, p.vaccinationUptake * cov[Math.min(k, cov.length - 1)]) * p.vaccineEfficacy;
+    };
+    let prev = at(-1);
+    for (let t = 0; t < T; t++) {
+      const now = at(t);
+      out[i * T + t] = Math.max(0, now - prev) * N[i]; // data corrections can dip; count those as 0
+      prev = Math.max(prev, now);
+    }
+  }
+  return out;
 }
 
 /**
@@ -262,13 +316,9 @@ export function runSimulation(params, inputs) {
   const vacTarget = Float64Array.from(N, (Ni) => p.vaccinationCoverage * p.vaccineEfficacy * Ni);
   const vacDone = new Float64Array(n);
   const vacEnd = p.vaccinationStartDay + p.vaccRampDays;
-  const historicalVaccinations = p.useHistoricalVaccinations;
-  if (historicalVaccinations && !inputs.vaccinations) {
-    throw new Error("Historical vaccination data is unavailable");
-  }
-  const previousCoverage = new Float64Array(n);
-  const dailyVaccination = new Float64Array(n);
-
+  // Real vaccination: people made immune by vaccine each day, per state.
+  const realVax = p.useHistoricalVaccinations && inputs.vaccination ? vaccineDoses(p, inputs, N, T) : null;
+  const wane = Number.isFinite(p.immunityDays) ? 1 / p.immunityDays : 0;
   const seedSet = new Set(p.seedStates);
   const contact = contactMultipliers(p.transmissionSchedule, T);
   const totalN = N.reduce((a, b) => a + b, 0);
@@ -293,14 +343,7 @@ export function runSimulation(params, inputs) {
 
     const intervening = day >= p.interventionStartDay && day < p.interventionEndDay;
     const beta = beta0 * contact[day] * (intervening ? 1 - p.interventionStrength : 1);
-    const vaccinating = day >= p.vaccinationStartDay && day < vacEnd;
-    if (historicalVaccinations){
-      for (let i = 0; i < n; i++){
-        const coverage = inputs.vaccinations[fips[i]][day];
-        dailyVaccination[i] = Math.max(0, coverage - previousCoverage[i]);
-        previousCoverage[i] = Math.max(previousCoverage[i], coverage);
-      }
-    }
+    const vaccinating = !realVax && day >= p.vaccinationStartDay && day < vacEnd;
     newSym.fill(0);
 
     // Cross-state pressure: the O(n^2) part, computed once per day from
@@ -331,24 +374,22 @@ export function runSimulation(params, inputs) {
         const newExp = Math.min(lambda * S[i] * dt, S[i]);
         const newInf = sigma * E[i] * dt;
         const newRec = gamma * I[i] * dt;
+        const waned = wane * R[i] * dt;
         let vac = 0;
-        
-        if (historicalVaccinations){
-          // apply the historical vaccination coverage
-          vac = dailyVaccination[i] * N[i] * p.vaccineEfficacy * dt;
-          vac = Math.max(0, Math.min(vac, S[i] - newExp));
-        }
-        else if(vaccinating){ // Original hypothetical test vaccination rollout
+        if (realVax) {
+          // That day's real doses, spread over the substeps; never more than S left.
+          vac = Math.max(0, Math.min(realVax[i * T + day] * dt, S[i] - newExp));
+        } else if (vaccinating) {
           // Linear ramp toward the target; never past it, never more than S left.
           vac = (vacTarget[i] / p.vaccRampDays) * dt;
           vac = Math.max(0, Math.min(vac, vacTarget[i] - vacDone[i], S[i] - newExp));
           vacDone[i] += vac;
         }
 
-        S[i] -= newExp + vac;
+        S[i] += waned - newExp - vac;
         E[i] += newExp - newInf;
         I[i] += newInf - newRec;
-        R[i] += newRec + vac;
+        R[i] += newRec + vac - waned;
         newSym[i] += newInf;
       }
     }
@@ -496,8 +537,8 @@ export const DATA_PATHS = {
   flows: "data/flows.json", // optional: { "fips": [...], "matrix": [[...]] }
   cases: "data/cases_daily.json", // optional: { "06": [cases per 100k, 7-day avg], ... }
   casesCsvFallback: "data/processed/cases.csv", // real cases if cases_daily.json is missing (does not set numDays)
+  vaccination: "data/vaccinations_daily.json", // optional: { "06": [share fully vaccinated, by day], ... }
   topology: "data/rawData/states-10m.json", // used for gravity flows when flows.json is missing
-  vaccinations: "data/vaccinations_daily.json", // real vaccination data
 };
 
 async function fetchJsonOrNull(fetchJson, path) {
@@ -559,7 +600,11 @@ export function parseCasesCsv(text, fips, numDays = NUM_DAYS) {
  *   Otherwise realCases comes from data/processed/cases.csv if that loads
  *   (numDays stays at NUM_DAYS), or is null.
  *
- * returns { fips, population, flows, flowsSource, numDays, realCases, realCasesSource }
+ * - vaccinations_daily.json is optional. If present, it is returned as
+ *   `vaccination` (see prepareVaccination) and the model follows it.
+ *
+ * returns { fips, population, flows, flowsSource, numDays, realCases, realCasesSource,
+ *           vaccination, vaccinationSource }
  */
 export async function loadInputs(options = {}) {
   const paths = { ...DATA_PATHS, ...(options.paths || {}) };
@@ -567,11 +612,11 @@ export async function loadInputs(options = {}) {
   const fetchText = options.fetchText || defaultFetchText;
   const wantCases = options.realCases !== false;
 
-  const [popMain, flowsFile, casesFile, vaccinationsFile] = await Promise.all([
+  const [popMain, flowsFile, casesFile, vaxFile] = await Promise.all([
     fetchJsonOrNull(fetchJson, paths.population),
     fetchJsonOrNull(fetchJson, paths.flows),
     wantCases ? fetchJsonOrNull(fetchJson, paths.cases) : null,
-    fetchJsonOrNull(fetchJson, paths.vaccinations),
+    paths.vaccination ? fetchJsonOrNull(fetchJson, paths.vaccination) : null,
   ]);
   const popFile = popMain || (paths.populationFallback && (await fetchJsonOrNull(fetchJson, paths.populationFallback)));
   if (!popFile) throw new Error(`could not load population from ${paths.population} or ${paths.populationFallback}`);
@@ -611,9 +656,39 @@ export async function loadInputs(options = {}) {
     }
   }
 
-  const inputs = { fips, population, flows, flowsSource, numDays, realCases, realCasesSource, vaccinations: vaccinationsFile};
+  let vaccination = null;
+  if (vaxFile && fips.every((f) => Array.isArray(vaxFile[f]))) {
+    vaccination = Object.fromEntries(fips.map((f) => [f, prepareVaccination(vaxFile[f], numDays)]));
+  }
+
+  const inputs = {
+    fips, population, flows, flowsSource, numDays, realCases, realCasesSource,
+    vaccination, vaccinationSource: vaccination ? paths.vaccination : null,
+  };
   validateInputs(inputs);
   return inputs;
+}
+
+/**
+ * One state's real vaccination curve (share fully vaccinated, by day), made
+ * ready for the model: cut or padded to numDays, and with the rollout's first
+ * weeks filled in. The CDC state series starts on 2021-03-05 (day 369) at
+ * about 8%, but vaccination began 2020-12-14 (day 288), so the zeros between
+ * are replaced by a straight ramp from 0 at day 288 to the first real value.
+ */
+export function prepareVaccination(series, numDays) {
+  const out = new Array(numDays);
+  for (let t = 0; t < numDays; t++) {
+    const v = series[Math.min(t, series.length - 1)];
+    out[t] = Number.isFinite(v) && v > 0 ? Math.min(v, 1) : 0;
+  }
+  const first = out.findIndex((v) => v > 0);
+  if (first > REAL_VACCINATION_START_DAY) {
+    for (let t = REAL_VACCINATION_START_DAY; t < first; t++) {
+      out[t] = (out[first] * (t - REAL_VACCINATION_START_DAY)) / (first - REAL_VACCINATION_START_DAY);
+    }
+  }
+  return out;
 }
 
 // Approximate 2019 Census population estimates, for makeFakeInputs() only.

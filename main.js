@@ -9,14 +9,16 @@ import {
   dayToDate,
   UNCALIBRATED,
   REPO_ROOT,
+  REAL_VACCINATION_START_DAY,
 } from "./model/model.js";
 
 const TOPOLOGY_PATH = "data/rawData/states-10m.json";
 const MAP_W = 960;
+const MAX_RADIUS = 75; // largest map circle, in map units (the map is 960 wide)
 const MAP_H = 600;
 const ARCS_PER_DAY = 40; // most flows drawn on one day (the largest ones)
 const ARC_MIN_SHARE = 0.004; // skip flows under 0.4% of the run's largest flow
-const PLAY_MS = 70; // milliseconds per simulated day while playing
+const PLAY_MS = 70; // milliseconds per simulated day while playing, at 1x speed
 
 // Short slider labels (the model's own labels are longer).
 const SLIDER_LABELS = {
@@ -25,8 +27,20 @@ const SLIDER_LABELS = {
   infectiousDays: "Infectious period",
   vaccinationCoverage: "Vaccinated",
   vaccinationStartDay: "Vaccines start",
+  immunityDays: "Immunity lasts",
   travelRestriction: "Travel cut",
 };
+
+// Variant waves labeled on the chart: each bubble sits on the highest point of
+// the plotted lines inside its window (days from 2020-03-01). The window is
+// when that variant was dominant in the US and its wave peaked. The original
+// virus is labeled at its largest wave, winter 2020-21.
+const VARIANTS = [
+  { name: "Original virus", from: 275, to: 340, original: true }, // 2020-12-01 .. 2021-02-04, the winter wave
+  { name: "Alpha", from: 379, to: 440 }, // 2021-03-15 .. 2021-05-15
+  { name: "Delta", from: 501, to: 593 }, // 2021-07-15 .. 2021-10-15
+  { name: "Omicron", from: 654, to: 716 }, // 2021-12-15 .. 2022-02-15
+];
 
 // ---- State -------------------------------------------------------------------
 
@@ -35,6 +49,7 @@ const state = {
   sliders: [],
   params: {},
   scenario: "calibrated",
+  speed: 1, // playback speed multiplier
   showSpread: true,
   sim: null,
   day: 0,
@@ -42,7 +57,7 @@ const state = {
   playing: false,
   timer: null,
   scales: null,
-  useHistoricalVaccinations: true,
+  useHistoricalVaccinations: true, // the "Use historical vaccination data" checkbox
 };
 
 let names = {}; // fips -> state name
@@ -68,7 +83,10 @@ const chartTip = d3.select("#chartTip");
 function runModel() {
   const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
   const params = clampParams(state.params, state.inputs.numDays);
-  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations}, state.inputs);
+  // Historical data is used exactly as it happened: the locked vaccination
+  // sliders must not scale or shift it.
+  if (state.useHistoricalVaccinations) Object.assign(params, { vaccinationUptake: 1, vaccinationStartDay: REAL_VACCINATION_START_DAY });
+  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations }, state.inputs);
   state.scales = makeScales();
   drawSizeLegend();
   drawChart();
@@ -91,13 +109,18 @@ function makeScales() {
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return {
     maxRate,
-    radius: d3.scaleSqrt().domain([0, maxRate]).range([1.5, 24]).clamp(true),
-    color: d3.scaleSequentialSqrt(d3.piecewise(d3.interpolateLab, [cssVar("--ramp-low"), cssVar("--ramp-mid"), cssVar("--ramp-high")]))
-      .domain([0, maxRate]).clamp(true),
+    // Big top size, so the 2020 waves still read clearly next to Omicron's
+    // spike. Square root keeps circle area proportional to the rate.
+    radius: d3.scaleSqrt().domain([0, maxRate]).range([1.5, MAX_RADIUS]).clamp(true),
+    // Five-stop ramp on a strong power curve (exponent 0.35): most state-days
+    // are far below the peak, so the low end is stretched to spread them
+    // across the whole ramp instead of leaving them all pale.
+    color: d3.scaleSequentialPow(d3.piecewise(d3.interpolateLab, ["--ramp-1", "--ramp-2", "--ramp-3", "--ramp-4", "--ramp-5"].map(cssVar)))
+      .exponent(0.35).domain([0, maxRate]).clamp(true),
     // Arrow width grows linearly with the flow, so a few big flows stand out
     // and the many small ones stay hairline-thin and faint.
-    arcWidth: d3.scaleLinear().domain([0, maxEdge || 1]).range([0.35, 9]),
-    arcOpacity: d3.scalePow().exponent(0.5).domain([0, maxEdge || 1]).range([0.12, 0.95]),
+    arcWidth: d3.scaleLinear().domain([0, maxEdge || 1]).range([0.9, 11]),
+    arcOpacity: d3.scalePow().exponent(0.5).domain([0, maxEdge || 1]).range([0.45, 1]),
     maxEdge,
   };
 }
@@ -140,8 +163,6 @@ function drawMap(topology) {
     .on("pointerleave", hideTip)
     .on("click", (event, d) => selectState(String(d.id).padStart(2, "0")));
 
-  mapSvg.append("g").attr("class", "arcs");
-
   const markers = state.inputs.fips.filter((f) => centroids[f] && Number.isFinite(centroids[f][0]));
   mapSvg.append("g").attr("class", "markers")
     .selectAll("circle").data(markers, (d) => d).join("circle")
@@ -161,6 +182,9 @@ function drawMap(topology) {
         selectState(f);
       }
     });
+
+  // Arrows above the circles, so big circles never hide them.
+  mapSvg.append("g").attr("class", "arcs");
 }
 
 /** The day's largest flows between states: [{ from, to, value }]. */
@@ -222,30 +246,31 @@ function renderMap() {
     .order();
 }
 
-// Circles for a few round values, side by side, labeled underneath.
+// Nested circles for a few round values, sharing a bottom edge, each labeled
+// to the right at its top. Compact even when the biggest circle is large.
 function drawSizeLegend() {
   const { radius, color, maxRate } = state.scales;
   const top = d3.ticks(0, maxRate, 4).filter((v) => v > 0).pop() || maxRate;
-  const values = [top / 10, top / 2, top].map((v) => +d3.format(".2~r")(v));
-  const rMax = radius(top);
-  const gap = 14;
-  const xs = [];
-  let x = 4;
-  for (const v of values) {
-    const r = Math.max(radius(v), 2);
-    xs.push(x + r);
-    x += 2 * r + gap;
-  }
-  const w = x, h = rMax * 2 + 20;
+  const values = [top, top / 4, top / 20].map((v) => +d3.format(".2~r")(v));
+  // Match the map's on-screen scale, so legend circles are the same size as
+  // the map's circles for the same value.
+  const k = mapSvg.node().getBoundingClientRect().width / MAP_W || 1;
+  const rMax = radius(top) * k;
+  const cx = rMax + 2, base = 2 * rMax + 4;
+  const w = 2 * rMax + 70, h = base + 4;
   const svg = d3.select("#sizeLegend").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`);
   svg.selectAll("*").remove();
-  values.forEach((v, k) => {
-    const r = radius(v);
-    svg.append("circle").attr("cx", xs[k]).attr("cy", rMax * 2 - r + 2).attr("r", r)
-      .attr("fill", color(v)).attr("fill-opacity", 0.88);
-    svg.append("text").attr("x", xs[k]).attr("y", h - 2).attr("text-anchor", "middle")
+  values.forEach((v) => {
+    const r = Math.max(radius(v) * k, 2);
+    const ty = base - 2 * r;
+    svg.append("circle").attr("cx", cx).attr("cy", base - r).attr("r", r)
+      .attr("fill", color(v)).attr("fill-opacity", 0.5).attr("stroke", color(v));
+    svg.append("line").attr("x1", cx).attr("x2", 2 * rMax + 10).attr("y1", ty).attr("y2", ty)
+      .attr("stroke", "var(--ink-2)").attr("stroke-width", 0.75).attr("stroke-dasharray", "2 2");
+    svg.append("text").attr("x", 2 * rMax + 14).attr("y", ty + 4)
       .attr("fill", "var(--ink-2)").attr("font-size", 11).text(fmtInt(v));
   });
+  svg.append("text").attr("x", 2 * rMax + 14).attr("y", base).attr("fill", "var(--ink-2)").attr("font-size", 11).text("per 100k");
 }
 
 // ---- Tooltip -------------------------------------------------------------------------
@@ -265,7 +290,9 @@ function fillStateTip(f) {
   const { sim, day, inputs } = state;
   const rate = sim.cases[f][day];
   const real = inputs.realCases?.[f]?.[day];
-  const vaccinationCoverage = inputs.vaccinations?.[f]?.[day];
+  // Real share fully vaccinated (before 2021-03-05, the model's estimated ramp
+  // from the rollout's start on 2020-12-14 to the first CDC value).
+  const vaccinationCoverage = inputs.vaccination?.[f]?.[day];
   const n = inputs.fips.length;
   const i = inputs.fips.indexOf(f);
   const sources = inputs.fips
@@ -278,7 +305,7 @@ function fillStateTip(f) {
     <span class="muted">${fmtDate(day, "short")}</span><br>
     ${fmt1(rate)} simulated cases per 100k<br>
     <span class="muted">${real != null ? `${fmt1(real)} reported that day` : "No reported data for this day"}</span>
-    ${vaccinationCoverage != null ? `<br>${(vaccinationCoverage * 100).toFixed(1)}% historically vaccinated (primary series)` : ""}
+    ${vaccinationCoverage ? `<br>${(vaccinationCoverage * 100).toFixed(1)}% historically vaccinated (primary series)` : ""}
     ${sources.length ? `<br><span class="muted">Infections from other states today:</span>
       <ul>${sources.map((s) => `<li>${names[s.g]}: ${fmtInt(s.v)}</li>`).join("")}</ul>` : ""}
     <br><span class="muted">Click to chart this state</span>`);
@@ -339,12 +366,16 @@ function setupChart() {
   chartSvg.append("g").attr("class", "grid");
   chartSvg.append("g").attr("class", "axis x-axis").attr("transform", `translate(0,${CH.h - CH.m.bottom})`);
   chartSvg.append("g").attr("class", "axis y-axis").attr("transform", `translate(${CH.m.left},0)`);
+  const vax = chartSvg.append("g").attr("class", "vax-mark");
+  vax.append("line");
+  vax.append("text").attr("dy", "0.9em").text("Vaccines start");
   chartSvg.append("path").attr("class", "line-real");
   chartSvg.append("path").attr("class", "line-sim");
   chartSvg.append("line").attr("class", "day-line");
   chartSvg.append("line").attr("class", "hover-line").style("display", "none");
   chartSvg.append("circle").attr("class", "dot-real").attr("r", 4).style("display", "none");
   chartSvg.append("circle").attr("class", "dot-sim").attr("r", 4).style("display", "none");
+  chartSvg.append("g").attr("class", "variant-tags");
   chartSvg.append("rect").attr("class", "hit")
     .attr("x", CH.m.left).attr("y", CH.m.top)
     .attr("width", CH.w - CH.m.left - CH.m.right).attr("height", CH.h - CH.m.top - CH.m.bottom)
@@ -377,10 +408,54 @@ function drawChart() {
   chartSvg.select(".line-sim").attr("d", line(sim));
   chartSvg.select(".line-real").attr("d", real ? line(real) : null);
 
+  drawVaccineMark(T);
+  drawVariantTags(sim, real, T);
+
   $("chartTitle").textContent = state.selected ? names[state.selected] : "United States";
   $("nationalButton").hidden = !state.selected;
   drawTable(sim, real);
   moveChartMarker();
+}
+
+// A small bubble above each variant's spike, naming the variant.
+function drawVariantTags(sim, real, T) {
+  const tags = VARIANTS.filter((v) => v.to < T).map((v) => {
+    let day = v.from, top = -Infinity;
+    for (let t = v.from; t <= v.to; t++) {
+      const y = Math.max(sim[t] ?? 0, real?.[t] ?? 0);
+      if (y > top) [day, top] = [t, y];
+    }
+    return { ...v, x: chartX(dayToDate(day)), y: Math.max(CH.m.top + 24, chartY(top) - 8) };
+  });
+  const g = chartSvg.select(".variant-tags").selectAll("g.tag").data(tags, (d) => d.name)
+    .join((enter) => {
+      const t = enter.append("g").attr("class", (d) => (d.original ? "tag" : "tag is-variant"));
+      t.append("rect").attr("rx", 9).attr("height", 18).attr("y", -22);
+      t.append("path").attr("d", "M-4,-4.5L0,0L4,-4.5Z");
+      t.append("text").attr("y", -9.5).attr("text-anchor", "middle").text((d) => d.name);
+      return t;
+    });
+  g.attr("transform", (d) => `translate(${d.x},${d.y})`);
+  g.each(function () {
+    const w = this.querySelector("text").getComputedTextLength() + 16;
+    d3.select(this).select("rect").attr("x", -w / 2).attr("width", w);
+  });
+}
+
+// Dashed line on the day vaccination starts (the slider's value); hidden when
+// the vaccine slider is at 0% or the start is off the timeline.
+function drawVaccineMark(T) {
+  const historical = state.useHistoricalVaccinations;
+  const day = historical ? REAL_VACCINATION_START_DAY : Math.round(state.params.vaccinationStartDay);
+  const on = (historical || state.params.vaccinationCoverage > 0) && day >= 0 && day < T;
+  const g = chartSvg.select(".vax-mark").style("display", on ? null : "none");
+  $("vaxLegend").hidden = !on;
+  if (!on) return;
+  const x = chartX(dayToDate(day));
+  g.select("line").attr("x1", x).attr("x2", x).attr("y1", CH.m.top).attr("y2", CH.h - CH.m.bottom);
+  // Label to the right of the line, or to the left near the right edge.
+  const right = x < CH.w - CH.m.right - 90;
+  g.select("text").attr("x", right ? x + 5 : x - 5).attr("y", CH.m.top).attr("text-anchor", right ? "start" : "end");
 }
 
 function moveChartMarker() {
@@ -442,7 +517,8 @@ function formatSlider(key, v) {
     case "r0": return v.toFixed(1);
     case "incubationDays":
     case "infectiousDays": return `${v} days`;
-    case "vaccinationCoverage":
+    case "immunityDays": return v >= 365 ? `${+(v / 365).toFixed(1)} yr` : `${Math.round(v / 30.4)} mo`;
+    case "vaccinationCoverage": return `${Math.round(v * 100)}%`;
     case "travelRestriction": return `${Math.round(v * 100)}%`;
     case "vaccinationStartDay": return fmtDate(v, "short");
     default: return String(v);
@@ -492,13 +568,20 @@ function buildControls() {
   updateVaccinationControls();
 }
 
+// With historical data on, the real rollout is used as it happened, so the
+// two vaccination sliders are locked and read "Real data". Off, they set a
+// hypothetical rollout.
+const VACCINE_SLIDERS = ["vaccinationCoverage", "vaccinationStartDay"];
 function updateVaccinationControls() {
-  $("vaccinationCoverage").disabled = state.useHistoricalVaccinations;
-  $("vaccinationStartDay").disabled = state.useHistoricalVaccinations;
+  for (const key of VACCINE_SLIDERS) $(key).disabled = state.useHistoricalVaccinations;
+  updateOutputs();
 }
 
 function updateOutputs() {
-  for (const s of state.sliders) $(`${s.key}Value`).textContent = formatSlider(s.key, state.params[s.key]);
+  for (const s of state.sliders) {
+    const locked = state.useHistoricalVaccinations && VACCINE_SLIDERS.includes(s.key);
+    $(`${s.key}Value`).textContent = locked ? "Real data" : formatSlider(s.key, state.params[s.key]);
+  }
 }
 
 // Rerun at most once per animation frame while a slider is dragged.
@@ -534,7 +617,18 @@ function startPlayback() {
     }
     state.day += 1;
     renderDay();
-  }, PLAY_MS);
+  }, PLAY_MS / state.speed);
+}
+
+// Speed switch: 1x, 1.5x, 2x. Takes effect right away if playing.
+function connectSpeed() {
+  d3.selectAll("input[name=speed]").on("change", (event) => {
+    state.speed = Number(event.target.value);
+    if (state.playing) {
+      clearInterval(state.timer);
+      startPlayback();
+    }
+  });
 }
 
 function connectTimeline() {
@@ -565,6 +659,9 @@ function readHash() {
 
 // ---- Start ------------------------------------------------------------------------------------
 
+// Keep the size legend matched to the map's on-screen scale.
+window.addEventListener("resize", () => { if (state.scales) drawSizeLegend(); });
+
 async function initialize() {
   try {
     const [inputs, topology] = await Promise.all([
@@ -590,6 +687,7 @@ async function initialize() {
     setupChart();
     buildControls();
     connectTimeline();
+    connectSpeed();
     readHash();
     runModel();
     $("status").hidden = true;

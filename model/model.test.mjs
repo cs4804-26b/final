@@ -5,7 +5,7 @@ import {
   runSimulation as runCalibrated, makeFakeInputs, clampParams, validateInputs, dayToDate,
   NUM_DAYS, SLIDERS, DEFAULTS, getSliders,
   centroidsFromTopology, makeGravityFlows, distanceKm, loadInputs, DATA_PATHS,
-  UNCALIBRATED, CALIBRATION, contactMultipliers, parseCasesCsv,
+  UNCALIBRATED, CALIBRATION, contactMultipliers, parseCasesCsv, prepareVaccination,
 } from "./model.js";
 
 // Most tests check the SEIR mechanics, so they run the uncalibrated model
@@ -119,10 +119,11 @@ test("seedStartDay delays the outbreak", () => {
 });
 
 test("clampParams clamps slider keys only", () => {
-  const c = clampParams({ r0: 9, incubationDays: 0, vaccinationCoverage: -1, travelRestriction: "0.5", seedPerMillion: 1e6 });
+  const c = clampParams({ r0: 9, incubationDays: 0, vaccinationCoverage: -1, immunityDays: 1e9, travelRestriction: "0.5", seedPerMillion: 1e6 });
   assert.strictEqual(c.r0, 4);
   assert.strictEqual(c.incubationDays, 2);
   assert.strictEqual(c.vaccinationCoverage, 0);
+  assert.strictEqual(c.immunityDays, 1095);
   assert.strictEqual(c.travelRestriction, 0.5);
   assert.strictEqual(c.seedPerMillion, 1e6, "non-slider keys pass through");
   assert.strictEqual(clampParams({ r0: NaN }).r0, SLIDERS.find((s) => s.key === "r0").default);
@@ -312,25 +313,72 @@ test("calibrated values cover all 51 states", () => {
   assert.strictEqual(SLIDERS.find((s) => s.key === "r0").default, CALIBRATION.r0);
 });
 
-await atest("calibrated defaults track the real national curve", async () => {
+await atest("calibrated defaults track the real national curve, both years", async () => {
   const real = await loadInputs({ fetchJson: readRepoJsonAsync });
-  const T = NUM_DAYS;
-  const sim = runCalibrated({ numDays: T }, real).national;
-  // Real national curve from the processed CSV (population-weighted 7-day average).
-  const lines = readRepoText("data/processed/cases.csv").split(/\r?\n/);
-  const head = lines[0].split(",");
-  const [cDate, cFips, cAvg] = ["date", "fips", "rollingAverageCasesPer100k"].map((n) => head.indexOf(n));
-  const sum = new Float64Array(T);
-  const start = Date.parse("2020-03-01T00:00:00Z");
-  for (const line of lines.slice(1)) {
-    const r = line.split(",");
-    const day = Math.round((Date.parse(r[cDate] + "T00:00:00Z") - start) / 864e5);
-    if (day >= 0 && day < T && real.population[r[cFips]]) sum[day] += Number(r[cAvg]) * real.population[r[cFips]];
-  }
+  const T = real.numDays;
+  const sim = runCalibrated({}, real).national;
   const totalPop = real.fips.reduce((a, f) => a + real.population[f], 0);
-  const rmse = Math.sqrt(sim.reduce((a, v, t) => a + (v - sum[t] / totalPop) ** 2, 0) / T);
-  console.log(`   national RMSE vs real: ${rmse.toFixed(2)} cases per 100k per day`);
-  assert(rmse < 4, "calibrated defaults should fit the real curve (RMSE " + rmse + ")");
+  const target = Array.from({ length: T }, (_, t) => real.fips.reduce((a, f) => a + real.realCases[f][t] * real.population[f], 0) / totalPop);
+  const rmse = (from, to) => Math.sqrt(sim.slice(from, to).reduce((a, v, k) => a + (v - target[from + k]) ** 2, 0) / (to - from));
+  const [all, one, two] = [rmse(0, T), rmse(0, NUM_DAYS), rmse(NUM_DAYS, T)];
+  console.log(`   ${T} days; national RMSE vs real: ${all.toFixed(2)} (year one ${one.toFixed(2)}, year two ${two.toFixed(2)})`);
+  assert(one < 6, "year one should fit (RMSE " + one + ")");
+  if (T > NUM_DAYS) assert(two < 25, "year two should fit (RMSE " + two + ")");
+});
+
+// ---- Fading immunity and real vaccination ----------------------------------------
+
+test("fading immunity: R returns to S at rate 1/immunityDays; conservation holds", () => {
+  // No infection: start everyone in R via vaccination, then watch it fade.
+  const base = { seedPerMillion: 0, vaccinationCoverage: 1, vaccineEfficacy: 1, vaccRampDays: 1, vaccinationStartDay: 0, numDays: 101 };
+  const permanent = runSimulation({ ...base, immunityDays: Infinity }, single);
+  const fading = runSimulation({ ...base, immunityDays: 100 }, single);
+  assert(Math.abs(permanent.final.R[0] - 1e7) < 1e-3, "permanent immunity keeps R");
+  const share = fading.final.R[0] / 1e7;
+  assert(share > 0.3 && share < 0.45, "about e^-1 left after 100 days: " + share);
+  const tot = fading.final.S[0] + fading.final.E[0] + fading.final.I[0] + fading.final.R[0];
+  assert(Math.abs(tot - 1e7) < 1e-3, "conservation");
+});
+
+test("fading immunity brings later waves", () => {
+  const p = { r0: 2.5, numDays: 731 };
+  const once = runSimulation({ ...p, immunityDays: Infinity }, inputs).national;
+  const again = runSimulation({ ...p, immunityDays: 180 }, inputs).national;
+  assert(sum(again.slice(400)) > 10 * sum(once.slice(400)) + 1, "more infections in year two with fading immunity");
+});
+
+test("prepareVaccination fills the rollout's first weeks and pads to numDays", () => {
+  const series = [...new Array(369).fill(0), 0.08, 0.1];
+  const v = prepareVaccination(series, 400);
+  assert.strictEqual(v.length, 400);
+  assert.strictEqual(v[287], 0);
+  assert.strictEqual(v[288], 0);
+  assert(Math.abs(v[328] - 0.08 * (40 / 81)) < 1e-12, "straight ramp from day 288 to day 369: " + v[328]);
+  assert.strictEqual(v[369], 0.08);
+  assert.strictEqual(v[399], 0.1, "padded with the last value");
+});
+
+test("real vaccination: follows the data; uptake and start day act on it", () => {
+  const cov = new Array(366).fill(0).map((_, t) => (t < 288 ? 0 : Math.min(0.6, (t - 288) * 0.01)));
+  const inp = { ...single, vaccination: { "36": cov } };
+  const base = { seedPerMillion: 0, immunityDays: Infinity, vaccineEfficacy: 1 };
+  const real = runSimulation(base, inp);
+  assert(Math.abs(real.final.R[0] / 1e7 - 0.6) < 1e-6, "reaches the real coverage: " + real.final.R[0]);
+  const half = runSimulation({ ...base, vaccinationUptake: 0.5 }, inp);
+  assert(Math.abs(half.final.R[0] / 1e7 - 0.3) < 1e-6, "half uptake");
+  const late = runSimulation({ ...base, vaccinationStartDay: 300 }, inp);
+  assert(Math.abs(late.final.R[0] / 1e7 - 0.6) < 1e-6 && late.final.R[0] > 0, "shifted still ends at 60% here");
+  const later = runSimulation({ ...base, vaccinationStartDay: 330 }, inp);
+  assert(Math.abs(later.final.R[0] / 1e7 - 0.35) < 1e-6, "shifted by 42 days: " + later.final.R[0] / 1e7);
+  const off = runSimulation({ ...base, useHistoricalVaccinations: false, vaccinationCoverage: 0 }, inp);
+  assert.strictEqual(off.final.R[0], 0, "useHistoricalVaccinations false ignores the data");
+});
+
+await atest("loadInputs reads the real vaccination data", async () => {
+  const real = await loadInputs({ fetchJson: readRepoJsonAsync });
+  assert.strictEqual(real.vaccinationSource, DATA_PATHS.vaccination);
+  for (const f of real.fips) assert.strictEqual(real.vaccination[f].length, real.numDays);
+  assert(real.vaccination["06"][300] > 0, "the rollout's first weeks are filled in");
 });
 
 // ---- Spread between states ------------------------------------------------------
