@@ -356,5 +356,4 @@ async function initialize() {
     }
 }
 
-// load map when page opens
 initialize();

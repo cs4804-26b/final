@@ -9,41 +9,38 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 </head>
 <body>
-  <main class="page">
-    <header class="page-header">
+  <main class="container">
+    <header>
       <div>
         <p class="eyebrow">UNITED STATES · SEIR SIMULATION</p>
 
         <h1>Contagion Map</h1>
 
-        <p class="subtitle">Explore how an outbreak spreads across the United States over time.</p>
+        <p>Explore how an outbreak spreads across the United States over time.</p>
 
       </div>
 
-      <div class="status" id="status">Loading map and simulation…</div>
+      <div id="status">Loading map and simulation…</div>
 
     </header>
 
     <section class="dashboard">
-      <section class="map-panel">
-        <div class="panel-heading">
-          <div>
-
-            <h2>Outbreak by state </h2>
-            
-            <p>Circle size and color show simulated new reported cases per 100,000 people.</p> 
+      <section class="panel">
+        <div>
+          <h2>Outbreak by state </h2>
           
-          </div>
-          <div class="date-display" id="dateDisplay">March 1, 2020</div>
+          <p>Circle size and color show simulated new reported cases per 100,000 people.</p> 
+        
         </div>
-        <div class="map-wrap" id="mapWrap">
+        <div id="dateDisplay">March 1, 2020</div>
+        <div id="mapWrap">
           
           <svg id="usMap" role="img" aria-label="Map of the United States showing simulated COVID-19 cases by state"></svg>
           
-          <div class="tooltip" id="tooltip"></div> 
+          <div id="tooltip"></div> 
         
         </div>
-        <div class="map-legend">
+        <div>
           
           <span class="legend-title">Daily reported cases per 100k</span>
           <span class="legend-dot small"></span><span>Lower</span>
@@ -51,10 +48,11 @@
           <span class="legend-dot large"></span><span>Higher</span>
         
         </div>
-        <div class="timeline">
-          <div class="timeline-top">
+        <div>
+          <hr>
+          <div>
             <label for="daySlider">Simulation date</label>
-            <div class="timeline-actions">
+            <div>
               
               <button id="playButton" type="button">Play</button>
               <span id="dayCount">Day 1 of 366</span>
@@ -62,7 +60,7 @@
             </div>
           </div>
           <input id="daySlider" type="range" min="0" max="365" value="0" step="1">
-          <div class="timeline-labels">
+          <div>
             
             <span>Mar 1, 2020</span>
             <span>Mar 1, 2021</span>
@@ -70,61 +68,61 @@
           </div>
         </div>
       </section>
-      <aside class="side-panel">
-        <section class="stats-panel">
+      <aside>
+        <section class="panel">
           <h2>National overview</h2>
-          <div class="stat-card">
+          <div class="card">
             
-            <span class="stat-label">Estimated new reported cases</span>
+            <span>Estimated new reported cases</span>
             <strong id="nationalCases">—</strong>
             <small>Across the United States on the selected date</small>
           
           </div>
-          <div class="stat-card">
+          <div class="card">
             
-            <span class="stat-label">National daily rate</span>
+            <span>National daily rate</span>
             <strong id="nationalRate">—</strong>
             <small>Reported cases per 100,000 people</small>
           
           </div>
-          <div class="stat-card">
+          <div class="card">
             
-            <span class="stat-label">Highest state rate</span>
+            <span>Highest state rate</span>
             <strong id="topState">—</strong>
             <small id="topStateRate">—</small>
           
           </div>
         </section>
-        <section class="controls-panel">
+        <section class="panel">
           <h2>Simulation settings</h2>
-          <p class="control-note">Adjust a parameter to rerun the SEIR simulation.</p>
-          <div class="control">
+          <p>Adjust a parameter to rerun the SEIR simulation.</p>
+          <div>
             
-            <div class="control-label"><label for="r0">Basic reproduction number (R₀)</label><output id="r0Value">2.5</output></div>
+            <div><label for="r0">Basic reproduction number (R₀)</label><output id="r0Value">2.5</output></div>
             <input id="r0" type="range" min="1" max="4" step="0.1" value="2.5">
           
           </div>
-          <div class="control">
+          <div>
             
-            <div class="control-label"><label for="incubationDays">Incubation period</label><output id="incubationDaysValue">5 days</output></div>
+            <div><label for="incubationDays">Incubation period</label><output id="incubationDaysValue">5 days</output></div>
             <input id="incubationDays" type="range" min="2" max="10" step="0.5" value="5">
           
           </div>
-          <div class="control">
+          <div>
             
-            <div class="control-label"><label for="infectiousDays">Infectious period</label><output id="infectiousDaysValue">7 days</output></div>
+            <div><label for="infectiousDays">Infectious period</label><output id="infectiousDaysValue">7 days</output></div>
             <input id="infectiousDays" type="range" min="3" max="14" step="0.5" value="7">
           
           </div>
-          <div class="control">
+          <div>
             
-            <div class="control-label"><label for="vaccinationCoverage">Vaccination coverage</label><output id="vaccinationCoverageValue">10%</output></div>
+            <div><label for="vaccinationCoverage">Vaccination coverage</label><output id="vaccinationCoverageValue">10%</output></div>
             <input id="vaccinationCoverage" type="range" min="0" max="0.9" step="0.01" value="0.1">
           
           </div>
-          <div class="control">
+          <div>
             
-            <div class="control-label"><label for="travelRestriction">Travel restriction</label><output id="travelRestrictionValue">0%</output></div>
+            <div><label for="travelRestriction">Travel restriction</label><output id="travelRestrictionValue">0%</output></div>
             <input id="travelRestriction" type="range" min="0" max="1" step="0.01" value="0">
           
           </div>
