@@ -67,6 +67,7 @@ export const DEFAULTS = {
   r0: CALIBRATION.r0,
   incubationDays: 5,
   infectiousDays: 7,
+  useHistoricalVaccinations: false,
   vaccinationCoverage: 0.1,
   vaccinationStartDay: 288, // ~2020-12-14, start of the real US rollout
   travelRestriction: 0, // 0 = normal travel, 1 = no travel between states
@@ -261,6 +262,13 @@ export function runSimulation(params, inputs) {
   const vacTarget = Float64Array.from(N, (Ni) => p.vaccinationCoverage * p.vaccineEfficacy * Ni);
   const vacDone = new Float64Array(n);
   const vacEnd = p.vaccinationStartDay + p.vaccRampDays;
+  const historicalVaccinations = p.useHistoricalVaccinations;
+  if (historicalVaccinations && !inputs.vaccinations) {
+    throw new Error("Historical vaccination data is unavailable");
+  }
+  const previousCoverage = new Float64Array(n);
+  const dailyVaccination = new Float64Array(n);
+
   const seedSet = new Set(p.seedStates);
   const contact = contactMultipliers(p.transmissionSchedule, T);
   const totalN = N.reduce((a, b) => a + b, 0);
@@ -286,6 +294,13 @@ export function runSimulation(params, inputs) {
     const intervening = day >= p.interventionStartDay && day < p.interventionEndDay;
     const beta = beta0 * contact[day] * (intervening ? 1 - p.interventionStrength : 1);
     const vaccinating = day >= p.vaccinationStartDay && day < vacEnd;
+    if (historicalVaccinations){
+      for (let i = 0; i < n; i++){
+        const coverage = inputs.vaccinations[fips[i]][day];
+        dailyVaccination[i] = Math.max(0, coverage - previousCoverage[i]);
+        previousCoverage[i] = Math.max(previousCoverage[i], coverage);
+      }
+    }
     newSym.fill(0);
 
     // Cross-state pressure: the O(n^2) part, computed once per day from
@@ -317,7 +332,13 @@ export function runSimulation(params, inputs) {
         const newInf = sigma * E[i] * dt;
         const newRec = gamma * I[i] * dt;
         let vac = 0;
-        if (vaccinating) {
+        
+        if (historicalVaccinations){
+          // apply the historical vaccination coverage
+          vac = dailyVaccination[i] * N[i] * p.vaccineEfficacy * dt;
+          vac = Math.max(0, Math.min(vac, S[i] - newExp));
+        }
+        else if(vaccinating){ // Original hypothetical test vaccination rollout
           // Linear ramp toward the target; never past it, never more than S left.
           vac = (vacTarget[i] / p.vaccRampDays) * dt;
           vac = Math.max(0, Math.min(vac, vacTarget[i] - vacDone[i], S[i] - newExp));
@@ -476,6 +497,7 @@ export const DATA_PATHS = {
   cases: "data/cases_daily.json", // optional: { "06": [cases per 100k, 7-day avg], ... }
   casesCsvFallback: "data/processed/cases.csv", // real cases if cases_daily.json is missing (does not set numDays)
   topology: "data/rawData/states-10m.json", // used for gravity flows when flows.json is missing
+  vaccinations: "data/vaccinations_daily.json", // real vaccination data
 };
 
 async function fetchJsonOrNull(fetchJson, path) {
@@ -545,10 +567,11 @@ export async function loadInputs(options = {}) {
   const fetchText = options.fetchText || defaultFetchText;
   const wantCases = options.realCases !== false;
 
-  const [popMain, flowsFile, casesFile] = await Promise.all([
+  const [popMain, flowsFile, casesFile, vaccinationsFile] = await Promise.all([
     fetchJsonOrNull(fetchJson, paths.population),
     fetchJsonOrNull(fetchJson, paths.flows),
     wantCases ? fetchJsonOrNull(fetchJson, paths.cases) : null,
+    fetchJsonOrNull(fetchJson, paths.vaccinations),
   ]);
   const popFile = popMain || (paths.populationFallback && (await fetchJsonOrNull(fetchJson, paths.populationFallback)));
   if (!popFile) throw new Error(`could not load population from ${paths.population} or ${paths.populationFallback}`);
@@ -588,7 +611,7 @@ export async function loadInputs(options = {}) {
     }
   }
 
-  const inputs = { fips, population, flows, flowsSource, numDays, realCases, realCasesSource };
+  const inputs = { fips, population, flows, flowsSource, numDays, realCases, realCasesSource, vaccinations: vaccinationsFile};
   validateInputs(inputs);
   return inputs;
 }

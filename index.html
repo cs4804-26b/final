@@ -15,7 +15,7 @@
 <body>
   <header class="top">
     <h1>Contagion Map</h1>
-    <p class="sub">A what-if simulation of COVID-19 across the United States, March 2020 to March 2021.</p>
+    <p class="sub">A what-if simulation of COVID-19 across the United States, March 2020 to March 2022.</p>
   </header>
 
   <main class="stage">
@@ -59,6 +59,14 @@
         <label><input type="radio" name="scenario" value="simple"><span>Simple: starts in NY, WA, CA</span></label>
       </fieldset>
 
+      <label class="toggle">
+        <input
+          id="historicalVaccinations"
+          type="checkbox"
+          checked
+        >
+        Use historical vaccination data
+      </label>
       <div id="sliders"></div>
 
       <div class="control-foot">

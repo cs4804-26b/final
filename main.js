@@ -42,6 +42,7 @@ const state = {
   playing: false,
   timer: null,
   scales: null,
+  useHistoricalVaccinations: true,
 };
 
 let names = {}; // fips -> state name
@@ -67,7 +68,7 @@ const chartTip = d3.select("#chartTip");
 function runModel() {
   const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
   const params = clampParams(state.params, state.inputs.numDays);
-  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true }, state.inputs);
+  state.sim = runSimulation({ ...base, ...params, numDays: state.inputs.numDays, trackSpread: true, useHistoricalVaccinations: state.useHistoricalVaccinations}, state.inputs);
   state.scales = makeScales();
   drawSizeLegend();
   drawChart();
@@ -264,6 +265,7 @@ function fillStateTip(f) {
   const { sim, day, inputs } = state;
   const rate = sim.cases[f][day];
   const real = inputs.realCases?.[f]?.[day];
+  const vaccinationCoverage = inputs.vaccinations?.[f]?.[day];
   const n = inputs.fips.length;
   const i = inputs.fips.indexOf(f);
   const sources = inputs.fips
@@ -276,9 +278,10 @@ function fillStateTip(f) {
     <span class="muted">${fmtDate(day, "short")}</span><br>
     ${fmt1(rate)} simulated cases per 100k<br>
     <span class="muted">${real != null ? `${fmt1(real)} reported that day` : "No reported data for this day"}</span>
+    ${vaccinationCoverage != null ? `<br>${(vaccinationCoverage * 100).toFixed(1)}% historically vaccinated (primary series)` : ""}
     ${sources.length ? `<br><span class="muted">Infections from other states today:</span>
       <ul>${sources.map((s) => `<li>${names[s.g]}: ${fmtInt(s.v)}</li>`).join("")}</ul>` : ""}
-    <span class="muted">Click to chart this state</span>`);
+    <br><span class="muted">Click to chart this state</span>`);
 }
 
 function moveTip(event) {
@@ -481,6 +484,17 @@ function buildControls() {
     runModel();
   });
   d3.select("#nationalButton").on("click", () => selectState(state.selected));
+  d3.select("#historicalVaccinations").on("change", (event) => {
+    state.useHistoricalVaccinations = event.target.checked;
+    updateVaccinationControls();
+    runModel();
+  });
+  updateVaccinationControls();
+}
+
+function updateVaccinationControls() {
+  $("vaccinationCoverage").disabled = state.useHistoricalVaccinations;
+  $("vaccinationStartDay").disabled = state.useHistoricalVaccinations;
 }
 
 function updateOutputs() {
