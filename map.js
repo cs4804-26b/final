@@ -265,7 +265,7 @@ const mapMouseMove = event => {
 
 /** @param event {WheelEvent} */
 const mapWheel = event => {
-  scale = Math.max(0.1, Math.min(10, scale + event.deltaY / 100));
+  scale = Math.max(0.1, Math.min(10, scale * (1 + event.deltaY / 100)));
   draw();
 };
 
