@@ -1,0 +1,107 @@
+/* How to Use Contagion Map: the guide page. Same palette and fonts as the map. */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f4fb;
+  --ink: #1d1530;
+  --ink-2: #6b6382;
+  --rule: #ddd7ea;
+  --focus: #6a4ce2;
+  --real: #6a4ce2;
+  --sim: #d7263d;
+  --spread: #2a1d5c;
+  --vax: #1f8a70;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: "Barlow", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+a { color: var(--real); font-weight: 600; }
+
+/* Header */
+
+.top {
+  padding: 26px 40px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.back { display: inline-block; margin-bottom: 10px; font-size: 14px; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.sub { margin: 8px 0 0; color: var(--ink-2); }
+
+/* Article */
+
+.article { max-width: 68ch; padding: 10px 40px 60px; }
+
+section { margin-top: 34px; }
+
+h2 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+h3 {
+  margin: 20px 0 2px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+p { margin: 0 0 12px; }
+
+/* SEIRS diagram */
+
+.flow { margin: 18px 0 22px; }
+.flow svg { display: block; width: 100%; height: auto; }
+.flow figcaption { margin-top: 4px; text-align: center; font-size: 12.5px; font-style: italic; color: var(--ink-2); }
+
+.box rect { stroke-width: 1.5; }
+.box text {
+  text-anchor: middle;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  fill: var(--ink);
+}
+.box text.small { font-family: "Barlow", sans-serif; font-weight: 500; font-size: 13px; fill: var(--ink-2); }
+
+.box.s rect { fill: #ffffff; stroke: var(--rule); }
+.box.e rect { fill: #efe8fb; stroke: #c9b8ef; }
+.box.i rect { fill: #fbe3e7; stroke: #eea4b0; }
+.box.r rect { fill: #e2f3ee; stroke: #9fd3c3; }
+
+.link { fill: none; stroke: var(--spread); stroke-width: 1.5; }
+.link.vax { stroke: var(--vax); stroke-dasharray: 5 4; }
+
+.note { text-anchor: middle; font-size: 12px; fill: var(--ink-2); }
+.vax-note { fill: var(--vax); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .top { padding: 18px 18px 16px; }
+  h1 { font-size: 36px; }
+  .article { padding: 0 18px 48px; }
+}

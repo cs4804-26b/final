@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use Contagion Map</title>
+  <link rel="icon" type="image/png" href="../COVID_PNG.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../">← Back to the map</a>
+    <h1>How to Use Contagion Map</h1>
+    <p class="sub">A short guide to the map, the two starting points, every slider, and the model underneath.</p>
+  </header>
+
+  <main class="article">
+    <section>
+      <h2>What it is</h2>
+      <p>Contagion Map simulates COVID-19 in all 50 states and DC from March 1, 2020 to March 1, 2022. It is a tool for you to change the virus's assumptions and watch how the pandemic would have played out differently.</p>
+    </section>
+
+    <section>
+      <h2>Getting around</h2>
+      <p><strong>Play</strong> runs the simulation day by day. Drag the timeline to jump to any date, and pick 1×, 1.5× or 2× for the playback speed.</p>
+      <p><strong>Circles</strong> show simulated new reported cases per 100,000 people in each state. Bigger and darker means more cases. <strong>Arrows</strong> show where infections are traveling between states. The badge in the corner of the map names the dominant strain on that date.</p>
+      <p><strong>Hover</strong> over a state for its numbers. <strong>Click</strong> a state to chart it below the map. The chart compares the simulated line (red) with reported cases (purple), marks each variant wave, and draws a dashed line where vaccines began.</p>
+    </section>
+
+    <section>
+      <h2>Two starting points</h2>
+      <h3>Calibrated to real data</h3>
+      <p>The default. The model was fitted to the real national case counts. Every state starts with infections in proportion to its real cases in March 2020, and a "contact level" changes month by month to match what actually happened: lockdowns, reopenings, holidays, and the Delta and Omicron waves. This view tells the real story, and the sliders show how it would have changed.</p>
+      <h3>Simple: starts in NY, WA, CA</h3>
+      <p>The model with nothing fitted. The virus starts only in New York, Washington and California, contact stays at the same level the whole time, and states are more loosely linked by travel. There are no lockdowns or variants here, so you see what the virus does on its own. Expect one large wave instead of several.</p>
+    </section>
+
+    <section>
+      <h2>How the SEIRS model works</h2>
+      <p>Each state's population is split into four groups, and people move between them every day.</p>
+
+      <figure class="flow">
+        <svg viewBox="0 0 640 190" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">The SEIRS model</title>
+          <desc id="flow-desc">People move from Susceptible to Exposed to Infectious to Recovered. Immunity fades, so Recovered people return to Susceptible. Vaccination moves people from Susceptible straight to Recovered.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#2a1d5c"/>
+            </marker>
+            <marker id="arrow-vax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#1f8a70"/>
+            </marker>
+          </defs>
+
+          <g class="box s"><rect x="10" y="70" width="104" height="56" rx="8"/><text x="62" y="96">S</text><text class="small" x="62" y="114">Susceptible</text></g>
+          <g class="box e"><rect x="172" y="70" width="104" height="56" rx="8"/><text x="224" y="96">E</text><text class="small" x="224" y="114">Exposed</text></g>
+          <g class="box i"><rect x="364" y="70" width="104" height="56" rx="8"/><text x="416" y="96">I</text><text class="small" x="416" y="114">Infectious</text></g>
+          <g class="box r"><rect x="526" y="70" width="104" height="56" rx="8"/><text x="578" y="96">R</text><text class="small" x="578" y="114">Recovered</text></g>
+
+          <line class="link" x1="116" y1="98" x2="168" y2="98" marker-end="url(#arrow)"/>
+          <line class="link" x1="278" y1="98" x2="360" y2="98" marker-end="url(#arrow)"/>
+          <line class="link" x1="470" y1="98" x2="522" y2="98" marker-end="url(#arrow)"/>
+          <text class="note" x="143" y="88">infected</text>
+          <text class="note" x="320" y="88">incubation</text>
+          <text class="note" x="497" y="88">recovers</text>
+
+          <path class="link vax" d="M62,68 C62,20 578,20 578,68" marker-end="url(#arrow-vax)"/>
+          <text class="note vax-note" x="320" y="26">vaccinated</text>
+
+          <path class="link" d="M578,128 V146 Q578,156 568,156 H72 Q62,156 62,146 V129" marker-end="url(#arrow)"/>
+          <text class="note" x="320" y="178">immunity fades</text>
+        </svg>
+        <figcaption>Graphic made by Claude Opus 5.5, Anthropic's AI model.</figcaption>
+      </figure>
+
+      <p><strong>Susceptible</strong> people can catch the virus. When they do, they become <strong>Exposed</strong>: infected but not yet contagious. After the incubation period they turn <strong>Infectious</strong> and can spread it. After the infectious period they are <strong>Recovered</strong> and immune.</p>
+      <p>The final S is what makes it SEIRS instead of SEIR: immunity does not last forever, so recovered people slowly become susceptible again. That is how later waves can hit the same people twice. Vaccination moves people straight from Susceptible to Recovered.</p>
+      <p>States are linked by travel. Each state's infections come mostly from inside the state, plus a share from other states, weighted by how many people travel between them. Larger and closer states trade more infections.</p>
+      <p>The model tracks all infections, but only about 1 in 4 were reported, so the map and chart show the reported share to compare fairly with real case counts.</p>
+    </section>
+
+    <section>
+      <h2>The parameters</h2>
+      <p>Every slider reruns the whole simulation immediately. <strong>Reset</strong> puts them all back.</p>
+
+      <h3>R₀ (transmissibility)</h3>
+      <p>How many people one infected person would infect if no one were immune and contact were normal. Higher means faster, bigger waves. The default is 2.5, close to the original virus.</p>
+
+      <h3>Incubation</h3>
+      <p>Days between catching the virus and becoming contagious. Longer incubation slows each wave down without changing its total size much.</p>
+
+      <h3>Infectious period</h3>
+      <p>Days a person stays contagious. R₀ stays fixed, so a longer period spreads the same number of infections over more days, giving slower, flatter waves.</p>
+
+      <h3>Use historical vaccination data</h3>
+      <p>When ticked, the model uses each state's real CDC vaccination numbers, and the two vaccine sliders are locked to show "Real data". Untick it to set your own vaccine scenario. The real rollout keeps its state-by-state shape, scaled and shifted to match your sliders.</p>
+
+      <h3>Vaccinated</h3>
+      <p>The share of people fully vaccinated by March 2022. The real value is about 65%. Lower it to see a world with less vaccination, or raise it to see more.</p>
+
+      <h3>Vaccines start</h3>
+      <p>The day vaccinations begin. The real start was December 14, 2020. Move it earlier to ask what an earlier vaccine would have prevented.</p>
+
+      <h3>Immunity lasts</h3>
+      <p>The average number of days before a recovered or vaccinated person can be infected again. The calibrated value is 255 days, about eight months. Shorter immunity brings more and bigger repeat waves.</p>
+
+      <h3>Travel cut</h3>
+      <p>How much travel between states is reduced. At 0% travel is normal. At 100% states are fully cut off from each other, so the virus can only grow where it already is.</p>
+
+      <h3>Arrows</h3>
+      <p>Shows or hides the arrows of spread between states. It changes the display only, not the model.</p>
+    </section>
+
+    <section>
+      <h2>Keep in mind</h2>
+      <p>The model is deliberately simple. It has no age groups, no hospitals, and no separate variants: in the calibrated view, variants and behavior changes are folded into the monthly contact level. Use it to compare scenarios, not to predict exact numbers.</p>
+      <p><a href="../">Back to the map</a> or <a href="https://youtu.be/8cwIrVEf4dE" target="_blank" rel="noopener">watch the video walkthrough</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

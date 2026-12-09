@@ -75,6 +75,20 @@ h1 {
 
 .sub { color: var(--ink-2); font-size: 15px; }
 
+/* How-to links, at the right end of the header */
+
+.howto { margin-left: auto; text-align: right; }
+.howto h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.howto p { font-size: 15px; color: var(--rule); }
+.howto a { color: var(--real); font-weight: 600; text-decoration: none; }
+.howto a:hover { text-decoration: underline; }
+
 /* Stage: map on the left, assumptions on the right */
 
 .stage {
@@ -484,6 +498,7 @@ input[type="checkbox"] { accent-color: var(--real); }
 @media (max-width: 980px) {
   .top { padding: 18px 18px 14px; }
   h1 { font-size: 36px; }
+  .howto { margin-left: 0; text-align: left; }
   .stage { grid-template-columns: minmax(0, 1fr); }
   .map-area { padding: 16px 18px; }
   .controls { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--rule); padding: 18px; }
