@@ -43,12 +43,18 @@
         'Other / unclear'
     ];
 
+    const refLabels = {
+      'Unresolved name': 'Incomplete or unclear name',
+      'No exact match': 'No exact CITES match',
+      'Missing name': 'No scientific name provided'
+    };
+    const refLabel = value => refLabels[value] || value;
     function fillSelect(id, values, firstLabel) {
         const select = $(id);
         values.forEach(value => {
             const option = document.createElement('option');
             option.value = value;
-            option.textContent = value;
+            option.textContent = id === 'filter-ref' ? refLabel(value) : value;
             select.append(option);
         });
     }

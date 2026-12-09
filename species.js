@@ -4,6 +4,12 @@
   const fmt = number => number.toLocaleString('en-US');
   const count = (rows, key, value) => rows.filter(row => row[key] === value).length;
   const refs = ['I', 'II', 'III', 'I/II', 'Mixed reference', 'Unresolved name', 'No exact match', 'Missing name'];
+  const refLabels = {
+    'Unresolved name': 'Incomplete or unclear name',
+    'No exact match': 'No exact CITES match',
+    'Missing name': 'No scientific name provided'
+  };
+  const refLabel = value => refLabels[value] || value;
   const liveStatuses = [['Live', 'Marked live'], ['Not live', 'Marked not live'], ['Unknown', 'Live status unknown']];
   const unique = (rows, key) => [...new Set(rows.map(row => row[key])
     .filter(value => value && !['Unknown', 'Unresolved'].includes(value)))].sort();
@@ -69,7 +75,7 @@
     panel.append(header);
     const names = key => unique(rows, key).join(', ') || 'Unavailable';
     const summary = (key, values) => values.map(value => [value, count(rows, key, value)])
-      .filter(([, total]) => total > 0).map(([value, total]) => `${value} (${fmt(total)})`).join(', ') || 'Unavailable';
+      .filter(([, total]) => total > 0).map(([value, total]) => `${key === 'ref' ? refLabel(value) : value} (${fmt(total)})`).join(', ') || 'Unavailable';
     speciesSection(panel, 'Overview', [
       ['Common names', common.join(', ') || 'Unavailable'],
       ['Names in records', names('scientificName')],
