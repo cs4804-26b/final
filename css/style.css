@@ -1,17 +1,7 @@
-:root {
-  --bg: #f6f5f2;
-  --card: #ffffff;
-  --text: #191919;
-  --text2: #666666;
-  --line: #e3e0da;
-  --lost: #f47230;
-  --gain: #257de0;
-}
-
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  margin: 0px;
+  background: #f6f5f2;
+  color: #191919;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
@@ -22,9 +12,9 @@ body {
   margin: 0 auto;
   padding: 40px 20px 10px 20px;
 }
-.header .kicker { color: var(--text2); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+.header .kicker { color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
 .header h1 { font-size: 34px; margin: 6px 0 8px 0; letter-spacing: -0.5px; }
-.header p.sub {color: var(--text2); font-size: 16px; max-width: 760px; margin: 0;}
+.header p.sub {color: #666; font-size: 16px; max-width: 760px; margin: 0;}
 
 .container {
     max-width: 1180px;
@@ -33,8 +23,8 @@ body {
 }
 
 .section {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: #ffffff;
+  border: 1px solid #e3e0da;
   border-radius: 10px;
   padding: 20px 24px;
   margin-bottom: 20px;
@@ -42,7 +32,7 @@ body {
 
 h2 { font-size: 18px; margin: 0 0 10px 0; }
 h3 { font-size: 14px; margin: 0 0 2px 0; }
-.note { color: var(--text2); font-size: 12px; margin: 0 0 8px 0; }
+.note { color: #666; font-size: 12px; margin: 0 0 8px 0; }
 
 /* controls */
 #filters {
@@ -51,9 +41,9 @@ h3 { font-size: 14px; margin: 0 0 2px 0; }
   gap: 18px;
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #e3e0da;
 }
-#filters label { font-size: 12px; color: var(--text2); margin-right: 6px; }
+#filters label { font-size: 12px; color: #666; margin-right: 6px; }
 #filters select {
   font-size: 14px;
   padding: 6px 8px;
@@ -77,19 +67,18 @@ button:hover { background: #f0f0f0; }
   gap: 28px;
 }
 
-/* slider under court */
 .sliderRow {
   display: flex;
   align-items: center;
   gap: 14px;
   margin-top: 10px;
 }
-#slider { flex: 1; accent-color: var(--text); }
+#slider { flex: 1; accent-color: #191919; }
 #lineDist { font-size: 22px; font-weight: bold; min-width: 110px; text-align: right; }
 
-.legend { display: flex; gap: 16px; align-items: center; color: var(--text2); font-size: 12px; margin-top: 8px; flex-wrap: wrap;}
+.legend { display: flex; gap: 16px; align-items: center; color: #666; font-size: 12px; margin-top: 8px; flex-wrap: wrap;}
 .legend span.sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
-.legend span.ln { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--text); margin-right: 5px; vertical-align: middle; }
+.legend span.ln { display: inline-block; width: 18px; height: 0; border-top: 3px solid #191919; margin-right: 5px; vertical-align: middle; }
 .legend span.dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed #9a958c; margin-right: 5px; vertical-align: middle; }
 .legend .ramp { display: inline-block; width: 60px; height: 10px; border-radius: 2px; vertical-align: middle; margin: 0 5px;
   background: linear-gradient(to right, #fde3d3, #b44a12); }
@@ -103,12 +92,12 @@ button:hover { background: #f0f0f0; }
   margin-bottom: 18px;
 }
 .tile {
-  border: 1px solid var(--line);
+  border: 1px solid #e3e0da;
   border-radius: 8px;
   padding: 10px 12px;
 }
 .tile .num { font-size: 24px; font-weight: bold; }
-.tile .lbl { font-size: 12px; color: var(--text2); }
+.tile .lbl { font-size: 12px; color: #666; }
 
 .two {
   display: grid;
@@ -116,9 +105,8 @@ button:hover { background: #f0f0f0; }
   gap: 28px;
 }
 
-/* chart text */
 svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.axis text { fill: var(--text2); font-size: 11px; }
+.axis text { fill: #666; font-size: 11px; }
 .axis line, .axis path { stroke: #cfcac1; }
 .gridline line { stroke: #eeebe6; }
 .gridline path { display: none; }
@@ -137,7 +125,7 @@ svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 
 .btn {
   display: inline-block;
-  color: var(--text);
+  color: #191919;
   border: 1px solid #ccc;
   padding: 8px 16px;
   border-radius: 6px;
@@ -147,3 +135,5 @@ svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .btn:hover { background: #f0f0f0; }
 
 .red { color: #c0392b; }
+
+.found li { margin-bottom: 8px; }

@@ -10,12 +10,12 @@ Team: [names here]
 
 ## Overview
 
-What if the NBA moved the 3 point line back? We replay every shot from the 2020-21 to 2024-25 regular seasons with the 3 point line moved anywhere from 3 ft (a layup) to 44 ft 9 in (3 ft past half court). Shot locations and makes/misses stay the same, only the line moves. Moving it in turns twos into threes, moving it out turns threes into twos. The site shows which shots change, how many points each team and its opponents gain or lose, and which teams' scoring margin gets better or worse.
+What if the NBA moved the 3 point line? We replay every shot from the 2020-21 to 2024-25 regular seasons with the 3 point line moved anywhere from 3 ft (a layup) to 44 ft 9 in (3 ft past half court). Shot locations and makes/misses stay the same, only the line moves. Moving it in turns twos into threes, moving it out turns threes into twos. The site shows which shots change, how many points each team and its opponents gain or lose, and which teams' scoring margin gets better or worse.
 
 ## What's in the repo
 
 - `index.html` - the website
-- `js/main.js` - our d3 code (court, draggable line, slider, filters, tables)
+- `js/main.js` - our d3 code (court with draggable line, line chart, team and player bar charts, filters)
 - `css/style.css` - page styling
 - `preprocess.py` - our python script that builds the files in `data/` from the raw season csvs (line range 3 ft to 44 ft 9 in)
 - `PREPROCESSING.md` - how the data was cleaned and how to rerun the script
@@ -47,7 +47,16 @@ then go to http://localhost:8000
 
 ## Data
 
-Shot data from https://github.com/DomSamangy/NBA_Shots_04_25 (originally from NBA.com). See `PREPROCESSING.md` for the cleaning steps.
+Raw shot data is from https://github.com/DomSamangy/NBA_Shots_04_25 (originally from NBA.com). We used `NBA_2021_Shots.csv` through `NBA_2025_Shots.csv`. The raw files are too big to keep here (about 200 MB unzipped), so we link to them instead. Everything the site uses is in `data/`.
+
+To rebuild `data/`, unzip the five raw files into a folder and run:
+
+```
+pip install pandas numpy
+python preprocess.py --input-dir path/to/raw --output-dir data
+```
+
+See `PREPROCESSING.md` for the cleaning steps.
 
 ## References
 

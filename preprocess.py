@@ -1,4 +1,4 @@
-"""Create D3-ready outputs from five NBA shot-history CSVs."""
+"""make the csv files for the site"""
 import argparse
 import json
 from pathlib import Path
@@ -6,12 +6,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OFFICIAL = 285      # 23 ft 9 in
-MIN_RADIUS = 36     # 3 ft, about a layup
-MAX_RADIUS = 537    # 44 ft 9 in, 3 ft past half court
+OFFICIAL = 285  # real line in inches
+MIN_RADIUS = 36
+MAX_RADIUS = 537
 RADII = np.arange(MIN_RADIUS, MAX_RADIUS + 1)
 CORNER_X = 22.0
-HEX_R = 0.75  # hexagon size in feet, same as the site
+HEX_R = 0.75
 YEARS = range(2021, 2026)
 GAME = ["GAME_DATE", "HOME_TEAM", "AWAY_TEAM"]
 TEAM = ["TEAM_ID", "TEAM_NAME"]
@@ -21,43 +21,27 @@ FIELDS = GAME + TEAM + [
 
 
 def first_two(x, y):
-    """First whole-inch line radius where this spot counts as a two.
-
-    The line is the real 3pt line scaled around the hoop: arc radius r and
-    corner lines at x = +-22 * r / 285, meeting the arc at y = 8.95 * r / 285.
-    A spot is inside the line once r passes both the distance and corner
-    limits, so a shot exactly on the line counts as a two.
-    """
-    # inside the line = within 22 ft sideways and within 23.75 ft of the hoop (both scaled)
+    # line distance where spot becomes two
     dist_limit = np.hypot(x, y) / 23.75
     corner_limit = np.abs(x) / CORNER_X
     limit = np.maximum(dist_limit, corner_limit) * OFFICIAL
     first = np.ceil(limit.round(6)).astype(int)
-    # clip to the slider range: below it is always a two, above it always a three
     return first.clip(MIN_RADIUS, MAX_RADIUS + 1)
 
 
 def change_by_radius(shots, value):
-    """Signed change per team at each radius compared with the real line.
-
-    Moving the line in (r < 285): spots with r < first_two <= 285 become threes (+1).
-    Moving the line out (r > 285): spots with 285 < first_two <= r become twos (-1).
-    """
-    counts = shots.groupby(["TEAM_ID", "first_two"])[value].sum().unstack(fill_value=0)
-    counts = counts.reindex(columns=range(MIN_RADIUS, MAX_RADIUS + 2), fill_value=0)
+    # change vs real line per team
     out = {}
-    for team, row in counts.iterrows():
-        c = row.to_numpy()
-        offset = MIN_RADIUS
-        csum = np.concatenate([[0], np.cumsum(c)])  # csum[i] = sum of c[:i]
-
-        def upto(f):  # count of first_two <= f
-            return csum[f - offset + 1]
-
-        base = upto(OFFICIAL)
-        change = np.where(RADII < OFFICIAL, base - np.array([upto(r) for r in RADII]),
-                          -(np.array([upto(r) for r in RADII]) - base))
-        out[team] = change
+    for team, group in shots.groupby("TEAM_ID"):
+        f = group["first_two"].to_numpy()
+        v = group[value].to_numpy()
+        change = []
+        for r in RADII:
+            if r < OFFICIAL:
+                change.append(v[(f > r) & (f <= OFFICIAL)].sum())
+            else:
+                change.append(-v[(f > OFFICIAL) & (f <= r)].sum())
+        out[team] = np.array(change)
     return out
 
 
@@ -71,7 +55,7 @@ def season_outputs(path, year, destination):
     if not pd.api.types.is_bool_dtype(shots["SHOT_MADE"]):
         raise ValueError(f"Expected boolean shot outcomes in {path}")
 
-    # The first two exports use a different scale and hoop origin.
+    # older seasons use different units
     x = shots["LOC_X"] * (10 if year <= 2022 else 1)
     y = (shots["LOC_Y"] - (5.775 if year <= 2022 else 5.25)) * (10 if year <= 2022 else 1)
     radius_in = np.hypot(x, y) * 12
@@ -91,7 +75,7 @@ def season_outputs(path, year, destination):
         raise ValueError(f"Unexpected league game count in {path}")
     games_by_team = game_teams.groupby(TEAM).size().rename("games")
 
-    # Every shot gets the line distance where it turns into a two.
+    # add line distance to each shot
     shots = shots.assign(
         x_ft=x.round(3), y_ft=y.round(3),
         first_two=first_two(x.to_numpy(), y.to_numpy()),
@@ -101,7 +85,7 @@ def season_outputs(path, year, destination):
     geometric_three = shots.first_two > OFFICIAL
     recorded_three = shots["SHOT_TYPE"].eq("3PT Field Goal")
 
-    # Points a team's opponents lose or gain are credited to the team.
+    # match each shot to the opponent
     opponent = game_teams.merge(game_teams, on=GAME, suffixes=("", "_opponent"))
     opponent = opponent.loc[opponent.TEAM_ID != opponent.TEAM_ID_opponent]
     credited = shots[GAME + TEAM + ["first_two", "made"]].merge(opponent, on=GAME + TEAM, validate="many_to_one")
@@ -131,8 +115,7 @@ def season_outputs(path, year, destination):
     if baseline[["shots_changed", "own_points_change", "opponent_points_change"]].any().any():
         raise ValueError("Official-distance baseline must be zero")
 
-    # court and player files, grouped to keep them small for the browser
-    # court spots are grouped into hexagons, the site draws one hexagon per row
+    # group court shots into hexagons
     hex_w = np.sqrt(3) * HEX_R
     hex_h = 1.5 * HEX_R
     row = (shots.y_ft / hex_h).round()
@@ -173,7 +156,7 @@ def main():
         for year in YEARS
     ])
     seasons = pd.concat(summaries, ignore_index=True)
-    # Use each franchise's latest label across seasons (e.g., LA Clippers).
+    # use latest team name
     team_names = seasons.drop_duplicates("TEAM_ID", keep="last").set_index("TEAM_ID")["TEAM_NAME"]
     totals = seasons.groupby(["TEAM_ID", "radius_in"], as_index=False)[
         ["games", "shots_changed", "own_points_change", "opponent_points_change"]
