@@ -78,6 +78,12 @@ What do you feel is the best part of your project?
 What insights did you gain? 
 What is the single most important thing you would like your audience to take away? Make sure it is front and center rather than at the end.
 
+Example screencasts from past terms:
+
+- [Guitar visualizer](https://www.youtube.com/watch?v=YPDqCRBkffA) (C26)
+- [Sentence lengths in *On the Road*, after Stefanie Posavec](https://www.youtube.com/watch?v=mnvv2UdoSfU) (C25)
+- [American Civil War battles](https://www.loom.com/share/d1443f729e0445f5beef853ba53cc8ab) (C25)
+
 Outside Libraries/References
 ---
 
