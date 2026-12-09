@@ -1,24 +1,4 @@
-@font-face {
-  font-family: "Hanken Grotesk";
-  src: url("fonts/hanken-grotesk-v12-latin/hanken-grotesk-v12-latin-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
 
-@font-face {
-  font-family: "Hanken Grotesk";
-  src: url("fonts/hanken-grotesk-v12-latin/hanken-grotesk-v12-latin-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Hanken Grotesk";
-  src: url("fonts/hanken-grotesk-v12-latin/hanken-grotesk-v12-latin-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
 
 
 * {
@@ -102,11 +82,11 @@ canvas {
 }
 
 .popup header button:hover svg {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
 .popup header button:active svg {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .popup header button svg path {
@@ -126,6 +106,7 @@ canvas {
   margin: 2rem;
   margin-top: 1rem;
   padding-bottom: 1rem;
+  font-weight: 300;
 }
 
 .popup article>* {
@@ -133,6 +114,7 @@ canvas {
 }
 
 .popup ul {
+  font-weight: 400;
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -160,7 +142,7 @@ canvas {
   bottom: 0;
   right: 0;
   padding: .5rem 1rem;
-  background: #f5ea6b;
+  background: #e9c37c;
   color: black;
   border-radius: 1rem 0 0 0;
   font-size: 1rem;
