@@ -10,8 +10,8 @@
 
 <div class="header">
   <p class="kicker">CS 4804 Final Project &middot; [names here]</p>
-  <h1>What if the NBA moved the 3-point line back?</h1>
-  <p class="sub">We replayed every shot from the 2020-21 to 2024-25 regular seasons with a deeper line. Shots stay in the same spots and keep their makes and misses, but any three inside the new line only counts as two. Drag the line and see who it hurts.</p>
+  <h1>What if the NBA moved the 3-point line?</h1>
+  <p class="sub">We replayed every shot from the 2020-21 to 2024-25 regular seasons with the 3-point line somewhere else. Shots stay in the same spots and keep their makes and misses, only the line moves. Drag it from a layup all the way past half court and see which teams and players win or lose.</p>
 </div>
 
 <div class="container">
@@ -36,30 +36,33 @@
 
 <div class="grid">
   <div>
-    <h3>Where the lost threes come from</h3>
-    <p class="note">Drag the black line or use the slider. Corners stay at 22 ft.</p>
+    <h3>Which shots change value</h3>
+    <p class="note">Drag the black line or use the slider. The whole line scales, corners included.</p>
     <div id="court"></div>
     <div class="sliderRow">
-      <input type="range" id="slider" min="285" max="360" step="1" value="285">
+      <input type="range" id="slider" min="36" max="537" step="1" value="285">
       <span id="lineDist">23' 9"</span>
     </div>
     <div class="legend">
       <span><span class="ln"></span>new line</span>
       <span><span class="dash"></span>real line</span>
-      <span>fewer<span class="ramp"></span>more threes turned into twos</span>
-      <span><span class="sw" style="background:#dcd7ce"></span>still a three</span>
+      <span><span class="ramp gain"></span>2 &rarr; 3</span>
+      <span><span class="ramp"></span>3 &rarr; 2</span>
+      <span><span class="sw" style="background:#ebe7e0"></span>still a 2</span>
+      <span><span class="sw" style="background:#d3cdc2"></span>still a 3</span>
+      <span>darker = more shots</span>
     </div>
   </div>
 
   <div>
     <div class="tiles">
-      <div class="tile"><div class="num" id="statShots">0</div><div class="lbl">threes turned into twos</div></div>
-      <div class="tile"><div class="num" id="statOwn">0</div><div class="lbl">points lost</div></div>
-      <div class="tile"><div class="num" id="statOpp">0</div><div class="lbl">opponent points lost</div></div>
+      <div class="tile"><div class="num" id="statShots">0</div><div class="lbl" id="statShotsLbl">threes turned into twos</div></div>
+      <div class="tile"><div class="num" id="statOwn">0</div><div class="lbl">team points</div></div>
+      <div class="tile"><div class="num" id="statOpp">0</div><div class="lbl">opponent points</div></div>
       <div class="tile"><div class="num" id="statNet">&ndash;</div><div class="lbl">margin change / game</div></div>
     </div>
 
-    <h3 id="curveTitle">Points lost per game as the line moves back</h3>
+    <h3 id="curveTitle">Points per game at every line distance</h3>
     <p class="note" id="curveNote">average team, per game</p>
     <div id="curve"></div>
   </div>
@@ -70,12 +73,12 @@
 <div class="two">
   <div>
     <h3>Who wins and who loses</h3>
-    <p class="note">Change in scoring margin per game (opponent points lost minus own points lost). Click a bar to pick a team.</p>
+    <p class="note">Change in scoring margin per game (team points change minus opponent points change). Click a bar to pick a team.</p>
     <div id="teams"></div>
   </div>
   <div>
     <h3 id="playerTitle">Players losing the most points</h3>
-    <p class="note">Made threes that would only count as twos</p>
+    <p class="note" id="playerNote">Made threes that would only count as twos</p>
     <div id="players"></div>
   </div>
 </div>

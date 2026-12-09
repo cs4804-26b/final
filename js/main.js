@@ -1,17 +1,20 @@
 // sizes and scales for the court
 var width = 600
-var height = 447
+var height = 603
 
 var xScale = d3.scaleLinear().domain([-25, 25]).range([0, width]);
-var yScale = d3.scaleLinear().domain([-5.25, 32]).range([height, 0]);
+var yScale = d3.scaleLinear().domain([-5.25, 45]).range([height, 0]);
 
-var minR = 285;
-var maxR = 360;
+var minR = 36;
+var maxR = 537;
+var real = 285;
 var radius = 285;
+var cornerY = Math.sqrt(23.75*23.75 - 22*22);
 
 var orange = "#f47230";
 var blue = "#257de0";
-var grayHex = "#dcd7ce";
+var grayTwo = "#ebe7e0";
+var grayThree = "#d3cdc2";
 
 var seasons = ["2020-21","2021-22","2022-23","2023-24","2024-25"];
 var courtData = {};
@@ -55,14 +58,23 @@ svg.append("clipPath").attr("id", "courtClip")
 
 svg.append("rect").attr("width", width).attr("height", height).attr("rx", 8).attr("fill", "#f7f5f1");
 
-// 3pt line shape, corners stay at 22 ft
+// 3pt line shape, the real line scaled around the hoop
 function linePath(inches) {
-  var r = inches / 12;
-  var cy = Math.sqrt(r*r - 22*22);
-  return "M " + xScale(-22) + " " + yScale(-5.25) +
-    " L " + xScale(-22) + " " + yScale(cy) +
-    " A " + ft(r) + " " + ft(r) + " 0 0 1 " + xScale(22) + " " + yScale(cy) +
-    " L " + xScale(22) + " " + yScale(-5.25);
+  var k = inches / real;
+  var r = 23.75 * k;
+  var cx = 22 * k;
+  var cy = cornerY * k;
+  return "M " + xScale(-cx) + " " + yScale(-5.25) +
+    " L " + xScale(-cx) + " " + yScale(cy) +
+    " A " + ft(r) + " " + ft(r) + " 0 0 1 " + xScale(cx) + " " + yScale(cy) +
+    " L " + xScale(cx) + " " + yScale(-5.25);
+}
+
+// line distance where a spot turns into a two
+function lineFor(x, y) {
+  var d = Math.sqrt(x*x + y*y) / 23.75;
+  var c = Math.abs(x) / 22;
+  return Math.max(d, c) * real;
 }
 
 var hexLayer = svg.append("g").attr("clip-path","url(#courtClip)");
@@ -85,8 +97,12 @@ function drawCourt() {
       .attr("y1", yScale(-1.25)).attr("y2", yScale(-1.25));
     court.append("circle").attr("cx", xScale(0)).attr("cy", yScale(0)).attr("r", ft(0.75)).attr("stroke", orange);
 
+    // half court
+    court.append("line").attr("x1", 0).attr("x2", width).attr("y1", yScale(41.75)).attr("y2", yScale(41.75));
+    court.append("circle").attr("cx", xScale(0)).attr("cy", yScale(41.75)).attr("r", ft(6));
+
   // real 3pt line, dashed
-    court.append("path").attr("d", linePath(285)).attr("stroke-dasharray","6,5").attr("stroke","#9a958c").attr("stroke-width",2)
+    court.append("path").attr("d", linePath(real)).attr("stroke-dasharray","6,5").attr("stroke","#9a958c").attr("stroke-width",2)
 }
 
 drawCourt();
@@ -112,8 +128,9 @@ var distLabel = svg.append("text")
 
 function moveLine() {
   dragLine.attr("d", linePath(radius));
-  handle.attr("transform", "translate(" + xScale(0) + "," + yScale(radius/12) + ")");
-  distLabel.attr("x", xScale(0)).attr("y", yScale(radius/12) - 18).text(fmtDist(radius));
+  var top = 23.75 * radius / real;
+  handle.attr("transform", "translate(" + xScale(0) + "," + yScale(top) + ")");
+  distLabel.attr("x", xScale(0)).attr("y", yScale(top) - 18).text(fmtDist(radius));
   d3.select("#lineDist").text(fmtDist(radius));
   d3.select("#slider").property("value", radius);
 }
@@ -131,7 +148,7 @@ function setRadius(r) {
 var drag = d3.drag().on("drag", function(event) {
     var x = xScale.invert(event.x);
     var y = yScale.invert(event.y);
-    setRadius(Math.sqrt(x*x + y*y) * 12);
+    setRadius(lineFor(x, y));
 });
 
 dragLine.call(drag);
@@ -144,10 +161,8 @@ function seasonYear(s) {
 function getTeam() { return d3.select("#teamSelect").property("value"); }
 function getSeason() { return d3.select("#yearSelect").property("value"); }
 
-// group shots into hexagons
-var hexR = 0.65;
-var hexW = Math.sqrt(3) * hexR;
-var hexH = 1.5 * hexR;
+// hexagons come grouped from the python script
+var hexR = 0.75;
 
 function hexPath() {
   var pts = [];
@@ -158,6 +173,8 @@ function hexPath() {
   return "M" + pts.join("L") + "Z";
 }
 
+var gainColor, loseColor;
+
 function buildHexes() {
   var team = getTeam();
   var rows = courtData[getSeason()];
@@ -165,18 +182,18 @@ function buildHexes() {
   for (var i = 0; i < rows.length; i++) {
     var d = rows[i];
     if (team != "All" && d.TEAM_ID != team) continue;
-    var row = Math.round(d.y_ft / hexH);
-    var off = (Math.abs(row) % 2 == 1) ? hexW / 2 : 0;
-    var col = Math.round((d.x_ft - off) / hexW);
-    var key = row + "_" + col;
-    if (!map[key]) map[key] = {key: key, x: col * hexW + off, y: row * hexH, shots: [], total: 0};
-    map[key].shots.push(d);
-    map[key].total += d.attempts;
+    var key = d.x_ft + "_" + d.y_ft;
+    if (!map[key]) map[key] = {key: key, x: d.x_ft, y: d.y_ft, f: d.first_two, att: 0, made: 0};
+    map[key].att += d.attempts;
+    map[key].made += d.makes;
   }
   hexes = Object.values(map);
 
-  var maxAtt = d3.max(hexes, function(h) { return h.total; }) || 1;
-  hexColor = d3.scaleSequentialSqrt(d3.interpolateRgb("#fde3d3", "#b44a12")).domain([0, maxAtt]);
+  // use the 95th percentile so a few huge spots at the rim dont wash out the rest
+  var counts = hexes.map(function(h) { return h.att; }).sort(d3.ascending);
+  var maxAtt = d3.quantile(counts, 0.95) || 1;
+  gainColor = d3.scaleSequentialSqrt(d3.interpolateRgb("#d6e7fb", "#0f4a96")).domain([0, maxAtt]).clamp(true);
+  loseColor = d3.scaleSequentialSqrt(d3.interpolateRgb("#fde3d3", "#b44a12")).domain([0, maxAtt]).clamp(true);
 
   hexLayer.selectAll("path").remove();
   hexLayer.selectAll("path")
@@ -188,38 +205,42 @@ function buildHexes() {
     .attr("stroke-width", 0.6)
     .on("mousemove", function(event, h) {
       var dist = Math.sqrt(h.x*h.x + h.y*h.y);
-      var html = "<b>about " + dist.toFixed(1) + " ft out</b><br>";
-      if (h.lostAtt > 0) {
-        html += h.lostAtt + " threes now count as twos<br>" + h.lostMade + " made (" + Math.round(h.lostMade / h.lostAtt * 100) + "%)";
-      } else {
-        html += h.total + " threes, still worth 3";
-      }
+      var html = "<b>about " + dist.toFixed(1) + " ft from the hoop</b><br>" +
+        h.att + " shots, " + h.made + " made (" + Math.round(h.made / h.att * 100) + "%)<br>";
+      var was = h.f > real ? 3 : 2;
+      var now = h.f > radius ? 3 : 2;
+      if (was == now) html += "still worth " + now;
+      else html += "was worth " + was + ", now worth " + now;
       showTip(event, html);
     })
     .on("mouseout", hideTip);
 }
 
-function drawHexes() {
-  hexes.forEach(function(h) {
-    h.lostAtt = 0;
-    h.lostMade = 0;
-    for (var i = 0; i < h.shots.length; i++) {
-      if (h.shots[i].first_in <= radius) {
-        h.lostAtt += h.shots[i].attempts;
-        h.lostMade += h.shots[i].makes;
-      }
-    }
-  });
-  hexLayer.selectAll("path").attr("fill", function(h) {
-    if (h.lostAtt > 0) return hexColor(h.lostAtt);
-    return grayHex;
-  });
+function hexFill(h) {
+  var was = h.f > real;
+  var now = h.f > radius;
+  if (now && !was) return gainColor(h.att);
+  if (was && !now) return loseColor(h.att);
+  if (now) return grayThree;
+  return grayTwo;
 }
 
-// line chart of points lost vs distance
+function drawHexes() {
+  hexLayer.selectAll("path").attr("fill", hexFill);
+}
+
+// points change for a team row at the current line
+function perGame(d, col) {
+  return d[col] / d.games;
+}
+function netPerGame(d) {
+  return (d.own_points_change - d.opponent_points_change) / d.games;
+}
+
+// line chart of points change vs distance
 var cm = {top: 14, right: 70, bottom: 34, left: 40};
 var cw = 500 - cm.left - cm.right;
-var ch = 250 - cm.top - cm.bottom;
+var ch = 260 - cm.top - cm.bottom;
 
 var curveSvg = d3.select("#curve").append("svg")
   .attr("width", cw + cm.left + cm.right)
@@ -235,6 +256,9 @@ var cyAxis = curveSvg.append("g").attr("class", "axis");
 curveSvg.append("text").attr("x", cw).attr("y", ch + 30).attr("text-anchor", "end")
   .attr("font-size", 11).attr("fill", "#666").text("line distance");
 
+var zeroLine = curveSvg.append("line").attr("x1", 0).attr("x2", cw).attr("stroke", "#999");
+var realMark = curveSvg.append("line").attr("y1", 0).attr("y2", ch).attr("stroke", "#9a958c").attr("stroke-dasharray", "4,3");
+var realText = curveSvg.append("text").attr("y", 10).attr("font-size", 10).attr("fill", "#666").text("real line");
 var curveLines = curveSvg.append("g");
 var marker = curveSvg.append("line").attr("y1", 0).attr("y2", ch).attr("stroke", "#191919").attr("stroke-width", 1.5);
 var markerDots = curveSvg.append("g");
@@ -251,39 +275,51 @@ function buildCurve() {
     var rows = teamRows[season + "|" + r];
     if (team == "All") {
       var games = d3.sum(rows, function(d) { return d.games; });
-      own.push({r: r, v: d3.sum(rows, function(d) { return d.own_points_lost; }) / games});
+      own.push({r: r, v: d3.sum(rows, function(d) { return d.own_points_change; }) / games});
     } else {
       var t = rows.find(function(d) { return d.team_id == team; });
-      own.push({r: r, v: t.own_points_lost_per_game});
-      opp.push({r: r, v: t.opponent_points_lost_per_game});
+      own.push({r: r, v: perGame(t, "own_points_change")});
+      opp.push({r: r, v: perGame(t, "opponent_points_change")});
     }
   }
 
   if (team == "All") {
-    curveSeries = [{name: "points lost", color: orange, values: own}];
-    d3.select("#curveNote").text("average team, per game");
+    curveSeries = [{name: "avg team", color: "#191919", values: own}];
+    d3.select("#curveNote").text("average team, points per game compared to the real line");
   } else {
     curveSeries = [
-      {name: "own", color: orange, values: own},
-      {name: "opponents", color: blue, values: opp}
+      {name: "team", color: "#191919", values: own},
+      {name: "opponents", color: "#9a958c", values: opp}
     ];
-    d3.select("#curveNote").text(teamNames[team] + " vs their opponents, per game");
+    d3.select("#curveNote").text(teamNames[team] + " vs their opponents, points per game compared to the real line");
   }
 
-  var top = d3.max(curveSeries, function(s) { return d3.max(s.values, function(d) { return d.v; }); });
-  cy.domain([0, Math.max(top, 0.5)]).nice();
+  var lo = d3.min(curveSeries, function(s) { return d3.min(s.values, function(d) { return d.v; }); });
+  var hi = d3.max(curveSeries, function(s) { return d3.max(s.values, function(d) { return d.v; }); });
+  cy.domain([Math.min(lo, -1), Math.max(hi, 1)]).nice();
 
-  cxAxis.call(d3.axisBottom(cx).tickValues([288, 300, 312, 324, 336, 348, 360]).tickFormat(function(d) { return (d/12) + " ft"; }).tickSizeOuter(0));
-  cyAxis.call(d3.axisLeft(cy).ticks(5).tickSizeOuter(0));
+  var ticks = [];
+  for (var f = 6; f <= 42; f += 6) ticks.push(f * 12);
+  cxAxis.call(d3.axisBottom(cx).tickValues(ticks).tickFormat(function(d) { return (d/12) + " ft"; }).tickSizeOuter(0));
+  cyAxis.call(d3.axisLeft(cy).ticks(6).tickFormat(function(d) { return d > 0 ? "+" + d : d; }).tickSizeOuter(0));
   cyAxis.select(".domain").remove();
-  cGrid.call(d3.axisLeft(cy).ticks(5).tickSize(-cw).tickFormat(""));
+  cGrid.call(d3.axisLeft(cy).ticks(6).tickSize(-cw).tickFormat(""));
+  zeroLine.attr("y1", cy(0)).attr("y2", cy(0));
+  realMark.attr("x1", cx(real)).attr("x2", cx(real));
+  realText.attr("x", cx(real) + 4);
 
   var line = d3.line().x(function(d) { return cx(d.r); }).y(function(d) { return cy(d.v); });
 
   curveLines.selectAll("*").remove();
+  // shade gains blue and losses orange under the team line
+  var area = d3.area().x(function(d) { return cx(d.r); }).y0(cy(0)).y1(function(d) { return cy(d.v); });
+  curveLines.append("path").attr("d", area(own.filter(function(d) { return d.r <= real; }))).attr("fill", blue).attr("opacity", 0.15);
+  curveLines.append("path").attr("d", area(own.filter(function(d) { return d.r >= real; }))).attr("fill", orange).attr("opacity", 0.18);
+
   curveSeries.forEach(function(s) {
     curveLines.append("path").attr("d", line(s.values)).attr("fill", "none")
-      .attr("stroke", s.color).attr("stroke-width", 2);
+      .attr("stroke", s.color).attr("stroke-width", 2)
+      .attr("stroke-dasharray", s.name == "opponents" ? "5,3" : null);
     var last = s.values[s.values.length - 1];
     curveLines.append("text").attr("x", cw + 6).attr("y", cy(last.v) + 4)
       .attr("font-size", 11).attr("fill", "#191919").text(s.name);
@@ -301,6 +337,7 @@ function drawMarker() {
 }
 
 curveSvg.append("rect").attr("width", cw).attr("height", ch).attr("fill", "transparent")
+  .style("cursor", "pointer")
   .on("mousemove", function(event) {
     var r = Math.round(cx.invert(d3.pointer(event)[0]));
     if (r < minR) r = minR;
@@ -308,7 +345,7 @@ curveSvg.append("rect").attr("width", cw).attr("height", ch).attr("fill", "trans
     hoverLine.style("display", null).attr("x1", cx(r)).attr("x2", cx(r));
     var html = "<b>line at " + fmtDist(r) + "</b>";
     curveSeries.forEach(function(s) {
-      html += "<br><span style='color:" + s.color + "'>&#9632;</span> " + s.name + ": " + s.values[r - minR].v.toFixed(2) + " pts/game";
+      html += "<br>" + s.name + ": " + sign(s.values[r - minR].v) + " pts/game";
     });
     showTip(event, html);
   })
@@ -330,24 +367,17 @@ var ty = d3.scaleBand().range([0, th]).padding(0.25);
 var txAxis = teamSvg.append("g").attr("class", "axis").attr("transform", "translate(0," + th + ")");
 var teamZero = teamSvg.append("line").attr("y1", 0).attr("y2", th).attr("stroke", "#999");
 
-function setTeamScale() {
-  var season = getSeason();
-  var m = 0;
-  for (var r = minR; r <= maxR; r++) {
-    teamRows[season + "|" + r].forEach(function(d) {
-      if (Math.abs(d.net_margin_change_per_game) > m) m = Math.abs(d.net_margin_change_per_game);
-    });
-  }
-  tx.domain([-m, m]).nice();
-  txAxis.call(d3.axisBottom(tx).ticks(6).tickFormat(function(d) { return d > 0 ? "+" + d : d; }).tickSizeOuter(0));
-  teamZero.attr("x1", tx(0)).attr("x2", tx(0));
-}
-
 function drawTeams() {
   var team = getTeam();
   var list = teamRows[getSeason() + "|" + radius].slice();
-  list.sort(function(a,b) { return b.net_margin_change_per_game - a.net_margin_change_per_game || a.team_name.localeCompare(b.team_name); });
+  list.sort(function(a,b) { return netPerGame(b) - netPerGame(a) || teamNames[a.team_id].localeCompare(teamNames[b.team_id]); });
   ty.domain(list.map(function(d) { return d.team_id; }));
+
+  // scale follows the current line so small changes are still visible
+  var m = d3.max(list, function(d) { return Math.abs(netPerGame(d)); });
+  tx.domain([-Math.max(m, 0.5), Math.max(m, 0.5)]).nice();
+  txAxis.call(d3.axisBottom(tx).ticks(6).tickFormat(function(d) { return d > 0 ? "+" + d : d; }).tickSizeOuter(0));
+  teamZero.attr("x1", tx(0)).attr("x2", tx(0));
 
   var rows = teamSvg.selectAll("g.trow").data(list, function(d) { return d.team_id; });
   var enter = rows.enter().append("g").attr("class", "trow").style("cursor", "pointer");
@@ -362,9 +392,9 @@ function drawTeams() {
     filterChanged();
   })
   .on("mousemove", function(event, d) {
-    showTip(event, "<b>" + d.team_name + "</b><br>own points lost: " + d.own_points_lost +
-      "<br>opponent points lost: " + d.opponent_points_lost +
-      "<br>margin change: " + sign(d.net_margin_change_per_game) + " per game");
+    showTip(event, "<b>" + teamNames[d.team_id] + "</b><br>own points: " + sign(perGame(d, "own_points_change")) +
+      " per game<br>opponent points: " + sign(perGame(d, "opponent_points_change")) +
+      " per game<br>margin change: " + sign(netPerGame(d)) + " per game");
   })
   .on("mouseout", hideTip);
 
@@ -375,21 +405,21 @@ function drawTeams() {
     .attr("y", ty.bandwidth() / 2 + 4)
     .attr("font-weight", function(d) { return d.team_id == team ? "bold" : "normal"; })
     .attr("fill", function(d) { return (team == "All" || d.team_id == team) ? "#191919" : "#999"; })
-    .text(function(d) { return d.team_name; });
+    .text(function(d) { return teamNames[d.team_id]; });
   all.select("rect.bar")
     .attr("height", ty.bandwidth())
-    .attr("x", function(d) { return tx(Math.min(0, d.net_margin_change_per_game)); })
-    .attr("width", function(d) { return Math.abs(tx(d.net_margin_change_per_game) - tx(0)); })
-    .attr("fill", function(d) { return d.net_margin_change_per_game >= 0 ? blue : orange; })
+    .attr("x", function(d) { return tx(Math.min(0, netPerGame(d))); })
+    .attr("width", function(d) { return Math.abs(tx(netPerGame(d)) - tx(0)); })
+    .attr("fill", function(d) { return netPerGame(d) >= 0 ? blue : orange; })
     .attr("opacity", function(d) { return (team == "All" || d.team_id == team) ? 1 : 0.3; });
   all.select("text.val")
     .attr("y", ty.bandwidth() / 2 + 4)
     .attr("x", function(d) {
-      var v = d.net_margin_change_per_game;
+      var v = netPerGame(d);
       return v >= 0 ? tx(v) + 4 : tx(v) - 4;
     })
-    .attr("text-anchor", function(d) { return d.net_margin_change_per_game >= 0 ? "start" : "end"; })
-    .text(function(d) { return radius == minR ? "" : sign(d.net_margin_change_per_game); });
+    .attr("text-anchor", function(d) { return netPerGame(d) >= 0 ? "start" : "end"; })
+    .text(function(d) { return radius == real ? "" : sign(netPerGame(d)); });
 }
 
 // players bar chart
@@ -409,46 +439,46 @@ function drawPlayers() {
   var team = getTeam();
   var counts = {};
   var rows = playerData[getSeason()];
+  var lo = Math.min(radius, real);
+  var hi = Math.max(radius, real);
   for (var i = 0; i < rows.length; i++) {
     var d = rows[i];
-    if (d.first_in > radius) continue;
+    if (d.first_two <= lo || d.first_two > hi) continue;
     if (team != "All" && d.TEAM_ID != team) continue;
-    if (!counts[d.PLAYER_ID]) counts[d.PLAYER_ID] = {id: d.PLAYER_ID, name: d.PLAYER_NAME, made: 0, att: 0};
-    counts[d.PLAYER_ID].att += d.attempts;
-    counts[d.PLAYER_ID].made += d.makes;
+    if (!counts[d.PLAYER_ID]) counts[d.PLAYER_ID] = {id: d.PLAYER_ID, pts: 0};
+    counts[d.PLAYER_ID].pts += d.makes;
   }
+  var gain = radius < real;
   var list = Object.values(counts);
-  list.sort(function(a,b) { return b.made - a.made; });
+  list.sort(function(a,b) { return b.pts - a.pts; });
   list = list.slice(0, 15);
 
-  px.domain([0, d3.max(list, function(d) { return d.made; }) || 1]);
+  px.domain([0, d3.max(list, function(d) { return d.pts; }) || 1]);
   py.domain(d3.range(15));
 
   var rowsSel = playerSvg.selectAll("g.prow").data(list, function(d) { return d.id; });
   rowsSel.exit().remove();
   var enter = rowsSel.enter().append("g").attr("class", "prow");
   enter.append("text").attr("class", "name").attr("x", -8).attr("text-anchor", "end").attr("font-size", 11.5).attr("fill", "#191919");
-  enter.append("rect").attr("class", "bar").attr("rx", 2).attr("fill", orange);
+  enter.append("rect").attr("class", "bar").attr("rx", 2);
   enter.append("text").attr("class", "val").attr("font-size", 11).attr("fill", "#666");
 
   var all = enter.merge(rowsSel);
-  all.attr("transform", function(d, i) { return "translate(0," + py(i) + ")"; })
-    .on("mousemove", function(event, d) {
-      showTip(event, "<b>" + d.name + "</b><br>" + d.att + " threes inside the new line<br>" + d.made + " made (" + Math.round(d.made / d.att * 100) + "%)");
-    })
-    .on("mouseout", hideTip);
-  all.select("text.name").attr("y", py.bandwidth() / 2 + 4).text(function(d) { return d.name; });
-  all.select("rect.bar").attr("height", py.bandwidth()).attr("width", function(d) { return px(d.made); });
-  all.select("text.val").attr("y", py.bandwidth() / 2 + 4).attr("x", function(d) { return px(d.made) + 5; })
-    .text(function(d) { return d.made + " pts"; });
+  all.attr("transform", function(d, i) { return "translate(0," + py(i) + ")"; });
+  all.select("text.name").attr("y", py.bandwidth() / 2 + 4).text(function(d) { return playerNames[d.id]; });
+  all.select("rect.bar").attr("height", py.bandwidth()).attr("width", function(d) { return px(d.pts); })
+    .attr("fill", gain ? blue : orange);
+  all.select("text.val").attr("y", py.bandwidth() / 2 + 4).attr("x", function(d) { return px(d.pts) + 5; })
+    .text(function(d) { return (gain ? "+" : "−") + d.pts + " pts"; });
 
-  var title = "Players losing the most points";
+  var title = gain ? "Players gaining the most points" : "Players losing the most points";
   if (team != "All") title += " (" + teamNames[team] + ")";
   d3.select("#playerTitle").text(title);
+  d3.select("#playerNote").text(gain ? "Made twos that would now count as threes" : "Made threes that would only count as twos");
   playerSvg.selectAll("text.empty").remove();
   if (list.length == 0) {
     playerSvg.append("text").attr("class", "empty").attr("y", 20).attr("x", -pm.left).attr("fill", "#666").attr("font-size", 12)
-      .text("Drag the line back to see players");
+      .text("Move the line to see players");
   }
 }
 
@@ -457,13 +487,16 @@ function drawTiles() {
   var rows = teamRows[getSeason() + "|" + radius];
   if (team != "All") rows = rows.filter(function(d) { return d.team_id == team; });
   var f = d3.format(",");
-  d3.select("#statShots").text(f(d3.sum(rows, function(d) { return d.attempts_affected; })));
-  d3.select("#statOwn").text(f(d3.sum(rows, function(d) { return d.own_points_lost; })));
-  d3.select("#statOpp").text(f(d3.sum(rows, function(d) { return d.opponent_points_lost; })));
+  var own = d3.sum(rows, function(d) { return d.own_points_change; });
+  var opp = d3.sum(rows, function(d) { return d.opponent_points_change; });
+  d3.select("#statShots").text(f(d3.sum(rows, function(d) { return d.shots_changed; })));
+  d3.select("#statShotsLbl").text(radius < real ? "twos turned into threes" : "threes turned into twos");
+  d3.select("#statOwn").text((own > 0 ? "+" : own < 0 ? "−" : "") + f(Math.abs(own)));
+  d3.select("#statOpp").text((opp > 0 ? "+" : opp < 0 ? "−" : "") + f(Math.abs(opp)));
   if (team == "All") {
     d3.select("#statNet").text("–");
   } else {
-    d3.select("#statNet").text(sign(rows[0].net_margin_change_per_game));
+    d3.select("#statNet").text(sign(netPerGame(rows[0])));
   }
 }
 
@@ -480,18 +513,23 @@ function redraw() {
 function filterChanged() {
   buildHexes();
   buildCurve();
-  setTeamScale();
   redraw();
 }
 
+var playerNames = {};
+
 // load all the csv files
 // keep season as text, autoType turns it into a date
-var files = [d3.csv("data/team_slider.csv", function(d) {
-  var s = d.season;
-  d = d3.autoType(d);
-  d.season = s;
-  return d;
-})];
+var files = [
+  d3.csv("data/team_slider.csv", function(d) {
+    var s = d.season;
+    d = d3.autoType(d);
+    d.season = s;
+    return d;
+  }),
+  d3.csv("data/teams.csv", d3.autoType),
+  d3.csv("data/players.csv", d3.autoType)
+];
 seasons.forEach(function(s) {
   files.push(d3.csv("data/court_" + seasonYear(s) + ".csv", d3.autoType));
   files.push(d3.csv("data/players_" + seasonYear(s) + ".csv", d3.autoType));
@@ -502,18 +540,19 @@ Promise.all(files).then(function(results) {
     var key = d.season + "|" + d.radius_in;
     if (!teamRows[key]) teamRows[key] = [];
     teamRows[key].push(d);
-    teamNames[d.team_id] = d.team_name;
   });
+  results[1].forEach(function(d) { teamNames[d.team_id] = d.team_name; });
+  results[2].forEach(function(d) { playerNames[d.PLAYER_ID] = d.PLAYER_NAME; });
   courtData["all"] = [];
   playerData["all"] = [];
   seasons.forEach(function(s, i) {
-    courtData[s] = results[1 + i*2];
-    playerData[s] = results[2 + i*2];
+    courtData[s] = results[3 + i*2];
+    playerData[s] = results[4 + i*2];
     courtData["all"] = courtData["all"].concat(courtData[s]);
     playerData["all"] = playerData["all"].concat(playerData[s]);
   });
 
-  var teams = teamRows["all|285"].slice();
+  var teams = results[1].slice();
   teams.sort(function(a,b) { return a.team_name.localeCompare(b.team_name); });
   teams.forEach(function(t) {
     d3.select("#teamSelect").append("option").attr("value", t.team_id).text(t.team_name);
@@ -537,5 +576,5 @@ d3.select("#slider").on("input", function() {
   setRadius(+this.value);
 });
 d3.select("#resetBtn").on("click", function() {
-  setRadius(285);
+  setRadius(real);
 });

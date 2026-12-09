@@ -6,8 +6,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-MAX_RADIUS = 360  # 30 ft
-RADII = range(285, MAX_RADIUS + 1)
+OFFICIAL = 285      # 23 ft 9 in
+MIN_RADIUS = 36     # 3 ft, about a layup
+MAX_RADIUS = 537    # 44 ft 9 in, 3 ft past half court
+RADII = np.arange(MIN_RADIUS, MAX_RADIUS + 1)
+CORNER_X = 22.0
+HEX_R = 0.75  # hexagon size in feet, same as the site
 YEARS = range(2021, 2026)
 GAME = ["GAME_DATE", "HOME_TEAM", "AWAY_TEAM"]
 TEAM = ["TEAM_ID", "TEAM_NAME"]
@@ -16,18 +20,45 @@ FIELDS = GAME + TEAM + [
 ]
 
 
-def count_by_radius(shots):
-    """A recorded three loses one point if made and swept by the moving arc."""
-    counts = (
-        shots.groupby(TEAM + ["first_in"], as_index=False)
-        .agg(attempts=("made", "size"), points=("made", "sum"))
-    )
-    attempts = counts.pivot(index=TEAM, columns="first_in", values="attempts")
-    points = counts.pivot(index=TEAM, columns="first_in", values="points")
-    return [
-        frame.reindex(columns=RADII).fillna(0).cumsum(axis=1)
-        for frame in (attempts, points)
-    ]
+def first_two(x, y):
+    """First whole-inch line radius where this spot counts as a two.
+
+    The line is the real 3pt line scaled around the hoop: arc radius r and
+    corner lines at x = +-22 * r / 285, meeting the arc at y = 8.95 * r / 285.
+    A spot is inside the line once r passes both the distance and corner
+    limits, so a shot exactly on the line counts as a two.
+    """
+    # inside the line = within 22 ft sideways and within 23.75 ft of the hoop (both scaled)
+    dist_limit = np.hypot(x, y) / 23.75
+    corner_limit = np.abs(x) / CORNER_X
+    limit = np.maximum(dist_limit, corner_limit) * OFFICIAL
+    first = np.ceil(limit.round(6)).astype(int)
+    # clip to the slider range: below it is always a two, above it always a three
+    return first.clip(MIN_RADIUS, MAX_RADIUS + 1)
+
+
+def change_by_radius(shots, value):
+    """Signed change per team at each radius compared with the real line.
+
+    Moving the line in (r < 285): spots with r < first_two <= 285 become threes (+1).
+    Moving the line out (r > 285): spots with 285 < first_two <= r become twos (-1).
+    """
+    counts = shots.groupby(["TEAM_ID", "first_two"])[value].sum().unstack(fill_value=0)
+    counts = counts.reindex(columns=range(MIN_RADIUS, MAX_RADIUS + 2), fill_value=0)
+    out = {}
+    for team, row in counts.iterrows():
+        c = row.to_numpy()
+        offset = MIN_RADIUS
+        csum = np.concatenate([[0], np.cumsum(c)])  # csum[i] = sum of c[:i]
+
+        def upto(f):  # count of first_two <= f
+            return csum[f - offset + 1]
+
+        base = upto(OFFICIAL)
+        change = np.where(RADII < OFFICIAL, base - np.array([upto(r) for r in RADII]),
+                          -(np.array([upto(r) for r in RADII]) - base))
+        out[team] = change
+    return out
 
 
 def season_outputs(path, year, destination):
@@ -60,67 +91,75 @@ def season_outputs(path, year, destination):
         raise ValueError(f"Unexpected league game count in {path}")
     games_by_team = game_teams.groupby(TEAM).size().rename("games")
 
-    # The corner lines stay fixed. Only the forward arc can sweep a shot.
-    outside_corner = x.abs().round(6) > 22
-    arc_side = (y >= 0) & ~outside_corner
-    recorded_three = shots["SHOT_TYPE"].eq("3PT Field Goal")
-    geometric_three = outside_corner | ((y >= 0) & (radius_in.round(6) > 285))
-    swept = recorded_three & arc_side & radius_in.round(6).gt(285) & radius_in.round(6).le(MAX_RADIUS)
-    affected = shots.loc[swept, GAME + TEAM + ["PLAYER_ID", "PLAYER_NAME"]].assign(
-        x_ft=x[swept].round(3), y_ft=y[swept].round(3),
-        first_in=np.ceil(radius_in[swept].round(6)).astype(int),
-        made=shots.loc[swept, "SHOT_MADE"].astype(int),
+    # Every shot gets the line distance where it turns into a two.
+    shots = shots.assign(
+        x_ft=x.round(3), y_ft=y.round(3),
+        first_two=first_two(x.to_numpy(), y.to_numpy()),
+        made=shots["SHOT_MADE"].astype(int),
+        one=1,
     )
+    geometric_three = shots.first_two > OFFICIAL
+    recorded_three = shots["SHOT_TYPE"].eq("3PT Field Goal")
+
+    # Points a team's opponents lose or gain are credited to the team.
     opponent = game_teams.merge(game_teams, on=GAME, suffixes=("", "_opponent"))
     opponent = opponent.loc[opponent.TEAM_ID != opponent.TEAM_ID_opponent]
-    credited = affected.merge(opponent, on=GAME + TEAM, validate="many_to_one")
-    credited = credited.drop(columns=TEAM).rename(
-        columns={f"{column}_opponent": column for column in TEAM}
-    )
-    attempts, own = count_by_radius(affected)
-    _, other = count_by_radius(credited)
-    index = pd.MultiIndex.from_product(
-        [games_by_team.index.get_level_values(0).unique(), RADII],
-        names=["TEAM_ID", "radius_in"],
-    )
-    summary = pd.DataFrame(index=index)
-    for name, frame in (
-        ("attempts_affected", attempts), ("own_points_lost", own),
-        ("opponent_points_lost", other),
-    ):
-        values = frame.droplevel("TEAM_NAME").stack()
-        values.index.names = index.names
-        summary[name] = values.reindex(index, fill_value=0).astype(int)
-    summary = summary.reset_index().merge(games_by_team.reset_index(), on="TEAM_ID")
-    summary["season"] = season
-    if not summary.groupby("radius_in").own_points_lost.sum().equals(
-        summary.groupby("radius_in").opponent_points_lost.sum()
-    ):
-        raise ValueError("League points lost do not balance")
-    baseline = summary.loc[summary.radius_in.eq(285)]
-    if baseline[["attempts_affected", "own_points_lost", "opponent_points_lost"]].any().any():
-        raise ValueError("Official-distance baseline must be zero")
-    if (summary.own_points_lost > summary.attempts_affected).any():
-        raise ValueError("Points lost cannot exceed affected attempts")
+    credited = shots[GAME + TEAM + ["first_two", "made"]].merge(opponent, on=GAME + TEAM, validate="many_to_one")
+    credited = credited.drop(columns=TEAM).rename(columns={f"{c}_opponent": c for c in TEAM})
 
+    attempts = change_by_radius(shots, "one")
+    own = change_by_radius(shots, "made")
+    other = change_by_radius(credited, "made")
+
+    rows = []
+    for team_id, games in games_by_team.droplevel("TEAM_NAME").items():
+        rows.append(pd.DataFrame({
+            "TEAM_ID": team_id, "radius_in": RADII,
+            "shots_changed": np.abs(attempts[team_id]),
+            "own_points_change": own[team_id],
+            "opponent_points_change": other[team_id],
+            "games": games,
+        }))
+    summary = pd.concat(rows, ignore_index=True)
+    summary["TEAM_NAME"] = summary.TEAM_ID.map(games_by_team.reset_index().set_index("TEAM_ID").TEAM_NAME)
+    summary["season"] = season
+    if not summary.groupby("radius_in").own_points_change.sum().equals(
+        summary.groupby("radius_in").opponent_points_change.sum()
+    ):
+        raise ValueError("League points do not balance")
+    baseline = summary.loc[summary.radius_in.eq(OFFICIAL)]
+    if baseline[["shots_changed", "own_points_change", "opponent_points_change"]].any().any():
+        raise ValueError("Official-distance baseline must be zero")
+
+    # court and player files, grouped to keep them small for the browser
+    # court spots are grouped into hexagons, the site draws one hexagon per row
+    hex_w = np.sqrt(3) * HEX_R
+    hex_h = 1.5 * HEX_R
+    row = (shots.y_ft / hex_h).round()
+    off = np.where(row.abs() % 2 == 1, hex_w / 2, 0)
+    col = ((shots.x_ft - off) / hex_w).round()
+    shots["x_hex"] = (col * hex_w + off).round(3)
+    shots["y_hex"] = (row * hex_h).round(3)
     court = (
-        affected.groupby(["TEAM_ID", "x_ft", "y_ft", "first_in"], as_index=False)
-        .agg(attempts=("made", "size"), makes=("made", "sum"))
+        shots.groupby(["TEAM_ID", "x_hex", "y_hex"], as_index=False)
+        .agg(attempts=("one", "sum"), makes=("made", "sum"))
+        .rename(columns={"x_hex": "x_ft", "y_hex": "y_ft"})
     )
+    court.insert(3, "first_two", first_two(court.x_ft.to_numpy(), court.y_ft.to_numpy()))
     court.to_csv(destination / f"court_{year}.csv", index=False)
     players = (
-        affected.groupby(["TEAM_ID", "PLAYER_ID", "PLAYER_NAME", "first_in"], as_index=False)
-        .agg(attempts=("made", "size"), makes=("made", "sum"))
+        shots.loc[shots.made.eq(1)]
+        .groupby(["TEAM_ID", "PLAYER_ID", "first_two"], as_index=False)
+        .agg(makes=("made", "sum"))
     )
     players.to_csv(destination / f"players_{year}.csv", index=False)
+    names = shots[["PLAYER_ID", "PLAYER_NAME"]].drop_duplicates("PLAYER_ID")
     audit = {
         "season": season, "rows": len(shots), "games": len(game_teams) // 2,
         "teams": len(games_by_team), "source_game_ids": int(shots.GAME_ID.nunique()),
         "official_geometry_disagreements": int((geometric_three != recorded_three).sum()),
-        "affected_attempts_at_30_ft": len(affected),
-        "league_points_lost_at_30_ft": int(affected.made.sum()),
     }
-    return summary, audit
+    return summary, audit, names
 
 
 def main():
@@ -129,26 +168,25 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("data"))
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    summaries, audits = zip(*[
+    summaries, audits, names = zip(*[
         season_outputs(args.input_dir / f"NBA_{year}_Shots.csv", year, args.output_dir)
         for year in YEARS
     ])
     seasons = pd.concat(summaries, ignore_index=True)
     # Use each franchise's latest label across seasons (e.g., LA Clippers).
     team_names = seasons.drop_duplicates("TEAM_ID", keep="last").set_index("TEAM_ID")["TEAM_NAME"]
-    seasons["TEAM_NAME"] = seasons["TEAM_ID"].map(team_names)
-    totals = seasons.groupby(TEAM + ["radius_in"], as_index=False)[
-        ["games", "attempts_affected", "own_points_lost", "opponent_points_lost"]
+    totals = seasons.groupby(["TEAM_ID", "radius_in"], as_index=False)[
+        ["games", "shots_changed", "own_points_change", "opponent_points_change"]
     ].sum()
     totals["season"] = "all"
-    summary = pd.concat([seasons, totals], ignore_index=True)
+    summary = pd.concat([seasons.drop(columns="TEAM_NAME"), totals], ignore_index=True)
     if not summary.groupby(["season", "radius_in"]).size().eq(30).all():
         raise ValueError("Expected 30 franchise rows at every slider setting")
-    summary["net_margin_change"] = summary.opponent_points_lost - summary.own_points_lost
-    for column in ("own_points_lost", "opponent_points_lost", "net_margin_change"):
-        summary[f"{column}_per_game"] = summary[column] / summary.games
-    summary = summary.rename(columns={"TEAM_ID": "team_id", "TEAM_NAME": "team_name"})
-    summary.to_csv(args.output_dir / "team_slider.csv", index=False, float_format="%.6f")
+    summary = summary.rename(columns={"TEAM_ID": "team_id"})
+    cols = ["season", "team_id", "radius_in", "games", "shots_changed", "own_points_change", "opponent_points_change"]
+    summary[cols].to_csv(args.output_dir / "team_slider.csv", index=False)
+    team_names.rename("team_name").rename_axis("team_id").reset_index().to_csv(args.output_dir / "teams.csv", index=False)
+    pd.concat(names).drop_duplicates("PLAYER_ID", keep="last").to_csv(args.output_dir / "players.csv", index=False)
     (args.output_dir / "validation.json").write_text(json.dumps(audits, indent=2) + "\n")
     print(f"Processed {sum(audit['rows'] for audit in audits):,} shots. Wrote {len(summary):,} slider rows.")
 
