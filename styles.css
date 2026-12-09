@@ -1,3 +1,6 @@
+
+
+
 * {
   margin: 0;
   padding: 0;
@@ -17,34 +20,43 @@ canvas {
 }
 
 .popup {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-items: center;
-  justify-items: center;
+  position: fixed;
+  padding: 20px;
+  top: 0;
+  right: 0;
+  width: 34rem;
+  max-height: calc(105vh - 2rem);
 }
 
 .popup>section {
+  font-family: "Hanken Grotesk", sans-serif;
   display: block;
   position: relative;
-  width: 70%;
-  height: 70%;
-  background: #020813;
-  color: #aaa;
-  border-radius: 2rem;
-  overflow: hidden;
+  width: 100%;
+  max-height: 100vh;
+  background-color: rgb(2 8 19 / 0.8);
+  overflow-y: auto;
+  outline: 1px solid #85858580;
+  color: #dedede;
+  border-radius: 1.5rem;
+  box-shadow: -8px 4px 15px 0px rgba(0, 0, 0, 0.25);
 }
 
 .popup header {
   display: flex;
   justify-content: space-between;
-  height: 4rem;
+  min-height: 4rem;
   background: #101523;
+}
+
+.popup h2 {
+  font-size: 21px;
 }
 
 .popup header h1 {
   margin-block: auto;
   margin-inline: 2rem;
+  padding-block: .5rem;
 }
 
 .popup header button {
@@ -52,19 +64,49 @@ canvas {
   justify-items: center;
   align-items: center;
   width: 4rem;
-  height: 4rem;
-  background: #e46664;
+  flex-shrink: 0;
+  background: #101523;
   border: none;
   outline: none;
+  color: #858585;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .popup header svg {
-  width: 60%;
-  height: 60%;
+  width: 12px;
+  height: 12px;
+  color: #858585;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popup header button:hover svg {
+  transform: scale(1.15);
+}
+
+.popup header button:active svg {
+  transform: scale(0.97);
+}
+
+.popup header button svg path {
+  stroke: #858585;
+  transition: stroke 0.2s ease;
+}
+
+.popup header button:hover svg path {
+  stroke: #b7b7b7;
+}
+
+.popup header button:active svg path {
+  stroke: #ffffff;
 }
 
 .popup article {
   margin: 2rem;
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+  font-weight: 300;
 }
 
 .popup article>* {
@@ -72,6 +114,7 @@ canvas {
 }
 
 .popup ul {
+  font-weight: 400;
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -79,8 +122,9 @@ canvas {
 }
 
 .popup li {
-  border-radius: .3rem;
+  border-radius: .5rem;
   padding: .2rem .5rem;
+  font-size: 1rem;
 }
 
 .popup #genres li {
@@ -98,10 +142,10 @@ canvas {
   bottom: 0;
   right: 0;
   padding: .5rem 1rem;
-  background: #f5ea6b;
+  background: #e9c37c;
   color: black;
   border-radius: 1rem 0 0 0;
-  font-size: 1.5rem;
+  font-size: 1rem;
 }
 
 .hidden {
