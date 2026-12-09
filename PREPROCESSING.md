@@ -16,7 +16,7 @@ The included CSVs are ready for the visualization. Copy the `data/` directory in
 
 ## D3 handoff
 
-Set the slider's minimum to 285, maximum to 312, step to 1, and default to 285. Values are inches. Convert an integer slider value with `Math.floor(radius / 12)` and `radius % 12` for the feet and inches label.
+Set the slider's minimum to 285, maximum to 360 (30 ft), step to 1, and default to 285. Values are inches. Convert an integer slider value with `Math.floor(radius / 12)` and `radius % 12` for the feet and inches label.
 
 | File | How to use it |
 |---|---|

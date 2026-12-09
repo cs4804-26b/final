@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RADII = range(285, 313)
+MAX_RADIUS = 360  # 30 ft
+RADII = range(285, MAX_RADIUS + 1)
 YEARS = range(2021, 2026)
 GAME = ["GAME_DATE", "HOME_TEAM", "AWAY_TEAM"]
 TEAM = ["TEAM_ID", "TEAM_NAME"]
@@ -64,7 +65,7 @@ def season_outputs(path, year, destination):
     arc_side = (y >= 0) & ~outside_corner
     recorded_three = shots["SHOT_TYPE"].eq("3PT Field Goal")
     geometric_three = outside_corner | ((y >= 0) & (radius_in.round(6) > 285))
-    swept = recorded_three & arc_side & radius_in.round(6).gt(285) & radius_in.round(6).le(312)
+    swept = recorded_three & arc_side & radius_in.round(6).gt(285) & radius_in.round(6).le(MAX_RADIUS)
     affected = shots.loc[swept, GAME + TEAM + ["PLAYER_ID", "PLAYER_NAME"]].assign(
         x_ft=x[swept].round(3), y_ft=y[swept].round(3),
         first_in=np.ceil(radius_in[swept].round(6)).astype(int),
@@ -116,8 +117,8 @@ def season_outputs(path, year, destination):
         "season": season, "rows": len(shots), "games": len(game_teams) // 2,
         "teams": len(games_by_team), "source_game_ids": int(shots.GAME_ID.nunique()),
         "official_geometry_disagreements": int((geometric_three != recorded_three).sum()),
-        "affected_attempts_at_26_ft": len(affected),
-        "league_points_lost_at_26_ft": int(affected.made.sum()),
+        "affected_attempts_at_30_ft": len(affected),
+        "league_points_lost_at_30_ft": int(affected.made.sum()),
     }
     return summary, audit
 

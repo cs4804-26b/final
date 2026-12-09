@@ -6,8 +6,8 @@
     "teams": 30,
     "source_game_ids": 1076,
     "official_geometry_disagreements": 269,
-    "affected_attempts_at_26_ft": 28738,
-    "league_points_lost_at_26_ft": 10599
+    "affected_attempts_at_30_ft": 53061,
+    "league_points_lost_at_30_ft": 19221
   },
   {
     "season": "2021-22",
@@ -16,8 +16,8 @@
     "teams": 30,
     "source_game_ids": 1230,
     "official_geometry_disagreements": 210,
-    "affected_attempts_at_26_ft": 30977,
-    "league_points_lost_at_26_ft": 10923
+    "affected_attempts_at_30_ft": 59956,
+    "league_points_lost_at_30_ft": 20855
   },
   {
     "season": "2022-23",
@@ -26,8 +26,8 @@
     "teams": 30,
     "source_game_ids": 1230,
     "official_geometry_disagreements": 148,
-    "affected_attempts_at_26_ft": 29201,
-    "league_points_lost_at_26_ft": 10543
+    "affected_attempts_at_30_ft": 58023,
+    "league_points_lost_at_30_ft": 20607
   },
   {
     "season": "2023-24",
@@ -36,8 +36,8 @@
     "teams": 30,
     "source_game_ids": 1230,
     "official_geometry_disagreements": 22,
-    "affected_attempts_at_26_ft": 29326,
-    "league_points_lost_at_26_ft": 10810
+    "affected_attempts_at_30_ft": 59009,
+    "league_points_lost_at_30_ft": 21381
   },
   {
     "season": "2024-25",
@@ -46,7 +46,7 @@
     "teams": 30,
     "source_game_ids": 1230,
     "official_geometry_disagreements": 12,
-    "affected_attempts_at_26_ft": 30752,
-    "league_points_lost_at_26_ft": 11010
+    "affected_attempts_at_30_ft": 62743,
+    "league_points_lost_at_30_ft": 22297
   }
 ]
