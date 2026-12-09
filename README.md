@@ -6,7 +6,7 @@ Team: Russel Hertel, Jenn Yuan, Charles Davis
 
 - Website: https://hert22.github.io/final/
 - Screencast: [youtube link here]
-- Process Book: [process_book.pdf](process_book.pdf)
+- Process Book: [Download the process book (PDF)](process_book%20%281%29.pdf)
 
 ## Overview
 
@@ -20,7 +20,7 @@ What if the NBA moved the 3 point line? We replay every shot from the 2020-21 to
 - `preprocess.py` - our python script that builds the files in `data/` from the raw season csvs (line range 3 ft to 44 ft 9 in)
 - `PREPROCESSING.md` - how the data was cleaned and how to rerun the script
 - `data/` - the csv files the site loads (`team_slider.csv`, `teams.csv`, `players.csv`, `court_2021-2025.csv`, `players_2021-2025.csv`) and `validation.json`
-- `process_book.pdf` - process book
+- `process_book (1).pdf` - process book
 
 **Our code:** index.html, main.js, style.css, preprocess.py
 
