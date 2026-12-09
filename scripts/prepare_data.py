@@ -14,6 +14,13 @@ def read(path):
 def clean(value):
     return ' '.join((value or '').split())
 
+def seller_key(value):
+    return clean(value).rstrip('/').casefold()
+
+
+def seller_integer(value):
+    digits = re.sub(r'\D', '', clean(value))
+    return int(digits) if digits else None
 
 def name_key(value):
     return clean(value).casefold()
@@ -89,7 +96,10 @@ def main():
         if r['Kingdom'] != 'Animalia': continue
         reference[name_key(r['Scientific Name'])].append(r)
         reference_counts[r['Listing']] += 1
-    seller_data = {clean(r['seller_url']): r for r in read(args.sellers)} if args.sellers else {}
+    seller_data = {
+    seller_key(row['seller_url']): row
+    for row in read(args.sellers)
+    } if args.sellers else {}
     seller_counts = Counter(clean(r['Seller URL']) for r in records if clean(r['Seller URL']))
     urls = Counter(clean(r['URL']) for r in records if clean(r['URL']))
     url_votes = defaultdict(set)
@@ -124,11 +134,23 @@ def main():
             return next(iter(values)) if len(values) == 1 else 'Unresolved'
         corrected_app = appendix(r['Appendix Change '])
         original_app = appendix(r['CITES Appendix'])
-        seller = seller_data.get(clean(r['Seller URL']), {})
+        seller = seller_data.get(seller_key(r.get('Seller URL', '')), {})
+
         try:
             rating = float(seller.get('rating', ''))
-            if not 0 <= rating <= 5: rating = None
-        except (ValueError, TypeError): rating = None
+            if not 0 <= rating <= 5:
+                rating = None
+        except (ValueError, TypeError):
+            rating = None
+
+        seller_location = clean(seller.get('location')) or 'Unknown'
+        seller_review_count = seller_integer(seller.get('review_count'))
+        seller_total_sold = seller_integer(
+            seller.get('total_sold_numeric') or seller.get('total_sold')
+        )
+        seller_observed_listings = seller_integer(
+            seller.get('observed_unique_listings')
+        )
         live = clean(r['Live Animal (Y/N)']).upper()
         species = species_key(name)
         if species and matches and name_key(name) not in species_reference:
@@ -158,7 +180,12 @@ def main():
             'descriptionLength':len(r['Description']) if clean(r['Description']) else None,
             'category':clean(r['Category']) or 'Unknown', 'productType':clean(r['Type']) or 'Unknown',
             'live':'Live' if live in ('Y','TRUE','1') else 'Not live' if live in ('N','FALSE','0') else 'Unknown',
-            'sellerRating':rating,'sellerRecords':seller_counts.get(clean(r['Seller URL'])) or None})
+            'sellerRating': rating,
+            'sellerRecords': seller_counts.get(clean(r.get('Seller URL', ''))) or None,
+            'sellerLocation': seller_location,
+            'sellerReviewCount': seller_review_count,
+            'sellerTotalSold': seller_total_sold,
+            'sellerObservedListings': seller_observed_listings})
     random.Random(4804).shuffle(output)
     meta = {'records':len(output),'distinctUrls':len(urls),'sellers':len(seller_counts),'duplicateVoteConflicts':sum(len(v)>1 for v in url_votes.values()),
             'referenceCounts':dict(reference_counts),'votes':dict(Counter(r['vote'] for r in output)),

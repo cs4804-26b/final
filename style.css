@@ -57,3 +57,282 @@
 }
 .profile-section dt{color:var(--muted)}
 .profile-section dd{margin:0;overflow-wrap:anywhere}
+
+/* Baseline visual polish */
+:root {
+  --paper: #f5f4ee;
+  --ink: #18372e;
+  --muted: #5f7168;
+  --line: #d9e1d7;
+  --panel: #fffefa;
+  --green: #123b30;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 85% 0%, #e8eee5 0, transparent 34rem),
+    var(--paper);
+}
+
+.top {
+  background: rgba(16, 46, 37, 0.97);
+  box-shadow: 0 5px 20px #102e2518;
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  min-height: 66px;
+}
+
+.nav nav a {
+  padding: 7px 10px;
+  border-radius: 6px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav nav a:hover {
+  background: #ffffff18;
+  text-decoration: none;
+}
+
+.brand {
+  letter-spacing: 0.08em;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, #47745c 0, transparent 28rem),
+    linear-gradient(125deg, #102e25, #1b4939);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  bottom: -205px;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px #ffffff0c, 0 0 0 68px #ffffff08;
+  pointer-events: none;
+}
+
+.chapter {
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+
+.eyebrow {
+  color: #39745b;
+}
+
+.panel {
+  border-radius: 16px;
+  border-color: #dce4da;
+  box-shadow: 0 12px 32px #18372e0c;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.panel:hover {
+  box-shadow: 0 16px 38px #18372e13;
+}
+
+.metrics {
+  gap: 14px;
+  border-bottom: 0;
+}
+
+.metric {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 5px 18px #18372e08;
+}
+
+.metric strong {
+  color: #1d6049;
+}
+
+.agree-card {
+  border-radius: 12px;
+  box-shadow: 0 5px 18px #18372e08;
+}
+
+.primary,
+.subtle,
+.legend button,
+.controls select {
+  border-radius: 9px;
+}
+
+.primary {
+  background: #1d6049;
+  border-color: #1d6049;
+}
+
+.primary:hover {
+  background: #123b30;
+}
+
+.annotation {
+  border-radius: 8px;
+  background: #edf3eb;
+}
+
+.takeaway {
+  color: #245c45;
+}
+
+.tint {
+  background: linear-gradient(180deg, #eaf0e8, #f0f2eb);
+}
+
+.methods {
+  background: #e1e9df;
+}
+
+footer {
+  background: linear-gradient(110deg, #102e25, #1b4939);
+}
+
+.vote-comparison-panel {
+  border-top: 4px solid #277359;
+}
+
+#vote-comparison svg {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .chapter {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .metrics {
+    gap: 10px;
+  }
+
+  .metric {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.analysis-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.analysis-controls label {
+  display: grid;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.analysis-controls select {
+  min-width: 190px;
+  padding: 9px 12px;
+  border: 1px solid #aabbb0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.analysis-panel h2,
+.analysis-methods h2 {
+  font: normal clamp(26px, 3.5vw, 38px)/1.1 Georgia, serif;
+}
+
+.analysis-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 12px;
+}
+
+.analysis-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.analysis-legend-item i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.bar-label {
+  fill: white;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in;
+  }
+
+  body {
+    background: white;
+    color: #18372e;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .top,
+  footer,
+  .screen-only,
+  .analysis-controls,
+  button {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .chapter {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .analysis-panel,
+  .analysis-methods {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .chart {
+    overflow: visible;
+  }
+
+  .chart svg {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}

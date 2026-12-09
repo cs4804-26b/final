@@ -1,45 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wildlife on Tokopedia | Online wildlife trade</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="vendor/d3.v3.min.js"></script><script defer src="data/listings.js"></script><script defer src="script.js"></script>
-</head>
-<body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#top">Wildlife on Tokopedia</a><nav aria-label="Dashboard"><a href="#listings">Live listings</a><a href="species.html">Species explorer</a><a href="#methods">Methods</a></nav></div></header>
-<main id="top">
-<section class="hero" aria-labelledby="story-title">
-  <div class="wrap story-opening">
-    <h1 id="story-title">Wildlife on Tokopedia</h1>
-    <div class="story-stat">
-      <strong id="species-count">—</strong>
-      <span id="species-count-label">Distinct species in the collected listings</span>
-    </div>
-    <p id="species-scope" class="lede"></p>
-    <a class="hero-link" href="#listings">See how many listings were marked live ↓</a>
-  </div>
-</section>
-<section class="wrap chapter" id="listings">
-  <h2>How many listings offered live animals?</h2>
-  <p class="intro" id="live-summary"></p>
-  <figure class="panel live-panel" aria-labelledby="live-caption">
-    <figcaption id="live-caption"><h3>Collected listing records by live-animal status</h3></figcaption>
-    <div class="live-bar" id="live-bar" aria-hidden="true"></div>
-    <ul class="live-legend" id="live-legend"></ul>
-    <p class="muted small">Each record represents an observation. Repeat URLs are included, and some records have no live-animal label.</p>
-  </figure>
-  <a class="story-link" href="species.html">Explore individual species ↓</a>
-</section>
 
-<div class="wrap metrics" id="metrics" aria-label="Dataset overview"></div>
-<div id="error" role="alert" hidden></div>
-<section class="wrap chapter" id="marketplace"><p class="eyebrow">01 / THE MARKETPLACE</p><h2>Searching is only the beginning.</h2><p class="intro">A marketplace search can return relevant animals, animal products, and entirely unrelated items. Our team manually reviewed the collected records to distinguish likely relevant listings from uncertain and negative results.</p><div class="panel"><div class="panel-head"><div><h3>Reveal the human classifications</h3><p class="muted">One square represents one collected listing record.</p></div><button id="reveal" class="primary" aria-pressed="false">Reveal labels</button></div><div id="unit" class="chart"></div><div class="legend" id="unit-legend"></div><p id="unit-detail" class="annotation" aria-live="polite"></p></div><p class="takeaway" id="market-insight"></p></section>
-<section class="tint" id="review"><div class="wrap chapter"><p class="eyebrow">02 / HUMAN JUDGMENT</p><h2>Even reviewers disagree.</h2><p class="intro">Three researchers scored each listing from 1 to 10. Scores of 1 indicate No, 2–6 indicate Maybe, and 7–10 indicate Yes. The stored tertiary vote is the dataset's final label; the individual scores reveal how much agreement lies behind it.</p><div id="agreement" class="agreement"></div><div class="panel"><div class="panel-head"><div><h3>How closely do reviewers agree?</h3><p class="muted">Select a pair and a vote group. Darker cells represent more records.</p></div><div class="controls"><label>Review pair<select id="pair"><option value="0,1">Reviewer 1 vs. 2</option><option value="0,2">Reviewer 1 vs. 3</option><option value="1,2">Reviewer 2 vs. 3</option></select></label><label>Final vote<select id="review-vote"><option>All</option><option>Yes</option><option>Maybe</option><option>No</option></select></label></div></div><div class="review-grid"><div id="heatmap" class="chart"></div><div class="aside"><h4>Reading the matrix</h4><p>Cells on the diagonal mean identical numeric scores. Off-diagonal cells indicate differences; scores may differ while staying in the same category.</p><p id="heat-detail" class="annotation" aria-live="polite">Select a cell to inspect the count and final votes.</p><button id="heat-clear" class="subtle">Clear cell</button></div></div></div><p class="takeaway" id="review-insight"></p><p class="muted">The mean and the majority category capture different properties: scores 7, 7, 1 average to 5, even though two reviewers chose Yes.</p></div></section>
-<section class="wrap chapter" id="conservation"><p class="eyebrow">03 / CONSERVATION SIGNIFICANCE</p><h2>A vote is not a conservation status.</h2><p class="intro">We connect the scientific names assigned during review to a CITES reference export. The appendices regulate international trade; a match does not establish illegality or verify the specimen's identity or origin.</p><div class="appendices"><article><b>I</b><h3>Appendix I</h3><p>International commercial trade generally prohibited, with limited exceptions.</p><small id="ref-I"></small></article><article><b>II</b><h3>Appendix II</h3><p>International trade regulated to prevent unsustainable exploitation.</p><small id="ref-II"></small></article><article><b>III</b><h3>Appendix III</h3><p>Trade controls requested by a listing country, with international cooperation.</p><small id="ref-III"></small></article></div><div class="panel"><div class="panel-head"><div><h3>From human votes to CITES reference matches</h3><p class="muted">Flow width is proportional to the number of records. Select a flow or a reference category.</p></div><button id="reset-flow" class="subtle">Clear selection</button></div><div id="sankey" class="chart"></div><p id="flow-detail" class="annotation" aria-live="polite"></p><p class="muted small">The species count groups records by their assigned scientific binomial, including proposed corrections. Subspecies are counted under their parent species. CITES matching uses the full assigned name. I/II and annotated entries may have population-specific or other restrictions. Unresolved, missing, and unmatched names are not proof of an unlisted species.</p></div>
-<div class="panel taxonomy"><div class="panel-head"><div><h3>Which taxonomic groups appear in matched records?</h3><p id="tax-sub" class="muted"></p></div><div class="controls"><label>Vote<select id="tax-vote"><option>All</option><option selected>Yes</option><option>Maybe</option><option>No</option></select></label><button id="tax-up" class="subtle">Go up a level</button></div></div><p id="breadcrumb" class="crumb"></p><div id="taxonomy" class="chart"></div><p class="muted small">Select a bar to drill from class to order, family, and genus. Counts are listing records, not distinct species or animals.</p></div></section>
-<section class="tint" id="features"><div class="wrap chapter"><p class="eyebrow">04 / FEATURE EXPLORATION</p><h2>What separates a Yes from a No?</h2><p class="intro">A useful model needs to learn from information available before manual review. Compare the distributions of raw marketplace attributes across the three human labels, then examine human-assigned or CITES-derived attributes separately.</p><div class="panel"><div class="panel-head"><div><h3>Feature comparison explorer</h3><p id="feature-source" class="muted"></p></div><div class="controls"><label>Feature<select id="feature"><optgroup label="Scraped or derived before review"><option value="price">Price (Rp)</option><option value="sales">Reported sales</option><option value="titleLength">Title length</option><option value="descriptionLength">Description length</option><option value="sellerRecords">Observed records per seller</option><option value="category">Marketplace category</option></optgroup><optgroup label="Human review / reference"><option value="live">Live animal status</option><option value="productType">Product type</option><option value="ref">CITES match status</option><option value="average">Average review score</option><option value="agreement">Reviewer agreement</option></optgroup></select></label><label>CITES match<select id="feature-ref"><option>All</option><option>I</option><option>II</option><option>III</option><option>I/II</option><option>Mixed reference</option><option>Unresolved name</option><option>No exact match</option><option>Missing name</option></select></label><label>Scale / view<select id="feature-view"><option value="percent">Percentage</option><option value="count">Count</option></select></label></div></div><div id="feature-chart" class="chart"></div><div id="feature-summary" class="feature-summary"></div><p id="feature-detail" class="annotation" aria-live="polite"></p></div><p class="takeaway">A feature can differ on average while still overlapping heavily across vote groups. These are candidate features, not proof of predictive ability.</p></div></section>
-<section class="wrap chapter" id="models"><p class="eyebrow">05 / TOWARD AUTOMATED IDENTIFICATION</p><h2>Can machines learn what humans see?</h2><p class="intro">Our next step is to use these visual findings to inform model development. The project team is exploring multilingual CLIP and SigLIP, using both tertiary votes and average confidence scores as training targets.</p><div class="model-grid"><article><span>01</span><h3>Test raw features</h3><p>Evaluate price, text length and other available attributes on held-out data. Test whether apparent differences persist across product categories.</p></article><article><span>02</span><h3>Understand ambiguity</h3><p>Inspect model errors by reviewer agreement and CITES match status. A disagreement may reflect a genuinely ambiguous listing, not just a model mistake.</p></article><article><span>03</span><h3>Evaluate generalization</h3><p>Keep duplicate listings in the same split and evaluate on unseen search terms. Human-assigned labels and reference matches must not leak into model inputs.</p></article></div><p class="annotation">Model predictions and embeddings were not supplied. This site does not present simulated model performance or claim that any candidate feature improves accuracy.</p></section>
-<section class="methods" id="methods"><div class="wrap chapter"><p class="eyebrow">DATA & METHODS</p><h2>What these results mean — and what they don't.</h2><div class="method-grid"><div><h3>Data provenance</h3><p>Tokopedia Supabase listings export and CITES reference export (November 10, 2026). The reference includes Appendix III. Counts are collected records, not marketplace prevalence or distinct animals.</p><p id="method-stats"></p><p><a href="data/listings.json" download>Download visualization data (JSON)</a> · <a href="https://cites.org/eng/app/appendices.php">CITES appendices</a></p></div><div><h3>Matching and privacy</h3><p>Trimmed, case-insensitive exact scientific-name matches; plausible proposed name corrections used, not verified. No synonym expansion or inferred genus-to-species matches. Reference annotations are not interpreted as case-specific legal determinations. Seller names, links, listing titles, raw descriptions, search terms, and images are not included.</p><p>Scores are analyzed when all three are available. Reported sales such as 100+ are lower bounds. Missing numerical values are excluded from distributions, not replaced with zero.</p></div></div><div class="submission"><h3>Project materials</h3><p>Process book and screencast links will be added by the team after evaluation and recording.</p><a href="README.md">Project README</a> · <a href="PROCESS_BOOK_GUIDE.md">Process book guide</a></div></div></section>
-</main><footer><div class="wrap">Wildlife on Tokopedia <span> · CS 4804 Final Project · Research prototype</span></div></footer>
-</body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wildlife on Tokopedia | Online wildlife trade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/d3.v3.min.js"></script>
+  <script defer src="data/listings.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav"><a class="brand" href="#top">Wildlife on Tokopedia</a>
+      <nav aria-label="Dashboard"><a href="#listings">Live listings</a><a href="species.html">Species explorer</a><a href="analysis.html">Analysis lab</a><a
+          href="#methods">Methods</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="story-title">
+      <div class="wrap story-opening">
+        <h1 id="story-title">Wildlife on Tokopedia</h1>
+        <div class="story-stat">
+          <strong id="species-count">—</strong>
+          <span id="species-count-label">Distinct species in the collected listings</span>
+        </div>
+        <p id="species-scope" class="lede"></p>
+        <a class="hero-link" href="#listings">See how many listings were marked live ↓</a>
+      </div>
+    </section>
+    <section class="wrap chapter" id="listings">
+      <h2>How many listings offered live animals?</h2>
+      <p class="intro" id="live-summary"></p>
+      <figure class="panel live-panel" aria-labelledby="live-caption">
+        <figcaption id="live-caption">
+          <h3>Collected listing records by live-animal status</h3>
+        </figcaption>
+        <div class="live-bar" id="live-bar" aria-hidden="true"></div>
+        <ul class="live-legend" id="live-legend"></ul>
+        <p class="muted small">Each record represents an observation. Repeat URLs are included, and some records have no
+          live-animal label.</p>
+      </figure>
+      <a class="story-link" href="species.html">Explore individual species ↓</a>
+    </section>
+
+    <div class="wrap metrics" id="metrics" aria-label="Dataset overview"></div>
+    <div id="error" role="alert" hidden></div>
+    <section class="wrap chapter" id="marketplace">
+      <p class="eyebrow">01 / THE MARKETPLACE</p>
+      <h2>Searching is only the beginning.</h2>
+      <p class="intro">A marketplace search can return relevant animals, animal products, and entirely unrelated items.
+        Our team manually reviewed the collected records to distinguish likely relevant listings from uncertain and
+        negative results.</p>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Reveal the human classifications</h3>
+            <p class="muted">One square represents one collected listing record.</p>
+          </div><button id="reveal" class="primary" aria-pressed="false">Reveal labels</button>
+        </div>
+        <div id="unit" class="chart"></div>
+        <div class="legend" id="unit-legend"></div>
+        <p id="unit-detail" class="annotation" aria-live="polite"></p>
+      </div>
+      <p class="takeaway" id="market-insight"></p>
+    </section>
+    <section class="tint" id="review">
+      <div class="wrap chapter">
+        <p class="eyebrow">02 / HUMAN JUDGMENT</p>
+        <h2>Even reviewers disagree.</h2>
+        <p class="intro">Three researchers scored each listing from 1 to 10. Scores of 1 indicate No, 2–6 indicate
+          Maybe, and 7–10 indicate Yes. The stored tertiary vote is the dataset's final label; the individual scores
+          reveal how much agreement lies behind it.</p>
+        <div class="panel vote-comparison-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Majority vote vs. average score</h3>
+              <p class="muted">
+                Rows show the stored tertiary vote. Columns show the category from the
+                average of the three reviewer scores.
+              </p>
+            </div>
+          </div>
+          <div id="vote-comparison" class="chart"></div>
+          <p id="vote-comparison-detail" class="annotation" aria-live="polite"></p>
+          <p class="muted small">
+            No = score of 1; Maybe = 2–6; Yes = 7–10. Only records with all three
+            reviewer scores and a stored tertiary vote are included.
+          </p>
+        </div>
+        <div id="agreement" class="agreement"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>How closely do reviewers agree?</h3>
+              <p class="muted">Select a pair and a vote group. Darker cells represent more records.</p>
+            </div>
+            <div class="controls"><label>Review pair<select id="pair">
+                  <option value="0,1">Reviewer 1 vs. 2</option>
+                  <option value="0,2">Reviewer 1 vs. 3</option>
+                  <option value="1,2">Reviewer 2 vs. 3</option>
+                </select></label><label>Final vote<select id="review-vote">
+                  <option>All</option>
+                  <option>Yes</option>
+                  <option>Maybe</option>
+                  <option>No</option>
+                </select></label></div>
+          </div>
+          <div class="review-grid">
+            <div id="heatmap" class="chart"></div>
+            <div class="aside">
+              <h4>Reading the matrix</h4>
+              <p>Cells on the diagonal mean identical numeric scores. Off-diagonal cells indicate differences; scores
+                may differ while staying in the same category.</p>
+              <p id="heat-detail" class="annotation" aria-live="polite">Select a cell to inspect the count and final
+                votes.</p><button id="heat-clear" class="subtle">Clear cell</button>
+            </div>
+          </div>
+        </div>
+        <p class="takeaway" id="review-insight"></p>
+        <p class="muted">The mean and the majority category capture different properties: scores 7, 7, 1 average to 5,
+          even though two reviewers chose Yes.</p>
+      </div>
+    </section>
+    <section class="wrap chapter" id="conservation">
+      <p class="eyebrow">03 / CONSERVATION SIGNIFICANCE</p>
+      <h2>A vote is not a conservation status.</h2>
+      <p class="intro">We connect the scientific names assigned during review to a CITES reference export. The
+        appendices regulate international trade; a match does not establish illegality or verify the specimen's identity
+        or origin.</p>
+      <div class="appendices">
+        <article><b>I</b>
+          <h3>Appendix I</h3>
+          <p>International commercial trade generally prohibited, with limited exceptions.</p><small id="ref-I"></small>
+        </article>
+        <article><b>II</b>
+          <h3>Appendix II</h3>
+          <p>International trade regulated to prevent unsustainable exploitation.</p><small id="ref-II"></small>
+        </article>
+        <article><b>III</b>
+          <h3>Appendix III</h3>
+          <p>Trade controls requested by a listing country, with international cooperation.</p><small
+            id="ref-III"></small>
+        </article>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>From human votes to CITES reference matches</h3>
+            <p class="muted">Flow width is proportional to the number of records. Select a flow or a reference category.
+            </p>
+          </div><button id="reset-flow" class="subtle">Clear selection</button>
+        </div>
+        <div id="sankey" class="chart"></div>
+        <p id="flow-detail" class="annotation" aria-live="polite"></p>
+        <p class="muted small">The species count groups records by their assigned scientific binomial, including
+          proposed corrections. Subspecies are counted under their parent species. CITES matching uses the full assigned
+          name. I/II and annotated entries may have population-specific or other restrictions. Unresolved, missing, and
+          unmatched names are not proof of an unlisted species.</p>
+      </div>
+      <div class="panel taxonomy">
+        <div class="panel-head">
+          <div>
+            <h3>Which taxonomic groups appear in matched records?</h3>
+            <p id="tax-sub" class="muted"></p>
+          </div>
+          <div class="controls"><label>Vote<select id="tax-vote">
+                <option>All</option>
+                <option selected>Yes</option>
+                <option>Maybe</option>
+                <option>No</option>
+              </select></label><button id="tax-up" class="subtle">Go up a level</button></div>
+        </div>
+        <p id="breadcrumb" class="crumb"></p>
+        <div id="taxonomy" class="chart"></div>
+        <p class="muted small">Select a bar to drill from class to order, family, and genus. Counts are listing records,
+          not distinct species or animals.</p>
+      </div>
+    </section>
+    <section class="tint" id="features">
+      <div class="wrap chapter">
+        <p class="eyebrow">04 / FEATURE EXPLORATION</p>
+        <h2>What separates a Yes from a No?</h2>
+        <p class="intro">A useful model needs to learn from information available before manual review. Compare the
+          distributions of raw marketplace attributes across the three human labels, then examine human-assigned or
+          CITES-derived attributes separately.</p>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Feature comparison explorer</h3>
+              <p id="feature-source" class="muted"></p>
+            </div>
+            <div class="controls"><label>Feature<select id="feature">
+                  <optgroup label="Scraped or derived before review">
+                    <option value="price">Price (Rp)</option>
+                    <option value="sales">Reported sales</option>
+                    <option value="titleLength">Title length</option>
+                    <option value="descriptionLength">Description length</option>
+                    <option value="sellerRecords">Observed records per seller</option>
+                    <option value="category">Marketplace category</option>
+                  </optgroup>
+                  <optgroup label="Human review / reference">
+                    <option value="live">Live animal status</option>
+                    <option value="productType">Product type</option>
+                    <option value="ref">CITES match status</option>
+                    <option value="average">Average review score</option>
+                    <option value="agreement">Reviewer agreement</option>
+                  </optgroup>
+                </select></label><label>CITES match<select id="feature-ref">
+                  <option>All</option>
+                  <option>I</option>
+                  <option>II</option>
+                  <option>III</option>
+                  <option>I/II</option>
+                  <option>Mixed reference</option>
+                  <option>Unresolved name</option>
+                  <option>No exact match</option>
+                  <option>Missing name</option>
+                </select></label><label>Scale / view<select id="feature-view">
+                  <option value="percent">Percentage</option>
+                  <option value="count">Count</option>
+                </select></label></div>
+          </div>
+          <div id="feature-chart" class="chart"></div>
+          <div id="feature-summary" class="feature-summary"></div>
+          <p id="feature-detail" class="annotation" aria-live="polite"></p>
+        </div>
+        <p class="takeaway">A feature can differ on average while still overlapping heavily across vote groups. These
+          are candidate features, not proof of predictive ability.</p>
+      </div>
+    </section>
+    <section class="wrap chapter" id="models">
+      <p class="eyebrow">05 / TOWARD AUTOMATED IDENTIFICATION</p>
+      <h2>Can machines learn what humans see?</h2>
+      <p class="intro">Our next step is to use these visual findings to inform model development. The project team is
+        exploring multilingual CLIP and SigLIP, using both tertiary votes and average confidence scores as training
+        targets.</p>
+      <div class="model-grid">
+        <article><span>01</span>
+          <h3>Test raw features</h3>
+          <p>Evaluate price, text length and other available attributes on held-out data. Test whether apparent
+            differences persist across product categories.</p>
+        </article>
+        <article><span>02</span>
+          <h3>Understand ambiguity</h3>
+          <p>Inspect model errors by reviewer agreement and CITES match status. A disagreement may reflect a genuinely
+            ambiguous listing, not just a model mistake.</p>
+        </article>
+        <article><span>03</span>
+          <h3>Evaluate generalization</h3>
+          <p>Keep duplicate listings in the same split and evaluate on unseen search terms. Human-assigned labels and
+            reference matches must not leak into model inputs.</p>
+        </article>
+      </div>
+      <p class="annotation">Model predictions and embeddings were not supplied. This site does not present simulated
+        model performance or claim that any candidate feature improves accuracy.</p>
+    </section>
+    <section class="methods" id="methods">
+      <div class="wrap chapter">
+        <p class="eyebrow">DATA & METHODS</p>
+        <h2>What these results mean — and what they don't.</h2>
+        <div class="method-grid">
+          <div>
+            <h3>Data provenance</h3>
+            <p>Tokopedia Supabase listings export and CITES reference export (November 10, 2026). The reference includes
+              Appendix III. Counts are collected records, not marketplace prevalence or distinct animals.</p>
+            <p id="method-stats"></p>
+            <p><a href="data/listings.json" download>Download visualization data (JSON)</a> · <a
+                href="https://cites.org/eng/app/appendices.php">CITES appendices</a></p>
+          </div>
+          <div>
+            <h3>Matching and privacy</h3>
+            <p>Trimmed, case-insensitive exact scientific-name matches; plausible proposed name corrections used, not
+              verified. No synonym expansion or inferred genus-to-species matches. Reference annotations are not
+              interpreted as case-specific legal determinations. Seller names, links, listing titles, raw descriptions,
+              search terms, and images are not included.</p>
+            <p>Scores are analyzed when all three are available. Reported sales such as 100+ are lower bounds. Missing
+              numerical values are excluded from distributions, not replaced with zero.</p>
+          </div>
+        </div>
+        <div class="submission">
+          <h3>Project materials</h3>
+          <p>Process book and screencast links will be added by the team after evaluation and recording.</p><a
+            href="README.md">Project README</a> · <a href="PROCESS_BOOK_GUIDE.md">Process book guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Wildlife on Tokopedia <span> · CS 4804 Final Project · Research prototype</span></div>
+  </footer>
+</body>
+
+</html>

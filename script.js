@@ -34,7 +34,12 @@ function init(data){records=data.records;meta=data.meta;
   text('review-insight',`${pct((meta.agreement['Two agree']||0)+(meta.agreement['All differ']||0),meta.completeReviews)} of fully reviewed records had at least one reviewer disagree on the score category.`);
   ['I','II','III'].forEach(k=>text('ref-'+k,fmt(meta.referenceCounts[k]||0)+' animal reference records'));
   text('method-stats',`${fmt(meta.records-meta.distinctUrls)} records beyond the distinct URL count; ${meta.duplicateVoteConflicts} URLs have conflicting stored votes. ${meta.correctionsUsed} structurally plausible proposed species corrections used. Duplicate records retained to avoid arbitrarily discarding reviews.`);
-  renderUnit();renderHeat();renderFlow();renderTax();renderFeatures();
+  renderUnit();
+  renderHeat();
+  renderVoteComparison();
+  renderFlow();
+  renderTax();
+  renderFeatures();
 }
 
 const liveStatuses = [
@@ -78,6 +83,153 @@ function renderHeat(){const pair=$('pair').value.split(',').map(Number),v=$('rev
   for(let i=0;i<6;i++)s.append('rect').attr('x',left+i*28).attr('y',426).attr('width',28).attr('height',10).attr('fill',d3.interpolateRgb('#edf1ea','#22624d')(i/5));label(s,left,449,'0',{'font-size':10});label(s,left+168,449,fmt(max),{'font-size':10,'text-anchor':'end'});label(s,left+184,436,'records (sqrt color scale)',{'font-size':10});
   text('heat-detail',`${fmt(rows.length)} complete records in this view. Select a cell to inspect the count and final votes.`);
 }
+
+function scoreCategory(score) {
+  if (score === 1) return 'No';
+  if (score >= 7) return 'Yes';
+  return 'Maybe';
+}
+
+function renderVoteComparison() {
+  const categories = ['No', 'Maybe', 'Yes'];
+
+  const rows = records.filter(record =>
+    Array.isArray(record.scores) &&
+    record.scores.length === 3 &&
+    record.scores.every(Number.isFinite) &&
+    categories.includes(record.vote)
+  );
+
+  const matrix = {};
+  categories.forEach(actual => {
+    matrix[actual] = {};
+    categories.forEach(average => {
+      matrix[actual][average] = [];
+    });
+  });
+
+  rows.forEach(record => {
+    const averageScore = d3.mean(record.scores);
+    const averageCategory = scoreCategory(averageScore);
+    matrix[record.vote][averageCategory].push(record);
+  });
+
+  const mismatchCount = rows.filter(record =>
+    record.vote !== scoreCategory(d3.mean(record.scores))
+  ).length;
+
+  const s = svg(
+    'vote-comparison',
+    700,
+    485,
+    'Comparison of tertiary vote and category derived from average score'
+  );
+
+  if (!rows.length) {
+    label(s, 20, 45, 'No complete review records available.', {
+      'font-size': 15
+    });
+    text('vote-comparison-detail', 'No records could be compared.');
+    return;
+  }
+
+  const left = 170;
+  const top = 90;
+  const cell = 130;
+  const maxCount = d3.max(categories.flatMap(actual =>
+    categories.map(average => matrix[actual][average].length)
+  )) || 1;
+
+  label(s, left + cell * 1.5, 25, 'CATEGORY FROM AVERAGE SCORE', {
+    'text-anchor': 'middle',
+    'font-size': 13,
+    'font-weight': 700
+  });
+
+  label(s, 25, top + cell * 1.5, 'STORED TERTIARY VOTE', {
+    'text-anchor': 'middle',
+    'font-size': 13,
+    'font-weight': 700,
+    'transform': `rotate(-90 25 ${top + cell * 1.5})`
+  });
+
+  categories.forEach((category, column) => {
+    label(s, left + column * cell + cell / 2, top - 14, category, {
+      'text-anchor': 'middle',
+      'font-size': 13,
+      'font-weight': 700
+    });
+  });
+
+  categories.forEach((actual, row) => {
+    const rowTotal = categories.reduce(
+      (sum, average) => sum + matrix[actual][average].length,
+      0
+    );
+    label(s, left - 16, top + row * cell + cell / 2 - 3, actual, {
+      'text-anchor': 'end',
+      'font-size': 13,
+      'font-weight': 700
+    });
+    label(s, left - 16, top + row * cell + cell / 2 + 15, `n = ${fmt(rowTotal)}`, {
+      'text-anchor': 'end',
+      'font-size': 10
+    });
+
+    categories.forEach((average, column) => {
+      const subset = matrix[actual][average];
+      const n = subset.length;
+      const rowPercent = rowTotal ? 100 * n / rowTotal : 0;
+      const intensity = Math.sqrt(n / maxCount);
+      const agreementCell = actual === average;
+      const base = agreementCell ? '#277359' : '#b47822';
+      const fill = d3.interpolateRgb('#f2f4ef', base)(intensity);
+      const x = left + column * cell;
+      const y = top + row * cell;
+
+      const rect = s.append('rect')
+        .attr('x', x + 3)
+        .attr('y', y + 3)
+        .attr('width', cell - 6)
+        .attr('height', cell - 6)
+        .attr('rx', 10)
+        .attr('fill', fill)
+        .attr('stroke', '#d9e1d7');
+
+      const message =
+        `Tertiary vote: ${actual}; average-score category: ${average}. ` +
+        `${fmt(n)} records (${rowPercent.toFixed(1)}% of the ${actual} vote group).`;
+
+      mark(rect, message, () => {
+        text('vote-comparison-detail', message);
+      });
+
+      const textColor = intensity > 0.62 ? '#ffffff' : '#203b32';
+
+      label(s, x + cell / 2, y + 57, fmt(n), {
+        'text-anchor': 'middle',
+        'font-size': 27,
+        'font-weight': 700,
+        'style': `fill:${textColor};pointer-events:none`
+      });
+
+      label(s, x + cell / 2, y + 82, `${rowPercent.toFixed(1)}% of row`, {
+        'text-anchor': 'middle',
+        'font-size': 11,
+        'style': `fill:${textColor};pointer-events:none`
+      });
+    });
+  });
+
+  const mismatchPercent = 100 * mismatchCount / rows.length;
+  text(
+    'vote-comparison-detail',
+    `${fmt(mismatchCount)} of ${fmt(rows.length)} complete records ` +
+    `(${mismatchPercent.toFixed(1)}%) received different categories from ` +
+    `the tertiary vote and average score. Green cells match; gold cells differ.`
+  );
+}
+
 $('pair').onchange=renderHeat;$('review-vote').onchange=renderHeat;$('heat-clear').onclick=renderHeat;
 function chooseFlow(v,r){flow={vote:v,ref:r};trail=[];$('tax-vote').value=v;$('feature-ref').value=r;renderFlow();renderTax();renderFeatures();}
 function renderFlow(){const s=svg('sankey',960,420,'Flows from human vote to exact CITES reference match status'),vs=votes.concat(records.some(r=>r.vote==='Unknown')?['Unknown']:[]),rs=refs.filter(k=>count(records,'ref',k)>0),k=(330-11*(rs.length-1))/records.length;
