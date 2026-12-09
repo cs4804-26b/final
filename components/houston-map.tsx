@@ -5,6 +5,7 @@ import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet"
 import L from "leaflet"
 import type { Feature, FeatureCollection } from "geojson"
 import "leaflet/dist/leaflet.css"
+import PlotTweets, { type Point } from "@/components/tweet-coordinates"
 
 const DATA_URL = "/data/houston_data.geojson"
 
@@ -71,7 +72,7 @@ function AutoResize() {
   return null
 }
 
-export default function HoustonMap() {
+export default function HoustonMap({onSelect}: {onSelect?: (p: Point) => void}) {
   const [data, setData] = useState<FeatureCollection | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -110,6 +111,7 @@ export default function HoustonMap() {
           <FitBounds data={data} />
         </>
       )}
+      <PlotTweets onSelect={onSelect} />
       {error && (
         <div className="absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">
           Failed to load map data: {error}
