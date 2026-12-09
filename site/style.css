@@ -1,5 +1,43 @@
-#app {
-    margin: 2rem;
+a {
+    padding: 0.2rem;
+}
+
+a:hover {
+    color: blue;
+}
+
+a:disabled {
+    text-decoration: underline;
+}
+
+#layout {
+    margin: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+#nav {
+    flex: 0 0 100%;
+    display: flex;
+    gap: 4rem;
+    align-items: end;
+    border-bottom: black solid 2px;
+}
+
+#main {
+    flex: 5;
+}
+
+#sidebar {
+    flex: 1;
     display: flex;
     flex-direction: column;
+}
+
+#overview {
+    margin-right: auto;
+    font-size: 2rem;
+    font: black;
 }
