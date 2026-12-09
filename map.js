@@ -30,6 +30,15 @@ let strengthScale;
 /** Maps a link weight to a line width @type {d3.ScaleContinuous}*/
 let widthScale;
 
+/** @type {{name: string, id: number}[]} */
+let selActors = null;
+/** @type {string[]} */
+let selGenres = null;
+/** @type {number} */
+let selCollection = null;
+/** @type {number} */
+let currentNode = null;
+
 class Movie {
   /** @type {{name: string, id: number}[]} */
   actors;
@@ -72,17 +81,17 @@ class Movie {
 
   constructor(object) {
     this.actors = [];
-    this.actors.push({ name: object.actor_name, id: object.actor_id });
+    this.actors.push({ name: object.actor_name, id: +object.actor_id });
     this.genres = object.genres.split("|");
     this.id = +object.id;
     this.overview = object.overview;
     this.popularity = +object.popularity;
-    this.released = new Date(object.release_year, object.release_month);
+    this.released = new Date(+object.release_year, +object.release_month);
     this.title = object.title;
     this.score = +object.vote_average;
     this.votes = +object.vote_count;
     this.collection = object.collection_id
-      ? this.collection = { id: object.collection_id, name: object.collection_name }
+      ? this.collection = { id: +object.collection_id, name: object.collection_name }
       : null;
     this.r = NODE_RADIUS;
   }
@@ -103,9 +112,9 @@ class Link {
   collection;
 
   constructor(object) {
-    this.source = object.source;
-    this.target = object.target;
-    this.weight = object.weight;
+    this.source = +object.source;
+    this.target = +object.target;
+    this.weight = +object.weight;
     this.collection = object.collection || null;
   }
 }
@@ -192,10 +201,44 @@ const toCanvas = (x, y) => {
 const drawNode = node => {
   [node.cx, node.cy] = toCanvas(node.x, node.y);
   node.cr = node.r * scale;
+
+  let color = d3.lab(colorOf(node.collection));
+
+  // if we're in the actors selection, draw a glow
+  let inSelection = selActors === null && selGenres === null;
+  if (selActors && node.actors.some(n => selActors.some(s => s.id === n.id))) {
+    context.beginPath();
+    context.moveTo(node.cx, node.cy);
+    context.arc(node.cx, node.cy, node.cr * 4, 0, Math.PI * 2, false);
+    const gradient = context.createRadialGradient(node.cx, node.cy, node.cr, node.cx, node.cy, node.cr * 4);
+    gradient.addColorStop(0, color.formatHex() + "40");
+    gradient.addColorStop(1, color.formatHex() + "00");
+    context.fillStyle = gradient;
+    context.fill();
+    inSelection = true;
+  }
+  // make note if we're in a selected genre of the selected collection
+  else if (selGenres && node.genres.some(n => selGenres.some(s => s === n))) {
+    inSelection = true;
+  } else if (selCollection && node.collection && selCollection === node.collection.id) {
+    inSelection = true;
+  }
+
+  // darken the node if it doesn't share genre, actor, or collection with the selection
+  color.l *= inSelection ? 1 : .3;
+  color.opacity = inSelection ? 1 : .3;
+
+  // draw the inner collection-colored circle and whiteoutline for current node
   context.beginPath();
   context.moveTo(node.cx, node.cy);
   context.arc(node.cx, node.cy, node.cr, 0, Math.PI * 2, false);
-  context.fillStyle = colorOf(node.collection);
+  if (node.id == currentNode) {
+    context.strokeStyle = "white";
+    context.lineWidth = 15 * scale;
+    context.lineJoin = "round";
+    context.stroke();
+  }
+  context.fillStyle = color.formatHex();
   context.fill();
 };
 
@@ -314,15 +357,34 @@ const mapWheel = event => {
   draw();
 };
 
+/** @param item {Movie | Link} */
+export const select = item => {
+  if (item.title) {
+    selActors = item.actors;
+    selGenres = item.genres;
+    selCollection = item.collection ? item.collection.id : null;
+    currentNode = item.id;
+  }
+  draw();
+};
+
+export const deselect = _ => {
+  selActors = null;
+  selGenres = null;
+  selCollection = null;
+  currentNode = null;
+  draw();
+};
+
 /**
- * @callback map.ClickListener
- * @param item {Object} The item which was clicked.
+ * @callback ClickListener
+ * @param item {Movie | Link} The item which was clicked.
  */
 
 /**
  * Adds a click listener to the map. The listener will be provided the point or
  * line which was clicked as its only argument.
- * @param listener {map.ClickListener} The listener to add.
+ * @param listener {ClickListener} The listener to add.
  */
 export const onClick = listener => onClicks.add(listener);
 
@@ -364,4 +426,6 @@ export const init = async _ => { //async to wait for CSV to finish loading
   canvas.addEventListener("mouseup", mapMouseUp);
   canvas.addEventListener("mousemove", mapMouseMove);
   canvas.addEventListener("wheel", mapWheel, { passive: false }); //passive: false so event.preventDefault() works
+
+  onClicks.add(select);
 };
