@@ -1,8 +1,11 @@
 let shows = [];
 let selectedIndex = -1;
 
-d3.csv("shows_with_posters.csv").then(data => {
-    shows = data;
+d3.json("../data/cutshort.json").then(cutshortShows => {
+    return d3.json("../data/other_shows.json").then(otherShows => {
+        shows = [...cutshortShows, ...otherShows];
+    });
+}).then(() => {
 
     console.log("Shows loaded:", shows.length);
 
@@ -12,7 +15,7 @@ d3.csv("shows_with_posters.csv").then(data => {
     selectShow(0);
 
 }).catch(error => {
-    console.error("Error loading CSV:", error);
+    console.error("Error loading show data:", error);
 });
 
 function createGrid() {
@@ -171,3 +174,10 @@ function setupNavigation() {
             selectShow(selectedIndex + 1);
         });
 }
+
+document.querySelector(".back-home").addEventListener("click", event => {
+    if (document.referrer && new URL(document.referrer).pathname.endsWith("/index.html")) {
+        event.preventDefault();
+        window.history.back();
+    }
+});

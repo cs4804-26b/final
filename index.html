@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shows Cut Short</title>
     <style>
-        body {background-color: #7f75ae;} /*Set background color*/
-        button:hover {background: #fff; color: #7f75ae;}
+        body {background-color: #39334b;} /*Set background color*/
+        button:hover {background: #fff; color: #39334b;}
         button:disabled {opacity:0.3; cursor: default;}
 
         #continue {
@@ -139,6 +139,7 @@
         /** To do:
          *fix color scheme
          * sad emoji above lane
+         * at the end of visualization - add index.html from show_data_visualizer
          * */
 
          gsap.set("#cancel", {autoAlpha: 0, transformOrigin: "50% 50%" })
@@ -174,8 +175,10 @@
         }
 
         document.getElementById("prev").onclick = () => show(current - 1);
-        document.getElementById("next").onclick = () => show(current + 1);
-
+        document.getElementById("next").onclick = () => {
+            if (current === slides.length - 1) window.location.href = "show_data_visualizer/ending.html";
+            else show(current + 1);
+        };
         document.getElementById("continue").onclick= () => {
             gsap.to("#intro", { autoAlpha: 0, duration: 0.6, onComplete: () => {
                 document.getElementById("intro").style.display = "none";
