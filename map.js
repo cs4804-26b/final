@@ -110,7 +110,6 @@ class Link {
   }
 }
 
-// Info about nodes and links
 /** @type {Movie[]} */
 const nodes = [];
 /** @type {Link[]} */
@@ -198,7 +197,6 @@ const drawNode = node => {
   context.arc(node.cx, node.cy, node.cr, 0, Math.PI * 2, false);
   context.fillStyle = colorOf(node.collection);
   context.fill();
-  context.fillStyle = "#000000";
 };
 
 /**
@@ -300,8 +298,8 @@ const mapMouseMove = event => {
 };
 
 /** @param event {WheelEvent} */
-// note: change this if toCanvas changes
 const mapWheel = event => {
+  // note: change this if toCanvas changes
   event.preventDefault(); // stop page scrolling
   const delta = -event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.002) * (event.ctrlKey ? 10 : 1);
   const newScale = Math.max(0.1, Math.min(10, scale * 2 ** delta));
