@@ -146,7 +146,7 @@ test("bad inputs throw clear errors", () => {
   assert.throws(() => runSimulation({ travelRestriction: 2 }, inputs), /travelRestriction/);
 });
 
-// ---- Timeline length -------------------------------------------------------
+// Timeline length
 
 test("timeline length follows inputs.numDays; params.numDays wins", () => {
   const long = { ...inputs, numDays: 731 };
@@ -172,7 +172,7 @@ test("getSliders / clampParams adapt the day slider to the timeline", () => {
   assert.strictEqual(clampParams({ vaccinationStartDay: 700 }, 731).vaccinationStartDay, 700);
 });
 
-// ---- Geography -------------------------------------------------------------
+// Geography
 
 test("centroidsFromTopology: plain, quantized, reversed arcs, holes", () => {
   const square = [[-10, 0], [-8, 0], [-8, 2], [-10, 2], [-10, 0]];
@@ -226,7 +226,7 @@ test("makeGravityFlows: rows sum to 1, diagonal 0, nearer states get more", () =
   assert.throws(() => makeGravityFlows(["01", "99"], pop, cen), /no centroid/);
 });
 
-// ---- Loading ---------------------------------------------------------------
+// Loading
 
 const fileFetch = readRepoJsonAsync; // throws if missing
 const memFetch = (files) => async (path) => {
@@ -280,7 +280,7 @@ await atest("loadInputs: clear errors for missing or uneven data", async () => {
   await assert.rejects(loadInputs({ fetchJson: memFetch({ ...base, [DATA_PATHS.cases]: uneven }) }), /different numbers of days/);
 });
 
-// ---- Calibration -------------------------------------------------------------
+// Calibration
 
 test("contactMultipliers interpolates between knots and holds the ends", () => {
   const m = contactMultipliers([[10, 2], [20, 0.5]], 30);
@@ -326,7 +326,7 @@ await atest("calibrated defaults track the real national curve, both years", asy
   if (T > NUM_DAYS) assert(two < 25, "year two should fit (RMSE " + two + ")");
 });
 
-// ---- Fading immunity and real vaccination ----------------------------------------
+// Fading immunity and real vaccination
 
 test("fading immunity: R returns to S at rate 1/immunityDays; conservation holds", () => {
   // No infection: start everyone in R via vaccination, then watch it fade.
@@ -381,7 +381,7 @@ await atest("loadInputs reads the real vaccination data", async () => {
   assert(real.vaccination["06"][300] > 0, "the rollout's first weeks are filled in");
 });
 
-// ---- Spread between states ------------------------------------------------------
+// Spread between states
 
 test("trackSpread: off by default; on, it matches the cross-state infections", () => {
   assert.strictEqual(runSimulation({}, inputs).spread, null);
@@ -414,7 +414,7 @@ test("parseCasesCsv reads the processed CSV format", () => {
   assert.throws(() => parseCasesCsv("a,b\n1,2", ["36"]), /columns/);
 });
 
-// ---- Speed (last) ------------------------------------------------------------
+// Speed (last)
 
 test("speed: fast enough for live sliders", () => {
   for (let k = 0; k < 5; k++) runSimulation({}, inputs); // warm up the JIT

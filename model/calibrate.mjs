@@ -28,7 +28,7 @@ import { readRepoJsonAsync, readRepoText, readRepoJson, repoFileExists } from ".
 const OUT_DIR = new URL("./calibration/", import.meta.url);
 const ONLY_E = process.argv.includes("--only") && process.argv[process.argv.indexOf("--only") + 1] === "E";
 
-// ---- Data -------------------------------------------------------------------
+// Data
 
 // Load everything, real cases included: the case data sets the full timeline
 // length, and the vaccination curves are prepared for that length.
@@ -78,7 +78,7 @@ function context(T) {
 const year1 = context(NUM_DAYS);
 const full = context(loaded.numDays);
 
-// ---- Fitting ----------------------------------------------------------------
+// Fitting
 
 function rmse(sim, target, from = 0, to = target.length) {
   let s = 0;
@@ -195,7 +195,7 @@ const FIXED = { r0: 2.5, reportingRate: 0.25 };
 
 console.log(`Real data: ${full.real.source}; flows: ${loaded.flowsSource}; vaccination: ${loaded.vaccinationSource}`);
 
-// ---- Year one: A-D ------------------------------------------------------------
+// Year one: A-D
 
 let year1Results;
 const previous = repoFileExists("model/calibration/results.json") ? readRepoJson("model/calibration/results.json") : null;
@@ -249,7 +249,7 @@ if (ONLY_E && previous?.yearOne) {
   };
 }
 
-// ---- Both years: E ------------------------------------------------------------
+// Both years: E
 
 const ctxE = full;
 console.log(`Both years (${ctxE.T} days), real national curve:`, summary(ctxE.real.series));
@@ -279,7 +279,7 @@ const eResult = {
   rmseYearTwo: ctxE.T > NUM_DAYS ? +rmse(E.sim, ctxE.real.series, NUM_DAYS, ctxE.T).toFixed(3) : null,
 };
 
-// ---- Output -----------------------------------------------------------------
+// Output
 
 const results = {
   createdBy: "model/calibrate.mjs",

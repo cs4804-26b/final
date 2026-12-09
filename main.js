@@ -35,14 +35,20 @@ const SLIDER_LABELS = {
 // the plotted lines inside its window (days from 2020-03-01). The window is
 // when that variant was dominant in the US and its wave peaked. The original
 // virus is labeled at its largest wave, winter 2020-21.
+//
+// `dominantFrom` is the day each one became the main strain in the US
+// (roughly, from CDC variant tracking); the map's strain badge switches then.
 const VARIANTS = [
-  { name: "Original virus", from: 275, to: 340, original: true }, // 2020-12-01 .. 2021-02-04, the winter wave
-  { name: "Alpha", from: 379, to: 440 }, // 2021-03-15 .. 2021-05-15
-  { name: "Delta", from: 501, to: 593 }, // 2021-07-15 .. 2021-10-15
-  { name: "Omicron", from: 654, to: 716 }, // 2021-12-15 .. 2022-02-15
+  { name: "Original virus", from: 275, to: 340, dominantFrom: 0, original: true }, // winter wave 2020-12-01 .. 2021-02-04
+  { name: "Alpha", from: 379, to: 440, dominantFrom: 396 }, // wave 2021-03-15 .. 05-15; dominant from 2021-04-01
+  { name: "Delta", from: 501, to: 593, dominantFrom: 487 }, // wave 2021-07-15 .. 10-15; dominant from 2021-07-01
+  { name: "Omicron", from: 654, to: 716, dominantFrom: 659 }, // wave 2021-12-15 .. 2022-02-15; dominant from 2021-12-20
 ];
 
-// ---- State -------------------------------------------------------------------
+/** The strain that was dominant in the US on `day`. */
+const dominantStrain = (day) => VARIANTS.filter((v) => v.dominantFrom <= day).pop();
+
+// State
 
 const state = {
   inputs: null,
@@ -71,7 +77,7 @@ const fmtInt = d3.format(",.0f");
 const fmtDate = (day, style = "long") =>
   dayToDate(day).toLocaleDateString("en-US", { month: style, day: "numeric", year: "numeric", timeZone: "UTC" });
 
-// ---- Elements -------------------------------------------------------------------
+// Elements
 
 const $ = (id) => document.getElementById(id);
 const mapSvg = d3.select("#usMap");
@@ -79,7 +85,7 @@ const tooltip = d3.select("#tooltip");
 const chartSvg = d3.select("#chart");
 const chartTip = d3.select("#chartTip");
 
-// ---- Simulation -------------------------------------------------------------------
+// Simulation
 
 function runModel() {
   const base = state.scenario === "calibrated" ? {} : UNCALIBRATED;
@@ -138,7 +144,7 @@ function makeScales() {
   };
 }
 
-// ---- Map --------------------------------------------------------------------------
+// Map
 
 function drawMap(topology) {
   const keep = new Set(state.inputs.fips);
@@ -286,7 +292,7 @@ function drawSizeLegend() {
   svg.append("text").attr("x", 2 * rMax + 14).attr("y", base).attr("fill", "var(--ink-2)").attr("font-size", 11).text("per 100k");
 }
 
-// ---- Tooltip -------------------------------------------------------------------------
+// Tooltip
 
 // The hovered state's tooltip is rebuilt whenever the day changes, so it
 // keeps up with playback and the timeline.
@@ -339,7 +345,7 @@ function hideTip() {
   tooltip.style("display", "none");
 }
 
-// ---- Readout ---------------------------------------------------------------------------
+// Readout
 
 function renderReadout() {
   const { sim, day, inputs } = state;
@@ -357,12 +363,41 @@ function renderReadout() {
 
 function renderDay() {
   renderMap();
+  renderStrainBadge();
   renderReadout();
   moveChartMarker();
   if (hovered) fillStateTip(hovered);
 }
 
-// ---- Chart -------------------------------------------------------------------------------
+// Strain badge (top left of the map)
+
+// One bubble per strain, stacked in the same spot; the day's dominant strain
+// is shown and the others are faded out, so changing strain cross-fades.
+// Colors match the chart's bubbles: ink for the original virus, indigo for variants.
+const VIRUS_ICON = `<svg class="strain-icon" viewBox="-12 -12 24 24" aria-hidden="true">
+  <circle r="5.5"/>${d3.range(8).map((k) => {
+    const a = (k * Math.PI) / 4, c = Math.cos(a), s = Math.sin(a);
+    return `<line x1="${(5.5 * c).toFixed(2)}" y1="${(5.5 * s).toFixed(2)}" x2="${(9 * c).toFixed(2)}" y2="${(9 * s).toFixed(2)}"/><circle cx="${(9.6 * c).toFixed(2)}" cy="${(9.6 * s).toFixed(2)}" r="1.6"/>`;
+  }).join("")}
+</svg>`;
+
+function setupStrainBadge() {
+  const badge = d3.select("#mapWrap").append("div").attr("class", "strain").attr("aria-live", "polite");
+  badge.append("span").attr("class", "strain-caption").text("Dominant strain");
+  const stack = badge.append("div").attr("class", "strain-stack");
+  stack.selectAll(".strain-bubble").data(VARIANTS).join("span")
+    .attr("class", (v) => `strain-bubble${v.original ? "" : " is-variant"}`)
+    .html((v) => `${VIRUS_ICON}<span>${v.name}</span>`);
+}
+
+function renderStrainBadge() {
+  const current = dominantStrain(state.day);
+  d3.selectAll(".strain-bubble")
+    .classed("is-shown", (v) => v === current)
+    .attr("aria-hidden", (v) => (v === current ? null : "true"));
+}
+
+// Chart
 
 const CH = { w: 1000, h: 280, m: { top: 10, right: 34, bottom: 28, left: 44 } };
 const chartX = d3.scaleUtc().range([CH.m.left, CH.w - CH.m.right]);
@@ -523,7 +558,7 @@ function selectState(f) {
   renderMap();
 }
 
-// ---- Controls ------------------------------------------------------------------------------
+// Controls
 
 function formatSlider(key, v) {
   switch (key) {
@@ -608,7 +643,7 @@ function scheduleRun() {
   });
 }
 
-// ---- Timeline -------------------------------------------------------------------------------
+// Timeline
 
 function stopPlayback() {
   state.playing = false;
@@ -657,7 +692,7 @@ function connectTimeline() {
   $("playButton").addEventListener("click", () => (state.playing ? stopPlayback() : startPlayback()));
 }
 
-// ---- Link to a view: #day=120&state=36&scenario=simple ---------------------------------------
+// Link to a view: #day=120&state=36&scenario=simple
 
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -670,7 +705,7 @@ function readHash() {
   }
 }
 
-// ---- Start ------------------------------------------------------------------------------------
+// Start
 
 // Keep the size legend matched to the map's on-screen scale.
 window.addEventListener("resize", () => { if (state.scales) drawSizeLegend(); });
@@ -708,6 +743,7 @@ async function initialize() {
 
     drawMap(topology);
     setupChart();
+    setupStrainBadge();
     buildControls();
     connectTimeline();
     connectSpeed();

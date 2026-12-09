@@ -54,7 +54,7 @@ h1, h2, p { margin: 0; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* ---- Header: title and one line, on a shared baseline ---------------------- */
+/* Header: title and one line, on a shared baseline */
 
 .top {
   display: flex;
@@ -75,7 +75,7 @@ h1 {
 
 .sub { color: var(--ink-2); font-size: 15px; }
 
-/* ---- Stage: map on the left, assumptions on the right ------------------------ */
+/* Stage: map on the left, assumptions on the right */
 
 .stage {
   display: grid;
@@ -94,7 +94,7 @@ h1 {
   border-left: 1px solid var(--rule);
 }
 
-/* ---- Date and numbers --------------------------------------------------------- */
+/* Date and numbers */
 
 .readout {
   display: flex;
@@ -128,7 +128,7 @@ h1 {
   color: var(--ink-2);
 }
 
-/* ---- Timeline --------------------------------------------------------------------- */
+/* Timeline */
 
 .timeline {
   display: flex;
@@ -186,7 +186,7 @@ input[type="range"] {
   cursor: pointer;
 }
 
-/* ---- Map ---------------------------------------------------------------------------- */
+/* Map */
 
 .map-wrap { position: relative; margin-top: 6px; }
 
@@ -238,6 +238,56 @@ input[type="range"] {
   .state-marker { transition: none; }
 }
 
+/* Strain badge: top left of the map, cross-fading between strains */
+
+.strain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.strain-caption {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* All bubbles share one grid cell, so they sit exactly on top of each other. */
+.strain-stack { display: grid; justify-items: start; }
+
+.strain-bubble {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px 5px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 15px "Barlow", sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 450ms ease, transform 450ms ease;
+}
+
+.strain-bubble.is-variant { background: var(--variant); }
+.strain-bubble.is-shown { opacity: 1; transform: none; }
+
+.strain-icon { width: 18px; height: 18px; flex: none; }
+.strain-icon circle { fill: currentColor; }
+.strain-icon line { stroke: currentColor; stroke-width: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .strain-bubble { transition: none; transform: none; }
+}
+
 .status {
   position: absolute;
   inset: 0;
@@ -269,7 +319,7 @@ input[type="range"] {
 .tooltip .muted { opacity: 0.72; }
 .tooltip ul { margin: 3px 0 0; padding-left: 15px; }
 
-/* ---- Map legend ----------------------------------------------------------------------- */
+/* Map legend */
 
 .legend {
   display: flex;
@@ -283,7 +333,7 @@ input[type="range"] {
 #sizeLegend { display: block; }
 
 
-/* ---- Assumptions ------------------------------------------------------------------------ */
+/* Assumptions */
 
 .controls h2 {
   font-family: var(--display);
@@ -350,7 +400,7 @@ input[type="checkbox"] { accent-color: var(--real); }
 
 .reset:hover { border-color: var(--ink); }
 
-/* ---- Chart: a narrow label column beside a wide plot ------------------------------------- */
+/* Chart: a narrow label column beside a wide plot */
 
 .chart-area {
   display: grid;
@@ -429,7 +479,7 @@ input[type="checkbox"] { accent-color: var(--real); }
 .foot { padding: 0 40px 30px 264px; }
 .foot p { max-width: 90ch; font-size: 12.5px; color: var(--ink-2); }
 
-/* ---- Narrow screens ------------------------------------------------------------------------- */
+/* Narrow screens */
 
 @media (max-width: 980px) {
   .top { padding: 18px 18px 14px; }

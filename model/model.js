@@ -415,9 +415,7 @@ export function runSimulation(params, inputs) {
   };
 }
 
-// ---------------------------------------------------------------------------
 // Geography: state centroids and gravity flows
-// ---------------------------------------------------------------------------
 
 /**
  * Area-weighted centroid [lon, lat] of each state in a TopoJSON topology such
@@ -522,9 +520,7 @@ export function makeGravityFlows(fips, population, centroids, options = {}) {
   });
 }
 
-// ---------------------------------------------------------------------------
 // Loading the real data
-// ---------------------------------------------------------------------------
 
 // Data paths are relative to the repository root. The root is found from this
 // file's own location (model/model.js), so loading works the same whether the
