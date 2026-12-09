@@ -399,7 +399,9 @@ function renderStrainBadge() {
 
 // Chart
 
-const CH = { w: 1000, h: 280, m: { top: 10, right: 34, bottom: 28, left: 44 } };
+// The top margin leaves room for the "Vaccines start" label when the highest
+// gridline is right at the top of the plot.
+const CH = { w: 1000, h: 285, m: { top: 17, right: 34, bottom: 28, left: 44 } };
 const chartX = d3.scaleUtc().range([CH.m.left, CH.w - CH.m.right]);
 const chartY = d3.scaleLinear().range([CH.h - CH.m.bottom, CH.m.top]);
 
@@ -416,7 +418,7 @@ function setupChart() {
   chartSvg.append("g").attr("class", "axis y-axis").attr("transform", `translate(${CH.m.left},0)`);
   const vax = chartSvg.append("g").attr("class", "vax-mark");
   vax.append("line");
-  vax.append("text").attr("dy", "0.9em").text("Vaccines start");
+  vax.append("text").text("Vaccines start");
   chartSvg.append("path").attr("class", "line-real");
   chartSvg.append("path").attr("class", "line-sim");
   chartSvg.append("line").attr("class", "day-line");
@@ -500,10 +502,14 @@ function drawVaccineMark(T) {
   $("vaxLegend").hidden = !on;
   if (!on) return;
   const x = chartX(dayToDate(day));
-  g.select("line").attr("x1", x).attr("x2", x).attr("y1", CH.m.top).attr("y2", CH.h - CH.m.bottom);
+  // The label sits just above the highest gridline (which can be below the
+  // plot's top edge), and the dashed line reaches up to the label's top.
+  const gridTop = chartY(chartY.ticks(5).pop());
+  const baseline = gridTop - 3;
+  g.select("line").attr("x1", x).attr("x2", x).attr("y1", baseline - 10).attr("y2", CH.h - CH.m.bottom);
   // Label to the right of the line, or to the left near the right edge.
   const right = x < CH.w - CH.m.right - 90;
-  g.select("text").attr("x", right ? x + 5 : x - 5).attr("y", CH.m.top).attr("text-anchor", right ? "start" : "end");
+  g.select("text").attr("x", right ? x + 5 : x - 5).attr("y", baseline).attr("text-anchor", right ? "start" : "end");
 }
 
 function moveChartMarker() {
