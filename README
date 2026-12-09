@@ -1,0 +1,3 @@
+To run... 
+
+Enter py -m http.server 8000 into terminal then open http://localhost:8000/ in browser

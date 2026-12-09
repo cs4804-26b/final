@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Analysis lab | Wildlife on Tokopedia</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="vendor/d3.v3.min.js"></script>
+    <script defer src="data/listings.js"></script>
+    <script defer src="analysis.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap nav">
+            <a class="brand" href="index.html">Wildlife on Tokopedia</a>
+            <nav aria-label="Dashboard">
+                <a href="index.html">Main dashboard</a>
+                <a href="species.html">Species explorer</a>
+                <a href="analysis.html" aria-current="page">Analysis lab</a>
+                <a href="#methods">Methods</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap chapter">
+        <p class="eyebrow">EXPLORATORY ANALYSIS</p>
+        <h1>Patterns across listings and sellers</h1>
+        <p class="intro">
+            Explore how review labels vary across broad animal groups, listing prices,
+            reported sales, and seller characteristics. These are patterns in our
+            collected records, not evidence that a listing is illegal.
+        </p>
+
+        <div class="analysis-controls screen-only">
+            <label>Animal group
+                <select id="filter-group">
+                    <option value="All">All groups</option>
+                </select>
+            </label>
+            <label>Live status
+                <select id="filter-live">
+                    <option value="All">All statuses</option>
+                    <option>Live</option>
+                    <option>Not live</option>
+                    <option>Unknown</option>
+                </select>
+            </label>
+            <label>CITES match
+                <select id="filter-ref">
+                    <option value="All">All match statuses</option>
+                </select>
+            </label>
+            <button id="reset-filters" class="subtle" type="button">Reset filters</button>
+            <button id="print-report" class="primary" type="button">Print report</button>
+        </div>
+
+        <p id="analysis-count" class="annotation" aria-live="polite"></p>
+
+        <section class="panel analysis-panel">
+            <h2>Review labels across broad animal groups</h2>
+            <p class="muted">
+                Each bar shows the share of collected listing records in that group
+                assigned each tertiary vote.
+            </p>
+            <div id="group-chart" class="chart"></div>
+        </section>
+
+        <section class="panel analysis-panel">
+            <h2>Price and reported sales</h2>
+            <p class="muted">
+                Each dot is a listing record with both values. Both axes are logarithmic;
+                sales marked with “+” are lower bounds.
+            </p>
+            <div id="price-sales-chart" class="chart"></div>
+            <p id="price-sales-note" class="annotation"></p>
+        </section>
+
+        <section class="panel analysis-panel">
+            <h2>Seller locations in the collected listings</h2>
+            <p class="muted">
+                Ranked by number of listing records from each location, not number of
+                unique sellers. Only the top 12 locations are shown.
+            </p>
+            <div id="location-chart" class="chart"></div>
+        </section>
+
+        <section class="panel analysis-panel">
+            <h2>Review labels by seller activity</h2>
+            <p class="muted">
+                Activity means the seller’s number of observed listing records in this
+                dataset. Bars count listings, not unique sellers.
+            </p>
+            <div id="seller-volume-chart" class="chart"></div>
+        </section>
+
+        <section class="panel analysis-panel">
+            <h2>Review labels by seller rating</h2>
+            <p class="muted">
+                Seller ratings describe the shop overall, not the wildlife listing.
+                Bars count listing records associated with sellers in each rating band.
+            </p>
+            <div id="seller-rating-chart" class="chart"></div>
+        </section>
+
+        <section id="methods" class="methods analysis-methods">
+            <h2>How to read this page</h2>
+            <p>
+                Broad groups use taxonomic class where available and fall back to the
+                project’s reviewed product type for unresolved records. That fallback
+                is a broad categorization, not a verified species identification.
+            </p>
+            <p>
+                Seller names and URLs are not included in the visualization data.
+                Seller location, ratings, and sales are marketplace account attributes
+                and do not verify the identity or legality of an individual listing.
+                Repeated listing URLs remain separate collected records.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">Wildlife on Tokopedia · Exploratory analysis</div>
+    </footer>
+</body>
+
+</html>
