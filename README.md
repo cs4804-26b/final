@@ -8,6 +8,10 @@ http://127.0.0.1:5500/index.html
 Project Video Link
 ---
 
+Process Book Link
+---
+file:///C:/Users/mikay/Downloads/College%20Majors%20and%20Potential%20Earnings.pdf 
+
 Overview
 ---
 For this final assignment, our team decided to focus on a data set that researched the median earnings across categories of college majors and then specific majors themselves. We decided to further explore what we could build using D3 and what the most effective way of presenting this data was. We had originally planned on creating multiple different bar charts with a dropdown menu that allowed the user to switch between different categories but after speaking with Professor Lane, he encouraged us to use our skills to create a more complex visualization. That is how we ended up combining all categories into one dot plot with each horizontal line and dot color representing a different category. When you hover over the dot you can see what major it represents and what the median income for that major is. 
