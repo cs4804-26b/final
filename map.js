@@ -105,7 +105,7 @@ class Movie {
   }
 
   addData(object) {
-    this.actors.push({ name: object.actor_name, id: object.actor_name })
+    this.actors.push({ name: object.actor_name, id: +object.actor_id })
   }
 }
 
