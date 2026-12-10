@@ -50,7 +50,7 @@ body {
     display: flex;
     flex-direction: column;
     min-width: 0; */
-    
+
     background-color: #f1f6f7;
     padding: 1.5rem;
 }
@@ -69,4 +69,9 @@ body {
 
 fieldset {
     background-color: #fff;
+}
+
+/* info page */
+#info {
+    margin: 2rem;
 }
