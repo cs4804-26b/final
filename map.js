@@ -333,6 +333,8 @@ const mapMouseUp = event => {
 
 /** @param event {MouseEvent} */
 const mapMouseMove = event => {
+  const hovering = nodes.some(n => dist2(n.cx, n.cy, event.clientX, event.clientY) < n.cr ** 2);
+  canvas.style.cursor = hovering ? "pointer" : "default";
   if (event.buttons & 1) {
     position[0] -= event.movementX / scale;
     position[1] -= event.movementY / scale;
