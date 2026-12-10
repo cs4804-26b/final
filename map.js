@@ -282,7 +282,7 @@ const drawCollections = _ => {
   }
 
   const alpha = scale < .5 ? scale * 4 - 1 : 1;
-  context.font = `${scale * 20}px sans`;
+  context.font = `${scale * 20}px "Hanken Grotesk", sans-serif`;
   context.lineWidth = scale * 3;
   context.strokeStyle = d3.rgb(0, 0, 0, alpha).formatHex8();
   for (const collection of map.values()) {
