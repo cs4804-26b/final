@@ -16,6 +16,14 @@ const panels = {
   },
   age:   { title: "Age",   chart: "exampleBar", link: "Age", filterable: false, url: "data/overview.json", options: { x: "label", y: "value" } },
   trend: { title: "Trend", chart: "exampleBar", link: "Trend", filterable: false, url: "data/overview.json", options: { x: "label", y: "value", seed: 7 } },
+  q3: {
+    title: "Treatments in the past year for those with Drug and/or Alcohol Use Disorders", 
+    link: "Treatments for those with disorders", 
+    chart: "q3Bar", 
+    url: "data/q3.json", 
+    labels: "data/q3.json",
+    options: {order: ["a", "b", "c"]} 
+  },
 }
 const home = "overview"
 
