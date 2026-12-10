@@ -105,6 +105,7 @@ def main():
     url_votes = defaultdict(set)
     output = []
     species_reference = {}
+    species_sellers = defaultdict(set)
     for r in records:
         raw_vote = clean(r['Tertiary Vote']).title()
         label = raw_vote if raw_vote in ('Yes','Maybe','No') else 'Unknown'
@@ -153,6 +154,9 @@ def main():
         )
         live = clean(r['Live Animal (Y/N)']).upper()
         species = species_key(name)
+        seller_id = seller_key(r.get('Seller URL'))
+        if species and seller_id:
+            species_sellers[species].add(seller_id)
         if species and matches and name_key(name) not in species_reference:
             entries = []
             for match in matches:
@@ -196,7 +200,12 @@ def main():
             'unit':'listing record; duplicate URLs retained'}
     dest = Path(args.output)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps({'meta': meta, 'records': output, 'speciesReference': species_reference},
+    seller_summary = {
+        'total': len({seller_key(url) for url in seller_counts if seller_key(url)}),
+        'bySpecies': {name: len(sellers) for name, sellers in sorted(species_sellers.items())},
+    }
+    payload = json.dumps({'meta': meta, 'records': output, 'speciesReference': species_reference,
+                          'speciesSellers': seller_summary},
                          ensure_ascii=False, allow_nan=False, separators=(',', ':'))
     dest.write_text(payload, encoding='utf-8')
     dest.with_suffix('.js').write_text('window.WILDLIFE_DATA = ' + payload + ';\n', encoding='utf-8')
