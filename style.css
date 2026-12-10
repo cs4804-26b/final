@@ -670,3 +670,28 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* Center seller-page content in a dashboard-style column */
+.seller-page>.vote-key,
+.seller-page>.seller-stats,
+.seller-page>.analysis-controls,
+.seller-page>#analysis-count,
+.seller-page>.analysis-panel,
+.seller-page>.analysis-methods {
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 760px) {
+
+  .seller-page>.vote-key,
+  .seller-page>.seller-stats,
+  .seller-page>.analysis-controls,
+  .seller-page>#analysis-count,
+  .seller-page>.analysis-panel,
+  .seller-page>.analysis-methods {
+    width: calc(100% - 32px);
+  }
+}
