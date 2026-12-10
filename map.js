@@ -17,6 +17,10 @@ const onClicks = new Set();
 /** @type {number[]?} */
 let mouseDownPos = null;
 
+let time = 0; // ms timestamp, drives the glow pulse
+let hovered = null; // node under the cursor
+let animating = false; // prevents starting two loops
+
 const EDGES_FILE = "./edges-placeholder.csv" // Path to precomputed edges file
 const NODE_RADIUS = 20; //TO DO: have node radius correspond to movie popularity (setting a default radius for now) */
 const NO_COLLECTION_COLOR = "#e2b18b"; //color of nodes and links not part of a collection
@@ -80,6 +84,7 @@ class Movie {
   cy;
 
   constructor(object) {
+    this.hover = 0; // 0 = not hovered, 1 = fully hovered
     this.actors = [];
     this.actors.push({ name: object.actor_name, id: +object.actor_id });
     this.genres = object.genres.split("|");
@@ -207,12 +212,14 @@ const drawNode = node => {
   // if we're in the actors selection, draw a glow
   let inSelection = selActors === null && selGenres === null;
   if (selActors && node.actors.some(n => selActors.some(s => s.id === n.id))) {
+    const pulse = 0.5 + 0.5 * Math.sin(time / 300); // 0 to 1
+    const glowR = node.cr * (3 + pulse); // goes between 3x and 4x
     context.beginPath();
     context.moveTo(node.cx, node.cy);
-    context.arc(node.cx, node.cy, node.cr * 4, 0, Math.PI * 2, false);
-    const gradient = context.createRadialGradient(node.cx, node.cy, node.cr, node.cx, node.cy, node.cr * 4);
-    gradient.addColorStop(0, color.formatHex() + "40");
-    gradient.addColorStop(1, color.formatHex() + "00");
+    context.arc(node.cx, node.cy, glowR, 0, Math.PI * 2, false);
+    const gradient = context.createRadialGradient(node.cx, node.cy, node.cr, node.cx, node.cy, glowR);
+    gradient.addColorStop(0, withAlpha(color.formatHex(), 0.2 + 0.2 * pulse));
+    gradient.addColorStop(1, withAlpha(color.formatHex(), 0));
     context.fillStyle = gradient;
     context.fill();
     inSelection = true;
@@ -231,10 +238,10 @@ const drawNode = node => {
   // draw the inner collection-colored circle and whiteoutline for current node
   context.beginPath();
   context.moveTo(node.cx, node.cy);
-  context.arc(node.cx, node.cy, node.cr, 0, Math.PI * 2, false);
+  context.arc(node.cx, node.cy, node.cr * (1 + 0.3 * node.hover), 0, Math.PI * 2, false);
   if (node.id == currentNode) {
     context.strokeStyle = "white";
-    context.lineWidth = 15 * scale;
+    context.lineWidth = 10 * scale;
     context.lineJoin = "round";
     context.stroke();
   }
@@ -333,8 +340,12 @@ const mapMouseUp = event => {
 
 /** @param event {MouseEvent} */
 const mapMouseMove = event => {
-  const hovering = nodes.some(n => dist2(n.cx, n.cy, event.clientX, event.clientY) < n.cr ** 2);
-  canvas.style.cursor = hovering ? "pointer" : "default";
+  const over = nodes.find(n => dist2(n.cx, n.cy, event.clientX, event.clientY) < n.cr ** 2) ?? null;
+  if (over !== hovered) {
+    hovered = over;
+    canvas.style.cursor = over ? "pointer" : "default";
+    startAnimation();
+  }
   if (event.buttons & 1) {
     position[0] -= event.movementX / scale;
     position[1] -= event.movementY / scale;
@@ -366,6 +377,7 @@ export const select = item => {
     selGenres = item.genres;
     selCollection = item.collection ? item.collection.id : null;
     currentNode = item.id;
+    startAnimation();
   }
   draw();
 };
@@ -390,10 +402,31 @@ export const deselect = _ => {
  */
 export const onClick = listener => onClicks.add(listener);
 
+const animate = t => {
+  time = t;
+  let moving = false;
+  for (const n of nodes) {
+    const target = n === hovered ? 1 : 0;
+    n.hover += (target - n.hover) * 0.2;       // ease toward target
+    if (Math.abs(target - n.hover) < 0.01) n.hover = target;
+    else moving = true;
+  }
+  draw();
+  if (moving || selActors !== null) requestAnimationFrame(animate);
+  else animating = false;
+};
+
+const startAnimation = () => {
+  if (animating) return;
+  animating = true;
+  requestAnimationFrame(animate);
+};
+
 /** Sets up the map on the canvas with id="map". */
 export const init = async _ => { //async to wait for CSV to finish loading
   canvas = document.getElementById("map");
   context = canvas.getContext("2d");
+  canvas.addEventListener("mouseleave", _ => { hovered = null; startAnimation(); });
   if (context == null) {
     console.error("Failed to get canvas rendering context, cannot render map.");
     return;
