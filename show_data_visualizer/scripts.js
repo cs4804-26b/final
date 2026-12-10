@@ -125,8 +125,16 @@ function selectShow(index) {
 }
 
 function updateInformation(show) {
+    const showInfo = d3.select("#show-info");
+    showInfo.selectAll("img.show-poster")
+        .data(show.poster_url ? [show] : [])
+        .join("img")
+        .attr("class", "show-poster")
+        .attr("src", d => d.poster_url.replace("/w92/", "/w342/"))
+        .attr("alt", d => `${d.show || d.title} poster`)
+        .lower();
+
     const information = [
-        ["Title", show.show],
         ["Genre", show.genres],
         ["Number of Seasons", show.number_of_seasons],
         ["Age Rating", show.age_rating],
@@ -136,7 +144,7 @@ function updateInformation(show) {
         ["Cliffhanger", formatBoolean(show.hasCliffhanger)]
     ];
 
-    const rows = d3.select("#show-info").selectAll("p").data(information).join("p");
+    const rows = showInfo.selectAll("p").data(information).join("p");
 
     rows.selectAll("*").remove();
     rows.append("strong").text(d => d[0] + ": ");
