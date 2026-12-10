@@ -1,4 +1,24 @@
 function barChartStreamingServices(area) {
+    const comparison = area.append("div")
+        .style("display", "flex")
+        .style("gap", "16px")
+        .style("width", "100%");
+    const cutShortArea = comparison.append("div")
+        .style("flex", "1")
+        .style("min-width", "0");
+    const otherShowsArea = comparison.append("div")
+        .style("flex", "1")
+        .style("min-width", "0");
+
+    drawStreamingServicesChart(cutShortArea, "data/cutshort.csv", "CUT SHORT / DIRECT TO STREAMING");
+    barChartOtherStreamingServices(otherShowsArea);
+}
+
+function barChartOtherStreamingServices(area) {
+    drawStreamingServicesChart(area, "data/other_shows.csv", "OTHER SHOWS / DIRECT TO STREAMING");
+}
+
+function drawStreamingServicesChart(area, file, subtitle) {
     const width = 700;
     const height = 480;
     const margin = {top: 64, right: 20, bottom: 90, left: 70};
@@ -11,14 +31,23 @@ function barChartStreamingServices(area) {
         .attr("width", "100%")
         .style("font-family", "'Bebas Neue', sans-serif");
 
-    d3.csv("data/cutshort.csv").then(rows => {
-        const data = d3.rollups(
-                rows.filter(d => d.debut_network_or_platform),
+    d3.csv(file).then(rows => {
+        const serviceCounts = d3.rollups(
+                rows.filter(d => d.distribution_type &&
+                    d.distribution_type.trim() === "Direct to streaming" &&
+                    d.debut_network_or_platform),
                 v => v.length,
                 d => d.debut_network_or_platform.trim()
             )
-            .map(([service, count]) => ({service, count}))
-            .sort((a, b) => d3.descending(a.count, b.count));
+            .map(([service, count]) => ({service, count}));
+        const otherCount = d3.sum(
+            serviceCounts.filter(d => d.count <= 3 || d.service.toLowerCase() === "other"),
+            d => d.count
+        );
+        const data = [
+            ...serviceCounts.filter(d => d.count > 3 && d.service.toLowerCase() !== "other"),
+            ...(otherCount ? [{service: "Other", count: otherCount}] : [])
+        ].sort((a, b) => d3.descending(a.count, b.count));
 
         const x = d3.scaleBand()
             .domain(data.map(d => d.service))
@@ -42,7 +71,7 @@ function barChartStreamingServices(area) {
             .attr("fill", colors.accent)
             .style("font-size", "16px")
             .style("letter-spacing", "2px")
-            .text("CUT SHORT SHOWS");
+            .text(subtitle);
 
         const bars = svg.selectAll("rect.bar")
             .data(data)

@@ -42,6 +42,41 @@
         button:hover {background: #fff; color: #39334b;}
         button:disabled {opacity:0.3; cursor: default;}
 
+        #navigation {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        #navigation nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        #navigation button {
+            flex: 1;
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--text);
+            font-family: var(--font-heading);
+            font-size: 18px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        #navigation button:hover:not(:disabled) {
+            background: var(--accent);
+            color: var(--background);
+        }
+
+        #navigation button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
         #continue {
             margin: 10px auto 30px;
             display: flex;
@@ -78,22 +113,29 @@
             display: flex;
             align-items: stretch;
             width: 100%;
+            height: 100vh;
             min-height: 100vh;
+            overflow: hidden;
         }
 
         #chart-area {
             width: 80%;
+            height: 100%;
+            min-height: 0;
             padding: 30px;
+            overflow-y: auto;
         }
 
         #sidebar {
             width: 20%;
-            min-height: 100vh;
+            height: 100%;
+            min-height: 0;
             padding: 25px;
             background-color: var(--sidebar);
             border-left: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            overflow-y: auto;
         }
 
         #sidebar-title {
@@ -207,9 +249,8 @@
             <div id="sidebar-content"></div>
 
             <div id="navigation">
-                <nav>
+                <nav aria-label="Chart navigation">
                     <button id="prev">Back</button>
-                    <span id="step-label"></span>
                     <button id="next">Next</button>
                 </nav>
             </div>
@@ -262,7 +303,6 @@
             document.getElementById("sidebar-title").textContent = slides[i].title;
             const chartArea = d3.select("#chart-area");
             chartArea.selectAll("*").remove();
-            document.getElementById("step-label").textContent = slides[i].title;
             slides[i].draw(chartArea);
         }
 
