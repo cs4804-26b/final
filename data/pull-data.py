@@ -20,7 +20,7 @@ STREAMING_PLATFORMS = {
 # networks accessible via antenna
 BROADCAST_NETWORKS = {
     "nbc", "abc", "fox", "cbs", "the cw", "telemundo", "channel 4", "bbc one",
-    "citytv", "upn", "the wb"
+    "citytv", "upn", "the wb", "fox kids", "nine network"
 }
 
 def normalize_imdb_id(raw_id: str | None) -> str | None:
