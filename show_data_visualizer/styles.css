@@ -52,6 +52,8 @@ h1 {
 }
 
 #show-title {
+    margin-top: 0;
+    margin-bottom: 0;
     color: var(--accent);
     font-size: 26px;
     line-height: 1.3;
@@ -61,6 +63,15 @@ h1 {
     letter-spacing: 1.5px;
     line-height: 1.2;
     color: var(--accent);
+}
+
+.show-poster {
+    display: block;
+    width: 100%;
+    max-width: 120px;
+    max-height: 200px;
+    margin: 0 auto 20px;
+    object-fit: contain;
 }
 
 #show-info p {
@@ -149,8 +160,8 @@ h1 {
     align-items: center;
     gap: 10px;
     margin-top: auto;
-    padding-top: 20px;
-    margin-bottom: 40px;
+    padding-top: 0;
+    margin-bottom: 0;
 }
 
 #navigation button {
