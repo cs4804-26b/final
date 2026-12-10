@@ -758,7 +758,7 @@ footer {
 /* Seller page layout and centered summary */
 .seller-page {
   padding-top: 0;
-  padding-bottom: 76px;
+  padding-bottom: 0px;
 }
 
 .seller-page>.vote-key {
@@ -813,5 +813,41 @@ footer {
   .seller-page>.analysis-panel,
   .seller-page>.analysis-methods {
     width: calc(100% - 32px);
+  }
+}
+
+/* Seller Data story navigation and scroll animations */
+.seller-page>.seller-story-section {
+  scroll-margin-top: var(--story-header-height, 67px);
+}
+
+.seller-page>.seller-story-section>.story-next {
+  margin-top: 18px;
+}
+
+.seller-page.story-floating>.seller-story-section>.story-next {
+  display: none;
+}
+
+.seller-page.story-floating>.seller-story-section {
+  padding-bottom: 64px;
+}
+
+.seller-page.seller-story-ready>.seller-story-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.seller-page.seller-story-ready>.seller-story-section.story-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seller-page.seller-story-ready>.seller-story-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

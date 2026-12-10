@@ -804,6 +804,108 @@
         });
     }
 
+    function initSellerStory() {
+        const main = document.querySelector('.seller-page');
+        const header = document.querySelector('.top');
+        const nextButton = $('story-float-next');
+        const previousButton = $('story-float-prev');
+
+        if (!main || !header || !nextButton || !previousButton) return;
+
+        const sections = [...main.querySelectorAll(':scope > section.seller-story-section')];
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function setHeaderHeight() {
+            main.style.setProperty(
+                '--story-header-height',
+                `${header.getBoundingClientRect().height}px`
+            );
+        }
+
+        setHeaderHeight();
+        window.addEventListener('resize', setHeaderHeight);
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(setHeaderHeight).observe(header);
+        }
+
+        main.classList.add('story-floating', 'seller-story-ready');
+
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('story-visible');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { threshold: 0.08 });
+
+            sections.forEach(section => revealObserver.observe(section));
+        } else {
+            sections.forEach(section => section.classList.add('story-visible'));
+        }
+
+        document.querySelectorAll('.seller-stats [data-count]').forEach(counter => {
+            const total = Number(counter.dataset.count);
+            if (!total || reduceMotion || !('IntersectionObserver' in window)) return;
+
+            counter.textContent = '0';
+            const observer = new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting) return;
+                observer.disconnect();
+
+                const start = performance.now();
+                function frame(now) {
+                    const progress = Math.min(1, (now - start) / 900);
+                    counter.textContent = fmt(Math.round(total * progress * (2 - progress)));
+                    if (progress < 1) requestAnimationFrame(frame);
+                }
+
+                requestAnimationFrame(frame);
+            }, { threshold: 0.35 });
+
+            observer.observe(counter);
+        });
+
+        let scheduled = false;
+
+        function updateNavigation() {
+            scheduled = false;
+            const threshold = header.getBoundingClientRect().bottom + 12;
+            let currentIndex = 0;
+
+            sections.forEach((section, index) => {
+                if (section.getBoundingClientRect().top <= threshold) currentIndex = index;
+            });
+
+            const previous = sections[currentIndex - 1];
+            const following = sections[currentIndex + 1];
+
+            previousButton.hidden = !previous;
+            if (previous) previousButton.href = `#${previous.id}`;
+
+            nextButton.hidden = !following;
+            if (following) {
+                nextButton.href = `#${following.id}`;
+                const heading = following.querySelector('h1, h2');
+                nextButton.setAttribute(
+                    'aria-label',
+                    `Go to ${heading ? heading.textContent : 'next section'}`
+                );
+            }
+        }
+
+        function scheduleNavigation() {
+            if (scheduled) return;
+            scheduled = true;
+            requestAnimationFrame(updateNavigation);
+        }
+
+        window.addEventListener('scroll', scheduleNavigation, { passive: true });
+        window.addEventListener('resize', scheduleNavigation);
+        updateNavigation();
+    }
+
+
     function applyFilters() {
         const group = $('filter-group').value;
         const live = $('filter-live').value;
@@ -856,4 +958,5 @@
             }
         });
     applyFilters();
+    initSellerStory();
 })();
