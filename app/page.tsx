@@ -47,6 +47,12 @@ function Dashboard() {
     setDay(0)
   }
 
+  // move the slider one day, clamped to the date range
+  const stepDay = (delta: number) => {
+    if (!range) return
+    setDay((d) => Math.min(range.numDays - 1, Math.max(0, d + delta)))
+  }
+
   return (
       <>
       <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden">
@@ -127,9 +133,15 @@ function Dashboard() {
             <div className={"mb-2 text-center text-sm font-medium text-gray-600"}>
               {range ? format(new Date(range.startDate + day * DAY)) : "Loading tweets"}
             </div>
-            <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
-              -
-            </div>
+            <button
+                type="button"
+                aria-label="Previous day"
+                disabled={!range || day <= 0}
+                onClick={() => stepDay(-1)}
+                className="mx-2 flex size-9 shrink-0 items-center justify-center rounded-md text-3xl leading-none text-gray-600 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              <span className="-mt-1">-</span>
+            </button>
             
             <Slider
                 disabled={!range}
@@ -140,9 +152,15 @@ function Dashboard() {
                 onValueChange={(v) => setDay(Array.isArray(v) ? v[0] : v)}
                 className="mx-auto w-full max-w-2xl bg-gray-600 rounded-md"
             />
-            <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
-              +
-            </div>
+            <button
+                type="button"
+                aria-label="Next day"
+                disabled={!range || day >= range.numDays - 1}
+                onClick={() => stepDay(1)}
+                className="mx-2 flex size-9 shrink-0 items-center justify-center rounded-md text-3xl leading-none text-gray-600 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              <span className="-mt-1">+</span>
+            </button>
           </div>
         </main>
 
