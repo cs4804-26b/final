@@ -48,8 +48,8 @@ def calculate_connection_score(movie1, movie2):
     collection_similarity = float(bool(collection1) and collection1 == collection2)
 
     return (
-        _jaccard_similarity(actors1, actors2)
-        + _jaccard_similarity(genres1, genres2) / 50
+        _jaccard_similarity(actors1, actors2) * .4
+        + max(4 * _jaccard_similarity(genres1, genres2) - 3, 0) * .1
         + collection_similarity
     ) / 3
 
@@ -69,7 +69,8 @@ def precompute_connection_scores(movies):
         for j, movie2 in enumerate(movies):
             if i < j:
                 score = calculate_connection_score(movie1, movie2)
-                connection_scores[(movie1['id'], movie2['id'])] = score
+                if score > 0:
+                    connection_scores[(movie1['id'], movie2['id'])] = score
     return connection_scores
 
 # test the functions with the dataset
