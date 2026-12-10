@@ -153,42 +153,6 @@
     align-self: flex-start;
 }
 
-.see-all-graphs {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--accent);
-    color: var(--background);
-    border: 1px solid var(--accent);
-    border-radius: 5px;
-    font-family: var(--font-heading);
-    font-size: 22px;
-    letter-spacing: 1.5px;
-    padding: 12px 22px;
-    margin-top: 5px;
-    white-space: nowrap;
-    text-decoration: none;
-    flex-shrink: 0;
-    align-self: flex-start;
-    transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
-}
-
-.see-all-graphs:hover {
-    background-color: transparent;
-    color: var(--accent);
-    box-shadow: 0 0 15px rgba(229, 181, 103, 0.2);
-    transform: translateY(-2px);
-}
-
-.see-all-graphs:active {
-    transform: translateY(0);
-}
-
-.see-all-graphs:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
-
 #compare-toggle:hover {
     background-color: transparent;
     color: var(--accent);
