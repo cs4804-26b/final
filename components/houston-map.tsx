@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet"
 import L from "leaflet"
 import type { Feature, FeatureCollection } from "geojson"
 import "leaflet/dist/leaflet.css"
 import PlotTweets, { type Point } from "@/components/tweet-coordinates"
+import HospitalsLayer from "@/components/hospitals-layer"
 
 const DATA_URL = "/data/houston_data.geojson"
 
@@ -85,6 +86,10 @@ export default function HoustonMap({
 }) {
   const [data, setData] = useState<FeatureCollection | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [showHospitals, setShowHospitals] = useState(true)
+  const [showAreas, setShowAreas] = useState(true)
+  const [hospitalCount, setHospitalCount] = useState<number | null>(null)
+  const handleHospitalCount = useCallback((n: number) => setHospitalCount(n), [])
 
   useEffect(() => {
     let cancelled = false
@@ -105,6 +110,7 @@ export default function HoustonMap({
   }, [])
 
   return (
+    <div className="relative h-full w-full">
     <MapContainer
       center={[29.76, -95.37]}
       zoom={10}
@@ -117,16 +123,50 @@ export default function HoustonMap({
       <AutoResize />
       {data && (
         <>
-          <GeoJSON data={data} style={style} onEachFeature={onEachFeature} />
+          {showAreas && (
+            <GeoJSON data={data} style={style} onEachFeature={onEachFeature} />
+          )}
           <FitBounds data={data} />
         </>
       )}
       <PlotTweets onSelect={onSelect} day={day} start={start} onExtent={onExtent} />
+      <HospitalsLayer visible={showHospitals} onCount={handleHospitalCount} />
       {error && (
         <div className="absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">
           Failed to load map data: {error}
         </div>
       )}
     </MapContainer>
+
+    {/* Outside MapContainer so clicks don't pan or zoom the map. */}
+    <div className="absolute top-3 left-14 z-[1000] flex gap-2">
+    <button
+      type="button"
+      aria-pressed={showAreas}
+      onClick={() => setShowAreas((v) => !v)}
+      className="flex items-center gap-2 rounded-md bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-200"
+    >
+      <span
+        aria-hidden="true"
+        className={`inline-block size-3 rounded-sm border border-white ${showAreas ? "bg-indigo-500" : "bg-gray-400"}`}
+      />
+      {showAreas ? "Hide" : "Show"} service areas
+    </button>
+    <button
+      type="button"
+      aria-pressed={showHospitals}
+      onClick={() => setShowHospitals((v) => !v)}
+      className="flex items-center gap-2 rounded-md bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-200"
+    >
+      <span
+        aria-hidden="true"
+        className={`inline-block size-3 rounded-full border border-white ${showHospitals ? "bg-red-600" : "bg-gray-400"}`}
+      />
+      {showHospitals ? "Hide" : "Show"} hospitals
+      {hospitalCount !== null && ` (${hospitalCount})`}
+    </button>
+
+    </div>
+    </div>
   )
 }
