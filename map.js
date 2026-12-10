@@ -110,7 +110,6 @@ class Link {
   }
 }
 
-// Info about nodes and links
 /** @type {Movie[]} */
 const nodes = [];
 /** @type {Link[]} */
@@ -198,7 +197,6 @@ const drawNode = node => {
   context.arc(node.cx, node.cy, node.cr, 0, Math.PI * 2, false);
   context.fillStyle = colorOf(node.collection);
   context.fill();
-  context.fillStyle = "#000000";
 };
 
 /**
@@ -219,6 +217,41 @@ const drawLink = link => {
   context.stroke();
 };
 
+const drawCollections = _ => {
+  const map = new Map();
+  for (const node of nodes) {
+    if (node.collection) {
+      if (!map.has(node.collection.id)) {
+        map.set(node.collection.id, {
+          x: node.cx,
+          y: node.cy,
+          count: 1,
+          id: node.collection.id,
+          name: node.collection.name,
+        });
+      } else {
+        const collection = map.get(node.collection.id);
+        collection.x = collection.x * (collection.count / (collection.count + 1)) + node.cx / (collection.count + 1);
+        collection.y = collection.y * (collection.count / (collection.count + 1)) + node.cy / (collection.count + 1);
+        collection.count += 1;
+      }
+    }
+  }
+
+  const alpha = scale < .5 ? scale * 4 - 1 : 1;
+  context.font = `${scale * 20}px sans`;
+  context.lineWidth = scale * 3;
+  context.strokeStyle = d3.rgb(0, 0, 0, alpha).formatHex8();
+  for (const collection of map.values()) {
+    const metrics = context.measureText(collection.name);
+    const fill = d3.rgb(colorOf(collection))
+    fill.opacity = alpha;
+    context.fillStyle = fill.formatHex8();
+    context.strokeText(collection.name, collection.x - metrics.width / 2, collection.y);
+    context.fillText(collection.name, collection.x - metrics.width / 2, collection.y);
+  }
+};
+
 /** Draws the nodes and links in the graph on the map canvas. */
 const draw = _ => {
   context.clearRect(0, 0, canvas.width, canvas.height);
@@ -226,6 +259,7 @@ const draw = _ => {
     drawLink(link);
   for (const node of nodes)
     drawNode(node);
+  drawCollections();
 };
 
 /** Corrects the canvas rendering size to the actual visual size. */
@@ -264,8 +298,8 @@ const mapMouseMove = event => {
 };
 
 /** @param event {WheelEvent} */
-// note: change this if toCanvas changes
 const mapWheel = event => {
+  // note: change this if toCanvas changes
   event.preventDefault(); // stop page scrolling
   const delta = -event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.002) * (event.ctrlKey ? 10 : 1);
   const newScale = Math.max(0.1, Math.min(10, scale * 2 ** delta));
@@ -301,7 +335,7 @@ export const init = async _ => { //async to wait for CSV to finish loading
     return;
   }
 
-  await loadMovies("https://raw.githubusercontent.com/simirian/film-data/refs/heads/main/tmdb_movies.csv");
+  await loadMovies("https://raw.githubusercontent.com/simirian/final/refs/heads/data/tmdb_mega.csv");
   await loadEdges(EDGES_FILE);
 
   /** Scale and weight calculations */
