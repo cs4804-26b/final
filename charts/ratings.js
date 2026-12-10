@@ -73,6 +73,7 @@ function ratingsChart(area) {
                 show: row.show || row.title,
                 title: row.title,
                 platform: row.debut_network_or_platform,
+                poster: row.poster_url || "",
                 numSeasons: entries.length,
                 entries,
                 first,
@@ -223,9 +224,12 @@ function ratingsChart(area) {
                             const sidebarContent = document.getElementById("sidebar-content");
                             if (sidebarTitle) sidebarTitle.textContent = d.show;
                             if (sidebarContent) {
-                                sidebarContent.innerHTML = d.entries
+                                sidebarContent.innerHTML = `
+                                    ${d.poster ? `<img class="sidebar-poster" src="${d.poster.replace("/w92/", "/w500/")}" alt="${d.show} poster">` : ""}
+                                    ${d.entries
                                     .map(e => `<p style="margin:4px 0;color:#fff;">Season ${e.season}: <strong>${e.rating.toFixed(2)}</strong></p>`)
-                                    .join("");
+                                    .join("")}
+                                `;
                             }
                         }).on("mouseleave", function () {
                             d3.select(this).select("line")

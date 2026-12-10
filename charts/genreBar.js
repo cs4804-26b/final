@@ -1,6 +1,6 @@
 function barChartGenres(area) {
     const width = 700;
-    const height = 480;
+    const height = 580;
     const margin = {top: 64, right: 20, bottom: 90, left: 70};
     const minShows = 1;
     const colors = {

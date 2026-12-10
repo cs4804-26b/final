@@ -183,6 +183,16 @@
             color: var(--accent);
         }
 
+        .sidebar-poster {
+            display: block;
+            width: 100%;
+            max-width: 160px;
+            max-height: 240px;
+            margin: 0 auto 10px;
+            border-radius: 4px;
+            object-fit: contain;
+        }
+
 
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -334,6 +344,7 @@
             nextButton.disabled = false;
             nextButton.textContent = i === slides.length - 1 ? "Finish" : "Next";
             document.getElementById("sidebar-title").textContent = slides[i].title;
+            d3.select("#sidebar-content").selectAll("*").remove();
             const chartArea = d3.select("#chart-area");
             chartArea.selectAll("*").remove();
             const chartContent = chartArea.append("div").attr("class", "slide-content");
