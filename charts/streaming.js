@@ -1,8 +1,10 @@
-width = 900;
-height = 500;
-
 function barChartStreamingServices(area) {
-    const margin = {top: 30, right: 20, bottom: 80, left: 60};
+    const width = 700;
+    const height = 480;
+    const margin = {top: 64, right: 20, bottom: 90, left: 70};
+    const colors = {
+        accent: "#e5b567", text: "#f2edf7", muted: "#ada5bf", border: "#262037"
+    };
 
     const svg = area.append("svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
@@ -27,41 +29,88 @@ function barChartStreamingServices(area) {
             .domain([0, d3.max(data, d=> d.count)]).nice()
             .range([height - margin.bottom, margin.top]);
 
-        svg.selectAll("rect")
+        svg.append("text")
+            .attr("x", margin.left)
+            .attr("y", 24)
+            .attr("fill", colors.text)
+            .style("font-size", "22px")
+            .style("letter-spacing", "1px")
+            .text("CANCELLATIONS BY STREAMING SERVICE");
+        svg.append("text")
+            .attr("x", margin.left)
+            .attr("y", 46)
+            .attr("fill", colors.accent)
+            .style("font-size", "16px")
+            .style("letter-spacing", "2px")
+            .text("CUT SHORT SHOWS");
+
+        const bars = svg.selectAll("rect.bar")
             .data(data)
             .join("rect")
+            .attr("class", "bar")
             .attr("x", d => x(d.service))
             .attr("width", x.bandwidth())
             .attr("y", y(0))
             .attr("height", 0)
-            .attr("fill", "#000")
-            .transition().duration(800)
+            .attr("rx", 3)
+            .attr("fill", colors.accent)
+            .style("cursor", "pointer");
+
+        bars.append("title").text(d => `${d.service}: ${d.count} shows`);
+
+        bars.transition().duration(800)
             .attr("y", d => y(d.count))
             .attr("height", d => y(0) - y(d.count));
 
-        // number on top of each bar
         svg.selectAll(".value")
             .data(data)
             .join("text")
             .attr("class", "value")
             .attr("x", d => x(d.service) + x.bandwidth() / 2)
-            .attr("y", d => y(d.count) - 6)
+            .attr("y", d => y(d.count) - 8)
             .attr("text-anchor", "middle")
-            .attr("fill", "#fff")
-            .text(d => d.count);
+            .attr("fill", colors.text)
+            .style("font-size", "16px")
+            .attr("opacity", 0)
+            .text(d => d.count)
+            .transition().duration(500)
+            .attr("opacity", 1);
 
-        // x axis, labels tilted so they don't overlap
+        bars.on("mouseover", (event, d) => {
+                svg.selectAll("rect.bar").attr("opacity", b => b.service === d.service ? 1 : 0.3);
+                svg.selectAll(".value").attr("opacity", b => b.service === d.service ? 1 : 0.3);
+            })
+            .on("mouseout", () => {
+                svg.selectAll("rect.bar").attr("opacity", 1);
+                svg.selectAll(".value").attr("opacity", 1);
+            });
+
         svg.append("g")
             .attr("transform", `translate(0, ${height - margin.bottom})`)
-            .call(d3.axisBottom(x))
+            .call(d3.axisBottom(x).tickSize(0).tickPadding(10))
+            .call(g => g.select(".domain").attr("stroke", colors.border))
             .selectAll("text")
             .attr("transform", "rotate(-35)")
             .attr("text-anchor", "end")
-            .style("font-size", "14px");
+            .attr("fill", colors.muted)
+            .style("font-size", "15px");
 
-        // y axis
         svg.append("g")
             .attr("transform", `translate(${margin.left}, 0)`)
-            .call(d3.axisLeft(y).ticks(6));
+            .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(10))
+            .call(g => g.select(".domain").remove())
+            .selectAll("text")
+            .attr("fill", colors.muted)
+            .style("font-size", "14px");
+
+        svg.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -(height - margin.bottom + margin.top) / 2)
+            .attr("y", 16)
+            .attr("text-anchor", "middle")
+            .attr("fill", colors.muted)
+            .style("font-size", "14px")
+            .style("letter-spacing", "1px")
+            .text("SHOWS");
     });
 }
