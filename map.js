@@ -95,6 +95,8 @@ class Movie {
     this.collection = object.collection_id
       ? this.collection = { id: +object.collection_id, name: object.collection_name }
       : null;
+    if (this.collection && this.collection.name.endsWith(" Collection"))
+      this.collection.name = this.collection.name.substr(0, this.collection.name.length - " Collection".length)
     this.r = 5 + 2 * Math.sqrt(this.popularity);
   }
 
