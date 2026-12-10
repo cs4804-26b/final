@@ -67,9 +67,12 @@ window.addEventListener("load", _ => {
   map.onClick(showPopup);
   map.init();
 
-  const closeButtons = document.querySelectorAll(".popup header button");
+  const closeButtons = document.querySelectorAll(".popup:not(#menu-popup) header button");
   for (const button of closeButtons) {
     button.addEventListener("click", hidePopup);
     button.addEventListener("click", map.deselect);
   }
+  const menuPopup = document.getElementById("menu-popup");
+  document.getElementById("menu-button").addEventListener("click", _ => menuPopup.classList.remove("hidden"));
+  menuPopup.querySelector("header button").addEventListener("click", _ => menuPopup.classList.add("hidden"));
 });

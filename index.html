@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -17,11 +17,40 @@
 </head>
 <body>
   <canvas id="map"></canvas>
+  <button id="menu-button" class="icon-button" aria-label="Open menu">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <path stroke="currentColor" stroke-width="15" stroke-linecap="round" d="M 5 15 L 95 15 M 5 50 L 95 50 M 5 85 L 95 85"/>
+    </svg>
+  </button>
+  <div id="menu-popup" class="popup left hidden">
+    <section>
+      <header>
+        <h1>About</h1>
+        <button class="icon-button" aria-label="Close menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path stroke="currentColor" stroke-width="15" stroke-linecap="round" d="M 5 95 L 95 5 M 95 95 L 5 5"/>
+          </svg>
+        </button>
+      </header>
+      <article>
+        <h3>The top 100 movies each year between 2015 to 2026, mapped by what they share.</h3>
+        <h2>The Map</h2>
+          <p>Each node is a movie.
+            Movies are linked when they share actors or belong to the same collection. 
+            Shared genres add a small extra pull, but genre alone never links two movies. Thicker lines mean stronger connections.</p>
+            <p>Movies in the same collection share a color and cluster together. Movies without a collection have a separate default color. Larger circles are more popular movies.</p>
+        <h2>How to Use</h2>
+        <p>Drag to move around and scroll to zoom. Click on a movie to view its details.</p>
+        <h2>The Data</h2>
+        <p>Movie information comes from The Movie Database (TMDb). This project uses the TMDb API but is not endorsed or certified by TMDb.</p>
+      </article>
+    </section>
+  </div>
   <div id="movie-popup" class="popup hidden">
     <section>
       <header>
         <h1 id="title">The film title goes here</h1>
-        <button>
+        <button class="icon-button" aria-label="Close movie info">
           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100">
             <path stroke="currentColor" stroke-width="15" stroke-linecap="round" d="M 5 95 L 95 5 M 95 95 L 5 5"/>
           </svg>
