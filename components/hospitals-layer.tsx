@@ -3,47 +3,10 @@
 import { useEffect, useState } from "react"
 import { GeoJSON, Pane } from "react-leaflet"
 import L from "leaflet"
-import type { Feature, FeatureCollection, Point as GeoPoint } from "geojson"
+import type { Feature } from "geojson"
+import { loadHospitals, type HospitalCollection } from "@/lib/hospitals"
 
-const HOSPITALS_URL = "/data/Houston_Hospitals_Approved_Historical_Closures_20261105.geojson"
-
-export type HospitalCollection = FeatureCollection<GeoPoint>
-
-// A hospital counts as open only when YEAR_CLOSED is empty.
-// Any value (a year, `true`, a string) means it closed, so it is dropped.
-export function isOpenHospital(feature: Feature): boolean {
-    const closed = feature.properties?.YEAR_CLOSED
-    return closed === null || closed === undefined || closed === ""
-}
-
-function filterOpen(data: FeatureCollection): HospitalCollection {
-    return {
-        ...data,
-        features: data.features.filter(
-            (f): f is Feature<GeoPoint> =>
-                f.geometry?.type === "Point" && isOpenHospital(f)
-        ),
-    }
-}
-
-// Load the file once and share it between components.
-let hospitalsPromise: Promise<HospitalCollection> | null = null
-
-export function loadHospitals() {
-    if (!hospitalsPromise) {
-        hospitalsPromise = fetch(HOSPITALS_URL)
-            .then((res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`)
-                return res.json() as Promise<FeatureCollection>
-            })
-            .then(filterOpen)
-            .catch((err) => {
-                hospitalsPromise = null
-                throw err
-            })
-    }
-    return hospitalsPromise
-}
+export { loadHospitals, isOpenHospital, type HospitalCollection } from "@/lib/hospitals"
 
 function pointToLayer(_: Feature, latlng: L.LatLng) {
     return L.circleMarker(latlng, {

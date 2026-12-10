@@ -6,6 +6,7 @@ import L from "leaflet"
 import * as d3 from "d3"
 import { DAY } from "@/lib/days"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
+import { DISTANCE_RINGS, EARTH_RADIUS_MI } from "@/lib/hospitals"
 
 const TWEETS_URL = "/data/disasterloc_tweet_content_fixed.jsonl"
 
@@ -148,6 +149,30 @@ const RADIUS = 6
 const OUTLINE = { color: "#111827", weight: 1.5 } // dark outline instead of white
 const SELECTED_OUTLINE = { color: "#111827", weight: 3 }
 
+const milesToDegrees = (mi: number) => (mi / EARTH_RADIUS_MI) * (180 / Math.PI)
+
+// d3 builds each ring as a GeoJSON polygon; Leaflet handles projection and zoom.
+function ringLayer(p: Point): L.LayerGroup {
+    const group = L.layerGroup()
+    for (const r of DISTANCE_RINGS) {
+        const circle = d3.geoCircle()
+            .center([p.long, p.lat])
+            .radius(milesToDegrees(r.miles))
+            .precision(2)()
+        L.geoJSON(circle, {
+            pane: "tweet-rings",
+            interactive: false,
+            style: {
+                color: r.color,
+                weight: 1.5,
+                fillColor: r.color,
+                fillOpacity: 0.08,
+            },
+        }).addTo(group)
+    }
+    return group
+}
+
 // Short one-line preview for the hover tooltip.
 function shorten(text: string): string {
     const oneLine = text.replace(/\s+/g, " ").trim()
@@ -178,6 +203,7 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
     const map = useMap()
     const groupRef = useRef<L.LayerGroup | null>(null)
     const selectedRef = useRef<L.CircleMarker | null>(null)
+    const ringsRef = useRef<L.LayerGroup | null>(null)
     const [points, setPoints] = useState<Point[]>([])
 
     const onSelectRef = useRef(onSelect)
@@ -199,6 +225,11 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
     useEffect(() => {
         const pane = map.getPane("tweets") ?? map.createPane("tweets")
         pane.style.zIndex = "450"
+
+        // rings sit just under the tweet dots and never take clicks
+        const ringPane = map.getPane("tweet-rings") ?? map.createPane("tweet-rings")
+        ringPane.style.zIndex = "440"
+        ringPane.style.pointerEvents = "none"
 
         const group = L.layerGroup().addTo(map)
         groupRef.current = group
@@ -236,6 +267,8 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
             cancelled = true
             map.off("zoomend viewreset", update)
             map.off("movestart zoomstart", clearHover)
+            ringsRef.current?.remove()
+            ringsRef.current = null
             group.remove()
             groupRef.current = null
         }
@@ -258,6 +291,8 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
 
         group.clearLayers()
         selectedRef.current = null
+        ringsRef.current?.remove()
+        ringsRef.current = null
         onHoverRef.current?.(null)
 
         for (const p of dayPoints) {
@@ -284,6 +319,12 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
                     marker.setStyle(SELECTED_OUTLINE)
                     marker.bringToFront()
                     selectedRef.current = marker
+
+                    // replace the previous tweet's rings; centre on the real
+                    // location, not the spiral-offset dot
+                    ringsRef.current?.remove()
+                    ringsRef.current = ringLayer(p).addTo(map)
+
                     onSelectRef.current?.(p)
                 })
                 .addTo(group)
