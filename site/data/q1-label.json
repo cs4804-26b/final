@@ -1,0 +1,544 @@
+{
+  "CATAGE": {
+    "title": "RC-AGE CATEGORY",
+    "variable": "CATAGE",
+    "categories": [
+      {
+        "code": 1,
+        "label": "12-17 Years Old"
+      },
+      {
+        "code": 2,
+        "label": "18-25 Years Old"
+      },
+      {
+        "code": 3,
+        "label": "26-34 Years Old"
+      },
+      {
+        "code": 4,
+        "label": "35 or Older"
+      }
+    ]
+  },
+  "AGE3": {
+    "title": "RECODE - FINAL EDITED AGE",
+    "variable": "AGE3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Respondent is 12 or 13 years old"
+      },
+      {
+        "code": 2,
+        "label": "Respondent is 14 or 15 years old"
+      },
+      {
+        "code": 3,
+        "label": "Respondent is 16 or 17 years old"
+      },
+      {
+        "code": 4,
+        "label": "Respondent is between 18 and 20 years old"
+      },
+      {
+        "code": 5,
+        "label": "Respondent is between 21 and 23 years old"
+      },
+      {
+        "code": 6,
+        "label": "Respondent is 24 or 25 years old"
+      },
+      {
+        "code": 7,
+        "label": "Respondent is between 26 and 29 years old"
+      },
+      {
+        "code": 8,
+        "label": "Respondent is between 30 and 34 years old"
+      },
+      {
+        "code": 9,
+        "label": "Respondent is between 35 and 49 years old"
+      },
+      {
+        "code": 10,
+        "label": "Respondent is between 50 and 64 years old"
+      },
+      {
+        "code": 11,
+        "label": "Respondent is 65 years old or older"
+      }
+    ]
+  },
+  "AMIPY": {
+    "title": "RC-IMP AMI IND (1/0) BASED ON PREDICTED SMI PROB PY",
+    "variable": "AMIPY",
+    "categories": [
+      {
+        "code": null,
+        "label": "Aged 12-17 (AGE3<4)"
+      },
+      {
+        "code": 0,
+        "label": "No Past Yr Any Mental Illness (See comment above)"
+      },
+      {
+        "code": 1,
+        "label": "Past Year Any Mental Illness (See comment above)"
+      }
+    ]
+  },
+  "SMIPY": {
+    "title": "RC-IMP SMI IND (1/0) BASED ON PREDICTED SMI PROB PY",
+    "variable": "SMIPY",
+    "categories": [
+      {
+        "code": null,
+        "label": "Aged 12-17 (AGE3<4)"
+      },
+      {
+        "code": 0,
+        "label": "No Past Year SMI (See comment above)"
+      },
+      {
+        "code": 1,
+        "label": "Past Year SMI (See comment above)"
+      }
+    ]
+  },
+  "LMMIPY": {
+    "title": "RC-IMP LMMI IND (1/0) BASED ON PREDICTED SMI PROB PY",
+    "variable": "LMMIPY",
+    "categories": [
+      {
+        "code": null,
+        "label": "Aged 12-17 (AGE3<4)"
+      },
+      {
+        "code": 0,
+        "label": "No Past Year LMMI (Otherwise)"
+      },
+      {
+        "code": 1,
+        "label": "Past Year LMMI (LMIPY=1 or MMIPY=1)"
+      }
+    ]
+  },
+  "AMDEYR": {
+    "title": "ADULT: PAST YEAR MAJOR DEPRESSIVE EPISODE (MDE)",
+    "variable": "AMDEYR",
+    "categories": [
+      {
+        "code": null,
+        "label": "Aged 12-17/Unknown (Otherwise)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (AMDELT=1 & ADPB2WK=1)"
+      },
+      {
+        "code": 2,
+        "label": "No (AMDELT=2 or [AMDELT=1 & ADPB2WK=2])"
+      }
+    ]
+  },
+  "ALCYR": {
+    "title": "RC-ALCOHOL - PAST YEAR USE",
+    "variable": "ALCYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRALCRC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRALCRC = 1,2)"
+      }
+    ]
+  },
+  "MRJYR": {
+    "title": "RC-MARIJUANA - PAST YEAR USE",
+    "variable": "MRJYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRMJRC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRMJRC = 1,2)"
+      }
+    ]
+  },
+  "ILLYR": {
+    "title": "RC-ANY ILLICIT DRUG - PAST YEAR USE",
+    "variable": "ILLYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in past year (All source variables = 0)"
+      },
+      {
+        "code": 1,
+        "label": "Used in past year (Any source variable = 1)"
+      }
+    ]
+  },
+  "TOBYR": {
+    "title": "RC-ANY TOBACCO - PAST YEAR USE",
+    "variable": "TOBYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (All source variables = 0)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (Any source variable = 1)"
+      }
+    ]
+  },
+  "NICVAPYR": {
+    "title": "RC-NICOTINE VAPING - PAST YEAR USE",
+    "variable": "NICVAPYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRNICVAPREC = 3,4,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRNICVAPREC = 1,2)"
+      }
+    ]
+  },
+  "TOBVNICYR": {
+    "title": "RC-ANY TOBACCO PRODUCTS OR NICOTINE VAPING - PAST YEAR USE",
+    "variable": "TOBVNICYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (All source variables = 0)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (Any source variable = 1)"
+      }
+    ]
+  },
+  "CIGYR": {
+    "title": "RC-CIGARETTES - PAST YEAR USE",
+    "variable": "CIGYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRCIGRC = 3,4,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRCIGRC = 1,2)"
+      }
+    ]
+  },
+  "CGRYR": {
+    "title": "RC-CIGARS - PAST YEAR USE",
+    "variable": "CGRYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRCGRRC = 3,4,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRCGRRC = 1,2)"
+      }
+    ]
+  },
+  "SMKLSSYR": {
+    "title": "RC-SMOKELESS TOBACCO - PAST YEAR USE",
+    "variable": "SMKLSSYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRSMKLSSREC = 3,4,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRSMKLSSREC = 1,2)"
+      }
+    ]
+  },
+  "COCYR": {
+    "title": "RC-COCAINE - PAST YEAR USE",
+    "variable": "COCYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRCOCRC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRCOCRC = 1,2)"
+      }
+    ]
+  },
+  "CRKYR": {
+    "title": "RC-\"CRACK\" - PAST YEAR USE",
+    "variable": "CRKYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRCRKRC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRCRKRC = 1,2)"
+      }
+    ]
+  },
+  "HERYR": {
+    "title": "RC-HEROIN - PAST YEAR USE",
+    "variable": "HERYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRHERRC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRHERRC = 1,2)"
+      }
+    ]
+  },
+  "HALLUCYR": {
+    "title": "RC-HALLUCINOGENS - PAST YEAR USE",
+    "variable": "HALLUCYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRHALLUCREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRHALLUCREC = 1,2)"
+      }
+    ]
+  },
+  "PSILCYYR": {
+    "title": "RC-PSILOCYBIN - PAST YEAR USE",
+    "variable": "PSILCYYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRPSILCYREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRPSILCYREC = 1,2)"
+      }
+    ]
+  },
+  "INHALYR2": {
+    "title": "RC-INHALANTS - PAST YEAR USE",
+    "variable": "INHALYR2",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRINHALREC2 = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRINHALREC2 = 1,2)"
+      }
+    ]
+  },
+  "METHAMYR": {
+    "title": "RC-METHAMPHETAMINE - PAST YEAR USE",
+    "variable": "METHAMYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not use in the past year (IRMETHAMREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Used within the past year (IRMETHAMREC = 1,2)"
+      }
+    ]
+  },
+  "PSYCHYR": {
+    "title": "RC-ANY PSYCHOTHERAPEUTICS - PAST YEAR MISUSE",
+    "variable": "PSYCHYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not misuse within pst year (All source variables = 0)"
+      },
+      {
+        "code": 1,
+        "label": "Misused in past year (Any source variable = 1)"
+      }
+    ]
+  },
+  "PNRNMYR": {
+    "title": "RC-PAIN RELIEVERS - PAST YEAR MISUSE",
+    "variable": "PNRNMYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not misuse in the past year (IRPNRNMREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Misused within the past year (IRPNRNMREC = 1,2)"
+      }
+    ]
+  },
+  "TRQNMYR": {
+    "title": "RC-TRANQUILIZERS - PAST YEAR MISUSE",
+    "variable": "TRQNMYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not misuse in the past year (IRTRQNMREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Misused within the past year (IRTRQNMREC = 1,2)"
+      }
+    ]
+  },
+  "STMNMYR": {
+    "title": "RC-STIMULANTS - PAST YEAR MISUSE",
+    "variable": "STMNMYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not misuse in the past year (IRSTMNMREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Misused within the past year (IRSTMNMREC = 1,2)"
+      }
+    ]
+  },
+  "SEDNMYR": {
+    "title": "RC-SEDATIVES - PAST YEAR MISUSE",
+    "variable": "SEDNMYR",
+    "categories": [
+      {
+        "code": 0,
+        "label": "Did not misuse in the past year (IRSEDNMREC = 3,9)"
+      },
+      {
+        "code": 1,
+        "label": "Misused within the past year (IRSEDNMREC = 1,2)"
+      }
+    ]
+  },
+  "age": {
+    "title": "Age",
+    "variable": "CATAG6",
+    "categories": [
+      {
+        "code": 1,
+        "label": "12-17"
+      },
+      {
+        "code": 2,
+        "label": "18-25"
+      },
+      {
+        "code": 3,
+        "label": "26-34"
+      },
+      {
+        "code": 4,
+        "label": "35-49"
+      },
+      {
+        "code": 5,
+        "label": "50-64"
+      },
+      {
+        "code": 6,
+        "label": "65+"
+      }
+    ]
+  },
+  "education": {
+    "title": "Education (18+)",
+    "variable": "EDUHIGHCAT",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Less than HS"
+      },
+      {
+        "code": 2,
+        "label": "HS graduate"
+      },
+      {
+        "code": 3,
+        "label": "Some college / Assoc."
+      },
+      {
+        "code": 4,
+        "label": "College graduate"
+      },
+      {
+        "code": 5,
+        "label": "Age 12-17 (n/a)"
+      }
+    ]
+  },
+  "income": {
+    "title": "Total family income",
+    "variable": "INCOME",
+    "categories": [
+      {
+        "code": 1,
+        "label": "< $20k"
+      },
+      {
+        "code": 2,
+        "label": "$20k-$50k"
+      },
+      {
+        "code": 3,
+        "label": "$50k-$75k"
+      },
+      {
+        "code": 4,
+        "label": "$75k+"
+      }
+    ]
+  },
+  "employment": {
+    "title": "Employment (18+)",
+    "variable": "IRWRKSTAT18",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Full time"
+      },
+      {
+        "code": 2,
+        "label": "Part time"
+      },
+      {
+        "code": 3,
+        "label": "Unemployed"
+      },
+      {
+        "code": 4,
+        "label": "Other / not in labor force"
+      },
+      {
+        "code": 99,
+        "label": "Age 12-17 (n/a)"
+      }
+    ]
+  }
+}

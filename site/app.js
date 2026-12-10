@@ -6,18 +6,16 @@ m.route.prefix = "#"
 
 const panels = {
   overview: {
-    // The title follows the row order chosen in the sidebar
     title: "Respondent Overview",
-    link: "NSDUH 2024 Data Explorer",
+    link: "NSDUH Data Explorer",
     chart: "partition",
     url: "data/demographics.json",
     labels: "data/labels.json",
-    transform: partitionTree,   // filters and nests the data before the chart gets it
-    sidebar: Filters,           // rendered in #sidebar
-    options: {},
+    transform: partitionTree,   // nests the (already filtered) data for the chart
+    options: { order: ["age", "education", "income", "employment"], sort: "label" },
   },
-  age:   { title: "Age",   chart: "exampleBar", link: "Age", url: "data/overview.json", options: { x: "label", y: "value" } },
-  trend: { title: "Trend", chart: "exampleBar", link: "Trend", url: "data/overview.json", options: { x: "label", y: "value", seed: 7 } },
+  age:   { title: "Age",   chart: "exampleBar", link: "Age", filterable: false, url: "data/overview.json", options: { x: "label", y: "value" } },
+  trend: { title: "Trend", chart: "exampleBar", link: "Trend", filterable: false, url: "data/overview.json", options: { x: "label", y: "value", seed: 7 } },
 }
 const home = "overview"
 
@@ -41,7 +39,12 @@ function Layout() {
             .filter(([key]) => key !== home)
             .map(([key, p]) => m(m.route.Link, linkAttrs[key], p.link))),
         m("div", { id: "primary"},
-          m("div", { id: "sidebar" }, panel.sidebar ? m(panel.sidebar, { panel }) : null),
+          m("div", { id: "sidebar" }, [
+            // The same filters for every chart; a panel opts out with filterable: false
+            panel.filterable !== false ? m(Filters, { source: panel }) : null,
+            // Optional controls that belong to one chart only
+            panel.sidebar ? m(panel.sidebar, { panel }) : null,
+          ]),
           m("div", { id: "main" }, m(Panel, { key: id, id, panel })),
         )])
     }

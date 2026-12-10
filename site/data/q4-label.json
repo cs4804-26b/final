@@ -1,0 +1,1256 @@
+{
+  "CATAGE": {
+    "title": "RC-AGE CATEGORY",
+    "variable": "CATAGE",
+    "categories": [
+      {
+        "code": 1,
+        "label": "12-17 Years Old"
+      },
+      {
+        "code": 2,
+        "label": "18-25 Years Old"
+      },
+      {
+        "code": 3,
+        "label": "26-34 Years Old"
+      },
+      {
+        "code": 4,
+        "label": "35 or Older"
+      }
+    ]
+  },
+  "AGE3": {
+    "title": "RECODE - FINAL EDITED AGE",
+    "variable": "AGE3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Respondent is 12 or 13 years old"
+      },
+      {
+        "code": 2,
+        "label": "Respondent is 14 or 15 years old"
+      },
+      {
+        "code": 3,
+        "label": "Respondent is 16 or 17 years old"
+      },
+      {
+        "code": 4,
+        "label": "Respondent is between 18 and 20 years old"
+      },
+      {
+        "code": 5,
+        "label": "Respondent is between 21 and 23 years old"
+      },
+      {
+        "code": 6,
+        "label": "Respondent is 24 or 25 years old"
+      },
+      {
+        "code": 7,
+        "label": "Respondent is between 26 and 29 years old"
+      },
+      {
+        "code": 8,
+        "label": "Respondent is between 30 and 34 years old"
+      },
+      {
+        "code": 9,
+        "label": "Respondent is between 35 and 49 years old"
+      },
+      {
+        "code": 10,
+        "label": "Respondent is between 50 and 64 years old"
+      },
+      {
+        "code": 11,
+        "label": "Respondent is 65 years old or older"
+      }
+    ]
+  },
+  "IRSEX": {
+    "title": "RESPONDENT SEX - IMPUTATION REVISED",
+    "variable": "IRSEX",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Male"
+      },
+      {
+        "code": 2,
+        "label": "Female"
+      }
+    ]
+  },
+  "NEWRACE2": {
+    "title": "RC-RACE/HISPANICITY RECODE (7 LEVELS)",
+    "variable": "NEWRACE2",
+    "categories": [
+      {
+        "code": 1,
+        "label": "NonHisp White"
+      },
+      {
+        "code": 2,
+        "label": "NonHisp Black/Afr Am"
+      },
+      {
+        "code": 3,
+        "label": "NonHisp Native Am/AK Native"
+      },
+      {
+        "code": 4,
+        "label": "NonHisp Native HI/Other Pac Isl"
+      },
+      {
+        "code": 5,
+        "label": "NonHisp Asian"
+      },
+      {
+        "code": 6,
+        "label": "NonHisp more than one race"
+      },
+      {
+        "code": 7,
+        "label": "Hispanic"
+      }
+    ]
+  },
+  "IRFAMIN3": {
+    "title": "RECODE - TOT FAM INCOME - IMPUTATION REVISED",
+    "variable": "IRFAMIN3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Less than $10,000 (Including Loss)"
+      },
+      {
+        "code": 2,
+        "label": "$10,000 - $19,999"
+      },
+      {
+        "code": 3,
+        "label": "$20,000 - $29,999"
+      },
+      {
+        "code": 4,
+        "label": "$30,000 - $39,999"
+      },
+      {
+        "code": 5,
+        "label": "$40,000 - $49,999"
+      },
+      {
+        "code": 6,
+        "label": "$50,000 - $74,999"
+      },
+      {
+        "code": 7,
+        "label": "$75,000 or more"
+      }
+    ]
+  },
+  "UD5ILALANY": {
+    "title": "RC-DRUG OR ALCOHOL USE DISORDER - PAST YEAR USERS",
+    "variable": "UD5ILALANY",
+    "categories": [
+      {
+        "code": 0,
+        "label": "No (all source variables = 0)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (any source variable = 1)"
+      }
+    ]
+  },
+  "SUTRTPY3": {
+    "title": "RC-RCVD SUBSTANCE USE TREATMENT - PAST YEAR",
+    "variable": "SUTRTPY3",
+    "categories": [
+      {
+        "code": 0,
+        "label": "No"
+      },
+      {
+        "code": 1,
+        "label": "Yes"
+      }
+    ]
+  },
+  "SUTNEEDPY3": {
+    "title": "RC-CLASSIFIED AS NEEDING SUBSTANCE USE TREATMENT - PAST YEAR",
+    "variable": "SUTNEEDPY3",
+    "categories": [
+      {
+        "code": 0,
+        "label": "No (SUTRTPY3=0 and UD5ILALANY=0)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTRTPY3=1 or UD5ILALANY=1)"
+      }
+    ]
+  },
+  "SUTSKTHPY3": {
+    "title": "RC-SOUGHT OR THGHT SHLD GET SUB USE TRT, DIDNT RCV TRT - PY",
+    "variable": "SUTSKTHPY3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknown/received sub use treatment (Otherwise)"
+      },
+      {
+        "code": 1,
+        "label": "Sought or thght shld get trt, not recvd (See comment above)"
+      },
+      {
+        "code": 2,
+        "label": "Didnt seek or thnk shld get trt, not rcvd(See comment above)"
+      }
+    ]
+  },
+  "SUTUNCOST3": {
+    "title": "UNMET SUB TRMT NEED: TREATMENT COST TOO MUCH",
+    "variable": "SUTUNCOST3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNINSCV3": {
+    "title": "UNMET SUB TRMT NEED: NO HEALTH INSURANCE COVERAGE FOR TRMT",
+    "variable": "SUTUNINSCV3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNENFCV3": {
+    "title": "UNMET SUB TRMT NEED: HEALTH INSURANCE DID NOT COVER ENOUGH",
+    "variable": "SUTUNENFCV3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNWHER3": {
+    "title": "UNMET SUB TRMT NEED: DID NOT KNOW HOW/WHERE TO GET TREATMENT",
+    "variable": "SUTUNWHER3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNNOFND3": {
+    "title": "UNMET SUB TRMT NEED: COULD NOT FIND PREFERRED PROVIDER",
+    "variable": "SUTUNNOFND3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNNOOPN3": {
+    "title": "UNMET SUB TRMT NEED: NO OPENINGS WITH PREFERRED PROVIDER",
+    "variable": "SUTUNNOOPN3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNPROBS3": {
+    "title": "UNMET SUB TRMT NEED: PROB W/TRANS, CHILD CARE, APPT TIMES",
+    "variable": "SUTUNPROBS3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNTIME3": {
+    "title": "UNMET SUB TRMT NEED: NOT ENOUGH TIME FOR TREATMENT",
+    "variable": "SUTUNTIME3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNPRIV3": {
+    "title": "UNMET SUB TRMT NEED: WORRIED THAT INFO NOT KEPT PRIVATE",
+    "variable": "SUTUNPRIV3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNPTHNK3": {
+    "title": "UNMET SUB TRMT NEED: WORRIED WHAT PEOPLE WOULD THINK OR SAY",
+    "variable": "SUTUNPTHNK3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNCONSQ3": {
+    "title": "UNMET SUB TRMT NEED: WORRIED LOSS OF JOB, HOME, CHLDRN, ETC",
+    "variable": "SUTUNCONSQ3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNSTART3": {
+    "title": "UNMET SUB TRMT NEED: NOT READY TO START TREATMENT",
+    "variable": "SUTUNSTART3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNQUIT3": {
+    "title": "UNMET SUB TRMT NEED: NOT RDY TO STOP/CUT BCK ON ALC/DRUG USE",
+    "variable": "SUTUNQUIT3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNHNDL3": {
+    "title": "UNMET SUB TRMT NEED: THGHT COULD HANDLE ALC/DRUG USE ON OWN",
+    "variable": "SUTUNHNDL3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNFFLKE3": {
+    "title": "UNMET SUB TRMT NEED: FAMILY/FRIENDS/RELIG GROUP WOULDNT LIKE",
+    "variable": "SUTUNFFLKE3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNFORCE3": {
+    "title": "UNMET SUB TRMT NEED: WORRIED ABOUT BEING FORCED AGAINST WILL",
+    "variable": "SUTUNFORCE3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNNOHLP3": {
+    "title": "UNMET SUB TRMT NEED: DIDN'T THINK TREATMENT WOULD HELP",
+    "variable": "SUTUNNOHLP3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUTUNCARE3": {
+    "title": "UNMET SUB TRMT NEED: NO ONE WOULD CARE IF YOU GOT BETTER",
+    "variable": "SUTUNCARE3",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Yes"
+      },
+      {
+        "code": 2,
+        "label": "No"
+      },
+      {
+        "code": 91,
+        "label": "NEVER USED ALCOHOL OR DRUGS"
+      },
+      {
+        "code": 94,
+        "label": "DON'T KNOW"
+      },
+      {
+        "code": 97,
+        "label": "REFUSED"
+      },
+      {
+        "code": 98,
+        "label": "BLANK (NO ANSWER)"
+      },
+      {
+        "code": 99,
+        "label": "LEGITIMATE SKIP"
+      }
+    ]
+  },
+  "SUNTCOST3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: THOUGHT COST TOO MUCH",
+    "variable": "SUNTCOST3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNCOST3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNCOST3=1)"
+      }
+    ]
+  },
+  "SUNTINSCV3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NO HEALTH INSUR COVERAGE",
+    "variable": "SUNTINSCV3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNINSCV3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNINSCV3=1)"
+      }
+    ]
+  },
+  "SUNTENCV3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: HLTH INSUR DIDNT COVER ENOUGH",
+    "variable": "SUNTENCV3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNENFCV3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNENFCV3=1)"
+      }
+    ]
+  },
+  "SUNTWHER3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: DIDNT KNOW WHERE TO GET TRT",
+    "variable": "SUNTWHER3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNWHER3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNWHER3=1)"
+      }
+    ]
+  },
+  "SUNTNOFND3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: COULDNT FIND PREFERRED PROVIDR",
+    "variable": "SUNTNOFND3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNNOFND3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNNOFND3=1)"
+      }
+    ]
+  },
+  "SUNTNOOPN3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NO OPENING W/ PREFERRED PROVID",
+    "variable": "SUNTNOOPN3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNNOOPN3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNNOOPN3=1)"
+      }
+    ]
+  },
+  "SUNTPROBS3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: PROB W/TRAN, CHLDCARE, APPT TM",
+    "variable": "SUNTPROBS3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNPROBS3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNPROBS3=1)"
+      }
+    ]
+  },
+  "SUNTTIME3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NOT ENOUGH TIME FOR TRT",
+    "variable": "SUNTTIME3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNTIME3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNTIME3=1)"
+      }
+    ]
+  },
+  "SUNTPRIV3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: WORRIED INFO NOT KEPT PRIVATE",
+    "variable": "SUNTPRIV3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNPRIV3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNPRIV3=1)"
+      }
+    ]
+  },
+  "SUNTPTHNK3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: WORRIED WHAT PEOPLE THNK/SAY",
+    "variable": "SUNTPTHNK3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNPTHNK3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNPTHNK3=1)"
+      }
+    ]
+  },
+  "SUNTCONSQ3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: THGHT WOULD LOSE JOB/HOME/CHLD",
+    "variable": "SUNTCONSQ3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNCONSQ3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNCONSQ3=1)"
+      }
+    ]
+  },
+  "SUNTSTART3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NOT READY TO START TRT",
+    "variable": "SUNTSTART3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNSTART3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNSTART3=1)"
+      }
+    ]
+  },
+  "SUNTQUIT3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NOT RDY TO STOP/CUT SUB USE",
+    "variable": "SUNTQUIT3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNQUIT3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNQUIT3=1)"
+      }
+    ]
+  },
+  "SUNTHNDL3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: THOUGHT COULD HANDLE ON OWN",
+    "variable": "SUNTHNDL3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNHNDL3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNHNDL3=1)"
+      }
+    ]
+  },
+  "SUNTFFLKE3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: FAM/FRIENDS/RELIG WOULDNT LIKE",
+    "variable": "SUNTFFLKE3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNFFLKE3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNFFLKE3=1)"
+      }
+    ]
+  },
+  "SUNTFORCE3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: AFRAID TO BE FORCD AGNST WILL",
+    "variable": "SUNTFORCE3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNFORCE3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNFORCE3=1)"
+      }
+    ]
+  },
+  "SUNTNOHLP3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: DIDN'T THINK TRT WOULD HELP",
+    "variable": "SUNTNOHLP3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNNOHLP3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNNOHLP3=1)"
+      }
+    ]
+  },
+  "SUNTCARE3": {
+    "title": "RC-UNMET PY SUB USE TRT NEED: NO ONE CARE IF YOU GOT BETTER",
+    "variable": "SUNTCARE3",
+    "categories": [
+      {
+        "code": null,
+        "label": "Unknwn/Rcvd trt/no sought&no thght shld get trt (Otherwise)"
+      },
+      {
+        "code": 0,
+        "label": "No (SUTSKTHPY3=1 and SUTUNCARE3=2)"
+      },
+      {
+        "code": 1,
+        "label": "Yes (SUTSKTHPY3=1 and SUTUNCARE3=1)"
+      }
+    ]
+  },
+  "age": {
+    "title": "Age",
+    "variable": "CATAG6",
+    "categories": [
+      {
+        "code": 1,
+        "label": "12-17"
+      },
+      {
+        "code": 2,
+        "label": "18-25"
+      },
+      {
+        "code": 3,
+        "label": "26-34"
+      },
+      {
+        "code": 4,
+        "label": "35-49"
+      },
+      {
+        "code": 5,
+        "label": "50-64"
+      },
+      {
+        "code": 6,
+        "label": "65+"
+      }
+    ]
+  },
+  "education": {
+    "title": "Education (18+)",
+    "variable": "EDUHIGHCAT",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Less than HS"
+      },
+      {
+        "code": 2,
+        "label": "HS graduate"
+      },
+      {
+        "code": 3,
+        "label": "Some college / Assoc."
+      },
+      {
+        "code": 4,
+        "label": "College graduate"
+      },
+      {
+        "code": 5,
+        "label": "Age 12-17 (n/a)"
+      }
+    ]
+  },
+  "income": {
+    "title": "Total family income",
+    "variable": "INCOME",
+    "categories": [
+      {
+        "code": 1,
+        "label": "< $20k"
+      },
+      {
+        "code": 2,
+        "label": "$20k-$50k"
+      },
+      {
+        "code": 3,
+        "label": "$50k-$75k"
+      },
+      {
+        "code": 4,
+        "label": "$75k+"
+      }
+    ]
+  },
+  "employment": {
+    "title": "Employment (18+)",
+    "variable": "IRWRKSTAT18",
+    "categories": [
+      {
+        "code": 1,
+        "label": "Full time"
+      },
+      {
+        "code": 2,
+        "label": "Part time"
+      },
+      {
+        "code": 3,
+        "label": "Unemployed"
+      },
+      {
+        "code": 4,
+        "label": "Other / not in labor force"
+      },
+      {
+        "code": 99,
+        "label": "Age 12-17 (n/a)"
+      }
+    ]
+  }
+}

@@ -14,31 +14,70 @@ function assertLabeled(rows, labels, keys) {
   }
 }
 
-function keepRow(tests) {
-  return row => tests.every(([key, codes]) => codes.has(row[key]))
-}
-
-const toTests = where => Object.entries(where ?? {}).map(([key, codes]) => [key, new Set(codes)])
-
-// Total respondents matching the filters
-export function matchedCount(data, where) {
+// The variables in the data: every column except the respondent count
+export function variablesOf(data) {
   assertCrosstab(data)
-  const keep = keepRow(toTests(where))
-  return data.rows.reduce((sum, row) => sum + (keep(row) ? row.count : 0), 0)
+  return Object.keys(data.rows[0] ?? {}).filter(key => key !== "count")
 }
 
-// Counts for ONE variable (used for a plain bar chart, and by the tests)
+// Labels are optional. For each variable, use the labels file when it has one
+// and otherwise fall back to the data
+export function resolveLabels(data, labels, keys) {
+  const columns = variablesOf(data)
+  keys ??= labels ? Object.keys(labels).filter(key => columns.includes(key)) : columns
+
+  const resolved = {}
+  for (const key of keys) {
+    if (!columns.includes(key) && data.rows.length) {
+      throw new Error(`no variable "${key}" in the data (it has: ${columns.join(", ")})`)
+    }
+    const given = labels?.[key]
+    resolved[key] = {
+      title: given?.title ?? key,
+      categories: given?.categories ?? distinctCodes(data.rows, key).map(code => ({ code, label: String(code) })),
+    }
+  }
+  return resolved
+}
+
+function distinctCodes(rows, key) {
+  return [...new Set(rows.map(r => r[key]))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+}
+
+// where filtering happens
+const filtered = new WeakMap()
+
+export function applyFilters(data, where) {
+  assertCrosstab(data)
+  const tests = Object.entries(where ?? {}).map(([key, codes]) => [key, new Set(codes)])
+  if (!tests.length) return data
+
+  const key = JSON.stringify(where)
+  const hit = filtered.get(data)
+  if (hit?.key === key) return hit.result
+
+  const result = { ...data, rows: data.rows.filter(row => tests.every(([k, codes]) => codes.has(row[k]))) }
+  filtered.set(data, { key, result })
+  return result
+}
+
+// Total respondents in a (usually filtered) cross-tab
+export function matchedCount(data) {
+  assertCrosstab(data)
+  return data.rows.reduce((sum, row) => sum + row.count, 0)
+}
+
+// data transform functions
+
+// Counts for ONE variable. view: { by }
 export function summarize(data, labels, view) {
   assertCrosstab(data)
-  const { by, where = {} } = view
-  const spec = labels[by]
-  if (!spec) throw new Error(`summarize: no labels for "${by}"`)
+  const { by } = view
+  const spec = resolveLabels(data, labels, [by])[by]
 
-  const keep = keepRow(toTests(where))
   const counts = new Map()
   let matched = 0
   for (const row of data.rows) {
-    if (!keep(row)) continue
     counts.set(row[by], (counts.get(row[by]) ?? 0) + row.count)
     matched += row.count
   }
@@ -55,13 +94,10 @@ export function summarize(data, labels, view) {
 //   { count, children: [{ key, title, code, label, count, children: [...] }, ...] }
 // sections with no respondents are dropped
 export function partitionTree(data, labels, view) {
-  const { order, where = {}, sort = "label" } = view
-  for (const key of order) {
-    if (!labels[key]) throw new Error(`partitionTree: no labels for "${key}"`)
-  }
+  const { order, sort = "label" } = view
   assertCrosstab(data)
-  assertLabeled(data.rows, labels, order)
-  const rows = data.rows.filter(keepRow(toTests(where)))
+  const resolved = resolveLabels(data, labels, order)
+  assertLabeled(data.rows, resolved, order)
 
   function split(rows, depth) {
     if (depth === order.length) return undefined
@@ -71,11 +107,11 @@ export function partitionTree(data, labels, view) {
       if (!groups.has(row[key])) groups.set(row[key], [])
       groups.get(row[key]).push(row)
     }
-    const nodes = labels[key].categories
+    const nodes = resolved[key].categories
       .map(({ code, label }) => {
         const group = groups.get(code) ?? []
         return {
-          key, title: labels[key].title, code, label,
+          key, title: resolved[key].title, code, label,
           count: group.reduce((sum, r) => sum + r.count, 0),
           group,
         }
@@ -89,6 +125,6 @@ export function partitionTree(data, labels, view) {
     return nodes
   }
 
-  const children = split(rows, 0)
+  const children = split(data.rows, 0)
   return { count: children.reduce((sum, n) => sum + n.count, 0), children }
 }
