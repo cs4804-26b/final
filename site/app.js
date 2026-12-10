@@ -22,7 +22,13 @@ const panels = {
     chart: "q3Bar", 
     url: "data/q3.json", 
     labels: "data/q3.json",
-    options: {order: ["a", "b", "c"]} 
+  },
+  q4: {
+    title: "Barriers to treatments", 
+    link: "Barriers to treatments", 
+    chart: "q4Bar", 
+    url: "data/q4.json", 
+    labels: "data/q4.json",
   },
 }
 const home = "overview"
