@@ -24,18 +24,12 @@ let time = 0; // ms timestamp, drives the glow pulse
 let hovered = null; // node under the cursor
 let animating = false; // prevents starting two loops
 
-const EDGES_FILE = "./edges-placeholder.csv" // Path to precomputed edges file
-const NODE_RADIUS = 20; //TO DO: have node radius correspond to movie popularity (setting a default radius for now) */
 const NO_COLLECTION_COLOR = "#e2b18b"; //color of nodes and links not part of a collection
 
 /** Maps a collection id to a distinct color @type {d3.ScaleOrdinal} */
 const collectionColor = d3.scaleOrdinal(d3.schemeSet3); //change scheme category to change collection colors
-/** Maps link weight to link length (higher weight -> shorter link length) @type {d3.ScaleContinuous} */
-let distanceScale;
-/** maps link weight to spring length (higher weight -> stronger pull) @type {d3.ScaleContinuous}*/
-let strengthScale;
-/** Maps a link weight to a line width @type {d3.ScaleContinuous}*/
-let widthScale;
+/** The maximum weight of all links. @type {number} */
+let maxWeight;
 
 /** @type {{name: string, id: number}[]} */
 let selActors = null;
@@ -101,6 +95,8 @@ class Movie {
     this.collection = object.collection_id
       ? this.collection = { id: +object.collection_id, name: object.collection_name }
       : null;
+    if (this.collection && this.collection.name.endsWith(" Collection"))
+      this.collection.name = this.collection.name.substr(0, this.collection.name.length - " Collection".length)
     this.r = 5 + 2 * Math.sqrt(this.popularity);
   }
 
@@ -120,10 +116,15 @@ class Link {
   collection;
 
   constructor(object) {
-    this.source = +object.source;
-    this.target = +object.target;
-    this.weight = +object.weight;
-    this.collection = object.collection || null;
+    this.source = +object.movie1_id;
+    this.target = +object.movie2_id;
+    this.weight = +object.score;
+    for (const node of nodes) {
+      if (node.id === this.source || node.id === this.target) {
+        this.collection = node.collection;
+        break;
+      }
+    }
   }
 }
 
@@ -168,8 +169,10 @@ const loadMovies = async url => {
  */
 const loadEdges = async file => {
   const rows = await d3.csv(file, d3.autoType); //parses CSV and waits until finished. Turns numbers into numbers and empty cells into null
-  for (const row of rows)
-    links.push(new Link(row));
+  for (const row of rows) {
+    if (+row.score > 0.019)
+      links.push(new Link(row));
+  }
 };
 
 /**
@@ -262,11 +265,10 @@ const drawLink = link => {
   context.beginPath();
   context.moveTo(sx, sy);
   context.lineTo(dx, dy);
-  context.lineWidth = link.strength * scale;
   context.strokeStyle = link.collection == null //set link color to white
-    ? "rgba(255, 255, 255, 1)"
-    : withAlpha(colorOf(link.collection), 0.8);
-  context.lineWidth = widthScale(link.weight) * scale;
+    ? "rgba(255, 255, 255, .2)"
+    : withAlpha(colorOf(link.collection), 0.5);
+  context.lineWidth = link.weight ** 1.3 * 15 * scale;
   context.stroke();
 };
 
@@ -290,6 +292,11 @@ const drawCollections = _ => {
       }
     }
   }
+
+  const values = [...map.values()];
+  d3.forceSimulation(values)
+    .force("charge", d3.forceManyBody().strength(-80).distanceMax(400))
+    .stop().tick(5);
 
   const alpha = scale < .5 ? scale * 4 - 1 : 1;
   context.font = `${scale * 20}px "Hanken Grotesk", sans-serif`;
@@ -439,29 +446,27 @@ export const init = async _ => { //async to wait for CSV to finish loading
     return;
   }
 
-  await loadMovies("https://raw.githubusercontent.com/simirian/final/refs/heads/data/tmdb_mega.csv");
-  await loadEdges(EDGES_FILE);
-
-  /** Scale and weight calculations */
-
-  //scales calculated/built after loading, since they depend on the largest weight in the file
-  const maxWeight = d3.max(links, link => link.weight); //returns largest weight in thr array
-  distanceScale = d3.scaleSqrt().domain([0, maxWeight]).range([300, 40]); //sqrt for length makes small weights look short enough
-  strengthScale = d3.scaleLinear().domain([0, maxWeight]).range([0.05, 1]);
-  widthScale = d3.scaleLinear().domain([0, maxWeight]).range([1, 8]);
-
   fillScreenWithCanvas();
   window.addEventListener("resize", fillScreenWithCanvas);
 
+  await loadMovies("tmdb_mega.csv");
+  await loadEdges("tmdb_precomputed_nodes.csv");
+
+  //scales calculated/built after loading, since they depend on the largest weight in the file
+  maxWeight = d3.max(links, link => link.weight); //returns largest weight in thr array
+
   // Start physics
   simulation = d3.forceSimulation(nodes)
+    .alphaDecay(0.01)
     .force("link", d3.forceLink(links) //springs between connected nodes
       .id(node => node.id) //match numbers in source/target to nodes
-      .distance(link => distanceScale(link.weight)) //resting length
-      .strength(link => strengthScale(link.weight))) //how hard it pulls to the length
-    .force("charge", d3.forceManyBody()) //force that makes every node repel every other node
+      .distance(100) //resting length
+      .strength(link => link.weight > .8 ? 1 : link.weight * .3)) //how hard it pulls to the length
+    .force("charge", d3.forceManyBody().strength(-400)) //force that makes every node repel every other node
     .force("collide", d3.forceCollide(node => node.r + 5)) //circles of radius r+5 can't overlap
     .force("center", d3.forceCenter()) //keep whole graph centered at (0,0)
+    .force("xCenter", d3.forceX(0).strength(.1))
+    .force("yCenter", d3.forceY(0).strength(.1))
     .on("tick", draw); //every physics step moves the nodes and then calls draw
 
   canvas.addEventListener("mousedown", mapMouseDown);
