@@ -193,7 +193,143 @@
             object-fit: contain;
         }
 
+        #title-screen[hidden],
+        #charts[hidden] {
+            display: none;
+        }
 
+        #title-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            background: var(--background);
+        }
+
+        .title-content {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .course-label {
+            color: var(--muted);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-family: var(--font-heading);
+            font-size: clamp(70px, 10vw, 150px);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: 6px;
+            margin: 0;
+        }
+
+        .project-title span {
+            color: var(--accent);
+        }
+
+        .project-subtitle {
+            color: var(--muted);
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 30px;
+        }
+
+        #title-posters {
+            display: grid;
+            grid-template-columns: repeat(30, minmax(0, 1fr));
+            gap: 3px;
+            margin: 25px 0 35px;
+        }
+
+        #title-posters img {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .contributors h2 {
+            font-family: var(--font-heading);
+            color: var(--accent);
+            font-size: 25px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .contributor-names {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 30px;
+            font-size: 17px;
+        }
+
+        .project-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .project-links a {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 22px;
+            letter-spacing: 2px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .project-links a[href]:hover {
+            background: var(--accent);
+            color: var(--background);
+        }
+
+        .project-links a[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        #begin {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 35px auto 0;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-family: var(--font-heading);
+            font-size: 25px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        #begin:hover {
+            color: var(--accent);
+        }
+
+        #begin .chevron {
+            width: 36px;
+            margin-top: 8px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: nudge 1.4s ease-in-out infinite;
+        }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -285,6 +421,34 @@
             </svg>
         </button>
     </div>
+    <section id="title-screen" hidden>
+        <div class="title-content">
+            <p class="course-label">CS4804 - Data Visualization</p>
+            <h1 class="project-title">
+                Shows Cut <span>Short</span>
+            </h1>
+            <p class="project-subtitle">Exploring the Patterns behind TV Cancellations</p>
+            <div id="title-posters"></div>
+            <div class="contributors">
+                <div class="contributor-names">
+                    <span>Carley Trudel</span>
+                    <span>Anna Towne</span>
+                    <span>Madison Shaw</span>
+                    <span>Raghavan Rajkumar</span>
+                </div>
+            </div>
+            <div class="project-links">
+                <a href="process-book.pdf" target="_blank" rel="noopener norefferer">Process Book</a>
+                <a id="demo-link" aria-disabled="true">Demo Video</a>
+            </div>
+            <button id="begin">
+                <span>Explore the Data</span>
+                <svg class="chevron" viewBox="0 0 28 16">
+                    <polyline points="2,2 14,14 26,2"/>
+                </svg>
+            </button>
+        </div>
+    </section>
     <section id="charts" hidden>
         <div id="chart-area"></div>
         <div id="sidebar">
@@ -361,16 +525,72 @@
             if (current === slides.length - 1) window.location.href = "show_data_visualizer/ending.html";
             else show(current + 1);
         };
-        document.getElementById("continue").onclick= () => {
-            gsap.to("#intro", { autoAlpha: 0, duration: 0.6, onComplete: () => {
-                document.getElementById("intro").style.display = "none";
-                document.getElementById("charts").hidden = false;
-                show(0);
-                gsap.to("#charts", {autoAlpha: 1, y: 0, duration: 0.6});
-                //gsap.from("#charts", {autoAlpha: 0, y:30, duration: 0.6});
-            }});
+        document.getElementById("continue").onclick = () => {
+            gsap.to("#intro", {
+                autoAlpha: 0,
+                duration: 0.6,
+                onComplete: () => {
+                    document.getElementById("intro").style.display = "none";
+                    document.getElementById("title-screen").hidden = false;
+
+                    loadTitlePosters();
+
+                    gsap.fromTo(
+                        "#title-screen",
+                        { autoAlpha: 0 },
+                        { autoAlpha: 1, duration: 0.8 }
+                    );
+                }
+            });
         };
-        
+
+        document.getElementById("begin").onclick = () => {
+            gsap.to("#title-screen", {
+                autoAlpha: 0,
+                duration: 0.6,
+                onComplete: () => {
+                    document.getElementById("title-screen").hidden = true;
+                    document.getElementById("charts").hidden = false;
+
+                    show(0);
+
+                    gsap.to("#charts", {
+                        autoAlpha: 1,
+                        duration: 0.6
+                    });
+                }
+            });
+        };
+
+    async function loadTitlePosters() {
+        const container = d3.select("#title-posters");
+
+        try {
+            const [cutShort, otherShows] = await Promise.all([
+                d3.csv("data/cutshort.csv"),
+                d3.csv("data/other_shows.csv")
+            ]);
+
+            const posters = [
+                ...d3.shuffle(
+                    otherShows.filter(d => d.poster_url)
+                ).slice(0, 38),
+                ...d3.shuffle(
+                    cutShort.filter(d => d.poster_url)
+                ).slice(0, 22)
+            ];
+
+            container.selectAll("img")
+                .data(posters)
+                .join("img")
+                .attr("src", d => d.poster_url)
+                .attr("alt", "")
+                .style("opacity", (d, i) => i >= 38 ? 0.15 : 0.85);
+
+        } catch (error) {
+            console.error("Unable to load title posters:", error);
+        }
+    }
     </script>
 </body>
 </html>
