@@ -168,7 +168,7 @@ const loadMovies = async url => {
 const loadEdges = async file => {
   const rows = await d3.csv(file, d3.autoType); //parses CSV and waits until finished. Turns numbers into numbers and empty cells into null
   for (const row of rows) {
-    if (+row.score > 0.3)
+    if (+row.score > 0.019)
       links.push(new Link(row));
   }
 };
@@ -266,7 +266,13 @@ const drawLink = link => {
   context.strokeStyle = link.collection == null //set link color to white
     ? "rgba(255, 255, 255, .2)"
     : withAlpha(colorOf(link.collection), 0.5);
-  context.lineWidth = (link.weight / maxWeight) ** 2 * 10 * scale;
+  context.lineWidth = Math.max(0.01, link.weight ** 1.3 * 10 - .3) * scale;
+  context.lineWidth = (link.weight < 0.08
+    ? 0.01
+    : link.weight < 0.2
+      ? link.weight * 2 - 0.5
+      : link.weight * 4 - .2) * 2 * scale;
+  // context.lineWidth = 5 * scale;
   context.stroke();
 };
 
@@ -443,8 +449,9 @@ export const init = async _ => { //async to wait for CSV to finish loading
   window.addEventListener("resize", fillScreenWithCanvas);
 
   const mp = loadMovies("https://raw.githubusercontent.com/simirian/final/refs/heads/data/tmdb_mega.csv");
-  await loadEdges("https://raw.githubusercontent.com/simirian/final/refs/heads/data/tmdb_precomputed_nodes.csv");
+  await loadEdges("./tmdb_precomputed_nodes.csv.t2");
   await mp; // load both at once and ensure that everyting is actually loaded before continuing
+  console.log(links)
 
   //scales calculated/built after loading, since they depend on the largest weight in the file
   maxWeight = d3.max(links, link => link.weight); //returns largest weight in thr array
@@ -455,11 +462,13 @@ export const init = async _ => { //async to wait for CSV to finish loading
     .force("link", d3.forceLink(links) //springs between connected nodes
       .id(node => node.id) //match numbers in source/target to nodes
       .distance(100) //resting length
-      .strength(node => node.weight > .4 ? 1 : 0.01)
+      .strength(node => node.weight > .2 ? 1 : 0.01)
     ) //how hard it pulls to the length
-    .force("charge", d3.forceManyBody().strength(-100)) //force that makes every node repel every other node
+    .force("charge", d3.forceManyBody().strength(-300)) //force that makes every node repel every other node
     .force("collide", d3.forceCollide(node => node.r + 5)) //circles of radius r+5 can't overlap
     .force("center", d3.forceCenter()) //keep whole graph centered at (0,0)
+    .force("xCenter", d3.forceX(0).strength(.03))
+    .force("yCenter", d3.forceY(0).strength(.03))
     .on("tick", draw); //every physics step moves the nodes and then calls draw
 
   canvas.addEventListener("mousedown", mapMouseDown);
