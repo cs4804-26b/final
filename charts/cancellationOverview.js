@@ -4,10 +4,11 @@ async function cancellationOverview(chartArea) {
         d3.csv("data/other_shows.csv")
     ]);
 
-    const columns = 42;
-    const width = 1200;
+    const columns = 53;
     const padding = 2;
-    const posterWidth = (width - padding * columns) / columns;
+    const chartWidth = chartArea.node().clientWidth - 20;
+    const width = chartWidth;
+    const posterWidth = (width - padding * (columns - 1)) / columns;
     const posterHeight = posterWidth * 1.5;
 
     const cutShortShows = cutShortData.map((d, i) => ({

@@ -19,7 +19,7 @@ d3.json("../data/cutshort.json").then(cutshortShows => {
 });
 
 function createGrid() {
-    const columns = 42;
+    const columns = 53;
     const blockWidth = 16;
     const blockHeight = 23;
     const gap = 4;
