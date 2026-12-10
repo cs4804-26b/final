@@ -72,7 +72,17 @@ function AutoResize() {
   return null
 }
 
-export default function HoustonMap({onSelect}: {onSelect?: (p: Point) => void}) {
+export default function HoustonMap({
+  onSelect,
+  day,
+  start,
+  onExtent,
+}: {
+  onSelect?: (p: Point) => void
+  day: number 
+  start: number | null
+  onExtent?: (min: number, max: number) => void
+}) {
   const [data, setData] = useState<FeatureCollection | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -111,7 +121,7 @@ export default function HoustonMap({onSelect}: {onSelect?: (p: Point) => void}) 
           <FitBounds data={data} />
         </>
       )}
-      <PlotTweets onSelect={onSelect} />
+      <PlotTweets onSelect={onSelect} day={day} start={start} onExtent={onExtent} />
       {error && (
         <div className="absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">
           Failed to load map data: {error}

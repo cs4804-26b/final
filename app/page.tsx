@@ -1,9 +1,25 @@
 // Header code from: https://hyperui.dev/components/marketing/headers/
+"use client"
+
 import { Slider } from "@/components/ui/slider"
 import { MapView } from "@/components/map-view"
+import { useState } from "react"
+import * as d3 from "d3"
+import { DAY, start } from "@/lib/days"
 
+const format = d3.utcFormat("%a, %b %d")
 
 export default function Home() {
+  const [range, setRange] = useState <{ startDate: number; numDays: number } | null>(null)
+  const [day, setDay] = useState(0)
+
+  //setting the date range 
+  const handleDateRange = (min: number, max: number) => {
+    const startDate = start(min)
+    setRange({startDate, numDays: Math.floor((max - startDate) / DAY) + 1})
+    setDay(0)
+  }
+
   return (
       <>
 
@@ -77,16 +93,23 @@ export default function Home() {
         </header>
 
         <main className="relative min-h-0 w-full flex-1">
-          <MapView />
+          <MapView day={day} start={range?.startDate ?? null} onExtent={handleDateRange}/>
 
           <div className="absolute bottom-8 left-1/2 z-[1000] w-3/7 -translate-x-1/2 flex items-center justify-end md:justify-between bg-gray-100 py-5 rounded-md px-3">
+            <div className={"mb-2 text-center text-sm font-medium text-gray-600"}>
+              {range ? format(new Date(range.startDate + day * DAY)) : "Loading tweets"}
+            </div>
             <div className={"px-3 text-3xl text-gray-600 -mt-1"}>
               -
             </div>
+            
             <Slider
-                defaultValue={[0]}
-                max={100}
+                disabled={!range}
+                value={[day]}
+                min={0}
+                max={range ? range.numDays - 1 : 1}
                 step={1}
+                onValueChange={(v) => setDay(Array.isArray(v) ? v[0] : v)}
                 className="mx-auto w-full max-w-2xl bg-gray-600 rounded-md"
             />
             <div className={"px-3 text-3xl text-gray-600 -mt-1"}>

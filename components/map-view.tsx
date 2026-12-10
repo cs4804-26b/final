@@ -12,6 +12,14 @@ const HoustonMap = dynamic(() => import("@/components/houston-map"), {
   ),
 })
 
-export function MapView() {
-  return <HoustonMap />
+export function MapView({
+  day,
+  start,
+  onExtent,
+}: {
+  day: number
+  start: number | null
+  onExtent: (min: number, max: number) => void
+}) {
+  return <HoustonMap day={day} start={start} onExtent={onExtent} />
 }

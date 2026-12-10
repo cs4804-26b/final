@@ -1,11 +1,15 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useMemo, useState } from "react"
 import { useMap } from "react-leaflet"
 import L from "leaflet"
 import * as d3 from "d3"
+import { DAY } from "@/lib/days"
 
 const TWEETS_URL = "/data/disasterloc_tweet_content_fixed.jsonl"
+
+// Example: "Sat Aug 26 16:29:26 +0000 2017"
+const parseTime = d3.utcParse("%a %b %d %H:%M:%S %Z %Y")
 
 //defines annotation type
 type Annotation = {
@@ -17,6 +21,7 @@ type Annotation = {
 //defines a tweet
 type Tweet = {
     tweet_id: string
+    created_at: string
     text_raw: string
     message_topic: string | null 
     message_topic_alt: string | null
@@ -25,7 +30,9 @@ type Tweet = {
 
 //defines a point; basically the fields important to us
 export type Point = {
+    key: string
     id: string
+    time: Date
     text: string
     topic: string | null
     topic_alt: string | null
@@ -44,8 +51,14 @@ function parseJson(text: string): Tweet[]{
 // one entry per tweet per location
 function toPoints(tweets: Tweet[]): Point[] {
     const points: Point[] = []
+    let temp = 0
 
     for (const tweet of tweets) {
+        const time = parseTime(tweet.created_at)
+        if(!time){
+            continue
+        }
+
         const annotations = tweet.annotations ?? []
 
         for (const annotation of annotations) {
@@ -55,7 +68,9 @@ function toPoints(tweets: Tweet[]): Point[] {
             const [long, lat] = annotation.point
 
             const point: Point = {
+                key: `${tweet.tweet_id}-${temp++}`,
                 id: tweet.tweet_id,
+                time,
                 text: tweet.text_raw,
                 topic: tweet.message_topic,
                 topic_alt: tweet.message_topic_alt,
@@ -121,15 +136,29 @@ function loadPoints() {
 
 type Props = {
     onSelect?: (tweet: Point) => void
+    day: number
+    start: number | null
+    onExtent?: (min: number, max: number) => void
 }
 
-export default function PlotTweets({ onSelect }: Props) {
+export default function PlotTweets({ onSelect, day, start, onExtent }: Props) {
     const map = useMap()
+    const gRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null)
+    const [points, setPoints] = useState<Point[]>([])
 
     const onSelectRef = useRef(onSelect)
+    const onExtentRef = useRef(onExtent)
+
     useEffect(() => {
         onSelectRef.current = onSelect
-    }, [onSelect])
+        onExtentRef.current = onExtent
+    }, [onSelect, onExtent])
+
+    //one color per topic
+    const color = useMemo(() => {
+        const topics = Array.from(new Set(points.map((p) => p.topic ?? "Unknown")))
+        return d3.scaleOrdinal<string, string>(d3.schemeObservable10).domain(topics)
+    }, [points])
 
     useEffect(() => {
         const pane = map.getPane("tweets") ?? map.createPane("tweets")
@@ -137,40 +166,27 @@ export default function PlotTweets({ onSelect }: Props) {
 
         const renderer = L.svg({pane: "tweets"}).addTo(map)
         const g = d3.select(pane).select("svg").append("g")
+        gRef.current = g
+        const update = () => {
+            g.selectAll<SVGCircleElement, Point>("circle")
+                .attr("cx", (p) => map.latLngToLayerPoint([p.lat, p.long]).x + p.dx)
+                .attr("cy", (p) => map.latLngToLayerPoint([p.lat, p.long]).y + p.dy)
+        }
+        map.on("zoomend viewreset", update)
 
         let cancelled = false 
-        let update = () => {}
 
         loadPoints()
             .then((points) => {
                 if (cancelled){
                     return
                 }
-                
-            //one color per topic
-            const topics = Array.from(new Set(points.map((p) => p.topic ?? "Unknown")))
-            const color = d3.scaleOrdinal<string, string>(d3.schemeObservable10).domain(topics)
-
-            const dots = g
-                .selectAll<SVGCircleElement, Point>("circle")
-                .data(points)
-                .join("circle")
-                .attr("class", "leaflet-interactive")
-                .attr("r", 5)
-                .attr("fill", (p) => color(p.topic ?? "Unknown"))
-                .attr("fill-opacity", 0.8)
-                .style("cursor", "pointer")
-
-            dots.append("title").text((p) => `${p.location}: ${p.text}`)
-
-            //switch our x and y
-            update = () => {
-                dots
-                    .attr("cx", (p) => map.latLngToLayerPoint([p.lat, p.long]).x + p.dx)
-                    .attr("cy", (p) => map.latLngToLayerPoint([p.lat, p.long]).y + p.dy)
-            }
-            update()
-            map.on("zoomend viewreset", update)
+                setPoints(points)
+                const min = d3.min(points, (p) => p.time.getTime())
+                const max = d3.max(points, (p) => p.time.getTime())
+                if (min !== undefined && max !== undefined) {
+                    onExtentRef.current?.(min, max)
+                }
             })
             .catch((err: Error) => console.error("Failed to load tweets:", err))
 
@@ -179,8 +195,46 @@ export default function PlotTweets({ onSelect }: Props) {
             map.off("zoomend viewreset", update)
             g.remove()
             renderer.remove()
+            gRef.current = null
         }
 
     }, [map])
+
+    // handling when slider moves 
+    useEffect(() => {
+        const g = gRef.current
+        if(!g || start === null){
+            return
+        }
+
+        const startDay = start + day * DAY
+        const endDay = startDay + DAY
+        const visible = points.filter((p) => {
+            const t = p.time.getTime()
+            return t >= startDay && t < endDay
+        })
+
+        g.selectAll<SVGCircleElement, Point>("circle")
+            .data(visible, (p) => p.key)
+            .join(
+                (enter) => {
+                    const c = enter
+                        .append("circle")
+                        .attr("class", "leaflet-interactive")
+                        .attr("cx", (p) => map.latLngToLayerPoint([p.lat, p.long]).x + p.dx)
+                        .attr("cy", (p) => map.latLngToLayerPoint([p.lat, p.long]).y + p.dy)
+                        .attr("fill", (p) => color(p.topic ?? "Unknown"))
+                        .attr("fill-opacity", 0.8)
+                        .attr("r", 0)
+                        .style("cursor", "pointer")
+                        .on("click", (_, p) => onSelectRef.current?.(p))
+
+                    c.append("title").text((p) => `${p.location}: ${p.text}`)
+                    c.attr("r", 5)
+                    return c
+                }
+
+            )
+    }, [points, day, start, color, map])
     return null
 }
