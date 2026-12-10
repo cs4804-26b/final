@@ -17,6 +17,9 @@ const onClicks = new Set();
 /** @type {number[]?} */
 let mouseDownPos = null;
 
+let cssWidth = 0; // canvas size in CSS pixels
+let cssHeight = 0;
+
 let time = 0; // ms timestamp, drives the glow pulse
 let hovered = null; // node under the cursor
 let animating = false; // prevents starting two loops
@@ -194,8 +197,8 @@ const withAlpha = (color, opacity) =>
  */
 const toCanvas = (x, y) => {
   return [
-    (x - position[0]) * scale + canvas.width / 2,
-    (y - position[1]) * scale + canvas.height / 2,
+    (x - position[0]) * scale + cssWidth / 2,
+    (y - position[1]) * scale + cssHeight / 2,
   ];
 };
 
@@ -304,7 +307,7 @@ const drawCollections = _ => {
 
 /** Draws the nodes and links in the graph on the map canvas. */
 const draw = _ => {
-  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.clearRect(0, 0, cssWidth, cssHeight);
   for (const link of links)
     drawLink(link);
   for (const node of nodes)
@@ -314,8 +317,12 @@ const draw = _ => {
 
 /** Corrects the canvas rendering size to the actual visual size. */
 const fillScreenWithCanvas = _ => {
-  canvas.width = canvas.clientWidth;
-  canvas.height = canvas.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  cssWidth = canvas.clientWidth;
+  cssHeight = canvas.clientHeight;
+  canvas.width = Math.round(cssWidth * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  context.setTransform(dpr, 0, 0, dpr, 0, 0); // draw in CSS pixels, render in device pixels
   draw();
 };
 
@@ -361,8 +368,8 @@ const mapWheel = event => {
   const newScale = Math.max(0.1, Math.min(10, scale * 2 ** delta));
   //cursor offset from the canvas center in screen pixels
   const rect = canvas.getBoundingClientRect();
-  const dx = event.clientX - rect.left - canvas.width / 2;
-  const dy = event.clientY - rect.top - canvas.height / 2;
+  const dx = event.clientX - rect.left - cssWidth / 2;
+  const dy = event.clientY - rect.top - cssHeight / 2;
   //move position so the world point under the cursor stays under the cursor
   position[0] += dx / scale - dx / newScale;
   position[1] += dy / scale - dy / newScale;
