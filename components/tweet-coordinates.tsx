@@ -1,11 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useMemo, useState, useContext } from "react"
+import { useEffect, useRef, useMemo, useState } from "react"
 import { useMap } from "react-leaflet"
 import L from "leaflet"
 import * as d3 from "d3"
 import { DAY } from "@/lib/days"
-import { SelectTweetContext } from "./map-view"
+import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 
 const TWEETS_URL = "/data/disasterloc_tweet_content_fixed.jsonl"
 
@@ -89,7 +89,7 @@ function toPoints(tweets: Tweet[]): Point[] {
 
 // calculates offset using a spiral like pattern
 function calculateOffset(index: number) {
-    const radius = 7 * Math.sqrt(index)
+    const radius = 9 * Math.sqrt(index)
     const angle = index * (Math.PI * (3 - Math.sqrt(5)))
 
     return {
@@ -137,44 +137,84 @@ function loadPoints() {
 
 type Props = {
     onSelect?: (tweet: Point) => void
+    onHover?: (hovered: HoveredTweet | null) => void
     day: number
     start: number | null
     onExtent?: (min: number, max: number) => void
 }
 
-export default function PlotTweets({ onSelect, day, start, onExtent }: Props) {
-    const map = useMap()
-    const gRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null)
-    const [points, setPoints] = useState<Point[]>([])
-    const selectFromContext = useContext(SelectTweetContext)
+const TOOLTIP_LENGTH = 80
+const RADIUS = 6
+const OUTLINE = { color: "#111827", weight: 1.5 } // dark outline instead of white
+const SELECTED_OUTLINE = { color: "#111827", weight: 3 }
 
-    const onSelectRef = useRef(onSelect ?? selectFromContext)
+// Short one-line preview for the hover tooltip.
+function shorten(text: string): string {
+    const oneLine = text.replace(/\s+/g, " ").trim()
+    return oneLine.length > TOOLTIP_LENGTH
+        ? oneLine.slice(0, TOOLTIP_LENGTH - 1).trimEnd() + "…"
+        : oneLine
+}
+
+export type HoveredTweet = { point: Point; element: Element }
+
+// Shadcn tooltip for the hovered tweet, anchored to its circle element.
+export function TweetTooltip({ hovered }: { hovered: HoveredTweet | null }) {
+    return (
+        <Tooltip open={hovered !== null}>
+            <TooltipContent anchor={hovered?.element} side="top" sideOffset={6}>
+                {hovered && (
+                    <div className="flex flex-col gap-0.5">
+                        <span className="font-semibold">{hovered.point.location}</span>
+                        <span>{shorten(hovered.point.text)}</span>
+                    </div>
+                )}
+            </TooltipContent>
+        </Tooltip>
+    )
+}
+
+export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: Props) {
+    const map = useMap()
+    const groupRef = useRef<L.LayerGroup | null>(null)
+    const selectedRef = useRef<L.CircleMarker | null>(null)
+    const [points, setPoints] = useState<Point[]>([])
+
+    const onSelectRef = useRef(onSelect)
     const onExtentRef = useRef(onExtent)
+    const onHoverRef = useRef(onHover)
 
     useEffect(() => {
-        onSelectRef.current = onSelect ?? selectFromContext
+        onSelectRef.current = onSelect
         onExtentRef.current = onExtent
-    }, [onSelect, onExtent])
+        onHoverRef.current = onHover
+    }, [onSelect, onExtent, onHover])
 
     //one color per topic
     const color = useMemo(() => {
         const topics = Array.from(new Set(points.map((p) => p.topic ?? "Unknown")))
-        return d3.scaleOrdinal<string, string>(d3.schemeObservable10).domain(topics)
+        return d3.scaleOrdinal<string, string>(d3.schemeSet1).domain(topics)
     }, [points])
 
     useEffect(() => {
         const pane = map.getPane("tweets") ?? map.createPane("tweets")
         pane.style.zIndex = "450"
 
-        const renderer = L.svg({pane: "tweets"}).addTo(map)
-        const g = d3.select(pane).select("svg").append("g")
-        gRef.current = g
+        const group = L.layerGroup().addTo(map)
+        groupRef.current = group
+
+        // dx/dy are pixel offsets, so recompute positions after each zoom
         const update = () => {
-            g.selectAll<SVGCircleElement, Point>("circle")
-                .attr("cx", (p) => map.latLngToLayerPoint([p.lat, p.long]).x + p.dx)
-                .attr("cy", (p) => map.latLngToLayerPoint([p.lat, p.long]).y + p.dy)
+            group.eachLayer((layer) => {
+                const marker = layer as L.CircleMarker & { tweet?: Point }
+                if (marker.tweet) marker.setLatLng(offsetLatLng(map, marker.tweet))
+            })
         }
         map.on("zoomend viewreset", update)
+
+        // hide the tooltip while the map moves so it doesn't drift off its circle
+        const clearHover = () => onHoverRef.current?.(null)
+        map.on("movestart zoomstart", clearHover)
 
         let cancelled = false 
 
@@ -195,49 +235,66 @@ export default function PlotTweets({ onSelect, day, start, onExtent }: Props) {
         return () => {
             cancelled = true
             map.off("zoomend viewreset", update)
-            g.remove()
-            renderer.remove()
-            gRef.current = null
+            map.off("movestart zoomstart", clearHover)
+            group.remove()
+            groupRef.current = null
         }
 
     }, [map])
 
     // handling when slider moves 
     useEffect(() => {
-        const g = gRef.current
-        if(!g || start === null){
+        const group = groupRef.current
+        if(!group || start === null){
             return
         }
 
         const startDay = start + day * DAY
         const endDay = startDay + DAY
-        const visible = points.filter((p) => {
+        const dayPoints = points.filter((p) => {
             const t = p.time.getTime()
             return t >= startDay && t < endDay
         })
 
-        g.selectAll<SVGCircleElement, Point>("circle")
-            .data(visible, (p) => p.key)
-            .join(
-                (enter) => {
-                    const c = enter
-                        .append("circle")
-                        .attr("class", "leaflet-interactive")
-                        .attr("cx", (p) => map.latLngToLayerPoint([p.lat, p.long]).x + p.dx)
-                        .attr("cy", (p) => map.latLngToLayerPoint([p.lat, p.long]).y + p.dy)
-                        .attr("fill", (p) => color(p.topic ?? "Unknown"))
-                        .attr("fill-opacity", 0.8)
-                        .attr("r", 0)
-                        .style("cursor", "pointer")
-                        .on("click", (_, p) => onSelectRef.current?.(p))
-                        .style("pointer-events", "auto")
+        group.clearLayers()
+        selectedRef.current = null
+        onHoverRef.current?.(null)
 
-                    c.append("title").text((p) => `${p.location}: ${p.text}`)
-                    c.attr("r", 5)
-                    return c
-                }
+        for (const p of dayPoints) {
+            const marker = L.circleMarker(offsetLatLng(map, p), {
+                pane: "tweets",
+                radius: RADIUS,
+                ...OUTLINE,
+                fillColor: color(p.topic ?? "Unknown"),
+                fillOpacity: 1,
+                // keep clicks/double-clicks off the map so they don't zoom or pan
+                bubblingMouseEvents: false,
+            }) as L.CircleMarker & { tweet?: Point }
+            marker.tweet = p
 
-            )
+            marker
+                .on("mouseover", () => {
+                    const element = marker.getElement()
+                    if (element) onHoverRef.current?.({ point: p, element })
+                })
+                .on("mouseout", () => onHoverRef.current?.(null))
+                .on("click", () => {
+                    // outline the clicked tweet, un-outline the previous one
+                    selectedRef.current?.setStyle(OUTLINE)
+                    marker.setStyle(SELECTED_OUTLINE)
+                    marker.bringToFront()
+                    selectedRef.current = marker
+                    onSelectRef.current?.(p)
+                })
+                .addTo(group)
+        }
     }, [points, day, start, color, map])
     return null
+}
+
+// Apply the spiral pixel offset at the current zoom level.
+function offsetLatLng(map: L.Map, p: Point): L.LatLng {
+    const zoom = map.getZoom()
+    const pixel = map.project([p.lat, p.long], zoom).add([p.dx, p.dy])
+    return map.unproject(pixel, zoom)
 }

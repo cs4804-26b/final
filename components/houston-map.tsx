@@ -5,7 +5,7 @@ import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet"
 import L from "leaflet"
 import type { Feature, FeatureCollection } from "geojson"
 import "leaflet/dist/leaflet.css"
-import PlotTweets, { type Point } from "@/components/tweet-coordinates"
+import PlotTweets, { TweetTooltip, type HoveredTweet, type Point } from "@/components/tweet-coordinates"
 import HospitalsLayer from "@/components/hospitals-layer"
 
 const DATA_URL = "/data/houston_data.geojson"
@@ -87,7 +87,8 @@ export default function HoustonMap({
   const [data, setData] = useState<FeatureCollection | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [showHospitals, setShowHospitals] = useState(true)
-  const [showAreas, setShowAreas] = useState(true)
+  const [showAreas, setShowAreas] = useState(false)
+  const [hoveredTweet, setHoveredTweet] = useState<HoveredTweet | null>(null)
   const [hospitalCount, setHospitalCount] = useState<number | null>(null)
   const handleHospitalCount = useCallback((n: number) => setHospitalCount(n), [])
 
@@ -114,7 +115,8 @@ export default function HoustonMap({
     <MapContainer
       center={[29.76, -95.37]}
       zoom={10}
-      className="h-full w-full"
+      // isolate keeps Leaflet's pane z-indexes (400-700) below the portaled tooltip
+      className="isolate h-full w-full"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -129,7 +131,13 @@ export default function HoustonMap({
           <FitBounds data={data} />
         </>
       )}
-      <PlotTweets onSelect={onSelect} day={day} start={start} onExtent={onExtent} />
+      <PlotTweets
+        onSelect={onSelect}
+        onHover={setHoveredTweet}
+        day={day}
+        start={start}
+        onExtent={onExtent}
+      />
       <HospitalsLayer visible={showHospitals} onCount={handleHospitalCount} />
       {error && (
         <div className="absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">
@@ -137,6 +145,8 @@ export default function HoustonMap({
         </div>
       )}
     </MapContainer>
+
+    <TweetTooltip hovered={hoveredTweet} />
 
     {/* Outside MapContainer so clicks don't pan or zoom the map. */}
     <div className="absolute top-3 left-14 z-[1000] flex gap-2">

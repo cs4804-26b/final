@@ -2,9 +2,6 @@
 
 import dynamic from "next/dynamic"
 import type { Point } from "@/components/tweet-coordinates"
-import { createContext } from "react"
-
-export const SelectTweetContext = createContext<(tweet: Point) => void> (() => {})
 
 // Leaflet reads `window` on import, so skip server rendering.
 const HoustonMap = dynamic(() => import("@/components/houston-map"), {
@@ -27,5 +24,5 @@ export function MapView({
   onExtent: (min: number, max: number) => void
   onSelect: (tweet: Point) => void
 }) {
-  return <HoustonMap day={day} start={start} onExtent={onExtent} />
+  return <HoustonMap day={day} start={start} onExtent={onExtent} onSelect={onSelect} />
 }

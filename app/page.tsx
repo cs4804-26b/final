@@ -3,26 +3,41 @@
 
 import { Slider } from "@/components/ui/slider"
 import { MapView } from "@/components/map-view"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import * as d3 from "d3"
 import { DAY, start } from "@/lib/days"
-import { SidebarProvider } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import type { Point } from "@/components/tweet-coordinates"
 
 const format = d3.utcFormat("%a, %b %d")
 
 export default function Home() {
+  return (
+    <SidebarProvider
+      defaultOpen={false}
+      className="h-svh min-h-0 overflow-hidden [--sidebar-width:40rem] [--sidebar-width-mobile:20rem]"
+    >
+      <Dashboard />
+    </SidebarProvider>
+  )
+}
+
+// Inside SidebarProvider so it can open the sidebar with useSidebar().
+function Dashboard() {
   // for slider
   const [range, setRange] = useState <{ startDate: number; numDays: number } | null>(null)
   const [day, setDay] = useState(0)
 
   //side panel
   const [selected, setSelected] = useState<Point | null> (null)
+  const { isMobile, setOpen, setOpenMobile } = useSidebar()
 
-    const handleSelectTweet = (p: Point) => {
+  const handleSelectTweet = useCallback((p: Point) => {
     setSelected(p)
-  }
+    if (isMobile) setOpenMobile(true)
+    else setOpen(true)
+  }, [isMobile, setOpen, setOpenMobile])
  
 
   //setting the date range 
@@ -34,6 +49,7 @@ export default function Home() {
 
   return (
       <>
+      <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden">
 
         <header className="shrink-0 bg-gray-100 font-sans">
           <div className="mx-auto flex h-16 w-full items-center gap-8 px-4 sm:px-6 lg:px-8 ">
@@ -129,7 +145,12 @@ export default function Home() {
             </div>
           </div>
         </main>
-        <AppSidebar tweet = {selected} />
+
+        <div className="absolute top-20 right-3 z-[1000] rounded-md bg-gray-100 shadow-sm">
+          <SidebarTrigger />
+        </div>
+      </div>
+      <AppSidebar tweet = {selected} />
 
       </>
   );
