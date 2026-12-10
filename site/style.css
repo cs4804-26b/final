@@ -1,30 +1,5 @@
-a {
-    padding: 0.2rem;
-}
-
-a:hover {
-    color: blue;
-}
-
-a[aria-disabled="true"] {
-    text-decoration: underline;
-}
-
 svg {
     min-width: 0px;
-}
-
-#layout {
-    margin: 1.5rem;
-}
-
-#nav {
-    flex: 0 0 100%;
-    display: flex;
-    flex: 0;
-    gap: 2rem;
-    align-items: end;
-    border-bottom: black solid 2px;
 }
 
 #primary {
@@ -36,17 +11,62 @@ svg {
 #main {
     flex: 5 5;
     min-width: 0;
-}
-
-#sidebar {
-    flex: 1 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+    margin: 1.5rem;
 }
 
 #overview {
     margin-right: auto;
     font-size: 2rem;
     color: black;
+}
+
+body {
+    margin:0;
+}
+
+#nav {
+    background-color: #4d79a7;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    align-items: stretch;
+    height: 100%;
+}
+
+#nav a {
+    color:white;
+    text-decoration: none;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s, background-color 0.2s;
+}
+#nav a:hover {
+    background-color: #223a54;
+}
+
+#sidebar {
+    /* flex: 1 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; */
+    
+    background-color: #f1f6f7;
+    padding: 1.5rem;
+}
+
+#sidebar form {
+    flex: 1 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 15px;
+}
+
+#sidebar form p {
+    margin: 0;
+}
+
+fieldset {
+    background-color: #fff;
 }
