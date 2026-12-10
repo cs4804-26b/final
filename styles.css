@@ -50,7 +50,16 @@ canvas {
 }
 
 .popup h2 {
-  font-size: 21px;
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #a9acc4
+}
+
+.popup h3 {
+  font-size: 18px;
+  font-weight: 300;
 }
 
 .popup header h1 {
@@ -59,11 +68,10 @@ canvas {
   padding-block: .5rem;
 }
 
-.popup header button {
+.icon-button {
   display: grid;
   justify-items: center;
   align-items: center;
-  width: 4rem;
   flex-shrink: 0;
   background: #101523;
   border: none;
@@ -73,33 +81,56 @@ canvas {
   transition: color 0.2s ease;
 }
 
-.popup header svg {
+.icon-button svg {
   width: 12px;
   height: 12px;
-  color: #858585;
   flex-shrink: 0;
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.popup header button:hover svg {
-  transform: scale(1.15);
+.icon-button:hover svg { 
+  transform: scale(1.15); 
+
+}
+.icon-button:active svg { 
+  transform: scale(0.97); 
 }
 
-.popup header button:active svg {
-  transform: scale(0.97);
-}
-
-.popup header button svg path {
+.icon-button svg path {
   stroke: #858585;
   transition: stroke 0.2s ease;
 }
 
-.popup header button:hover svg path {
-  stroke: #b7b7b7;
+.icon-button:hover svg path { stroke: #b7b7b7; }
+.icon-button:active svg path { stroke: #ffffff; }
+
+.popup header .icon-button { 
+  width: 4rem; 
 }
 
-.popup header button:active svg path {
-  stroke: #ffffff;
+#menu-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1.5rem;
+  outline: 1px solid #85858580;
+  box-shadow: 4px 4px 15px 0px rgba(0, 0, 0, 0.25);
+}
+
+#menu-popup {
+  width: min(50rem, 100vw);
+}
+
+#menu-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.popup.left {
+  left: 0;
+  right: auto;
 }
 
 .popup article {
@@ -111,6 +142,10 @@ canvas {
 
 .popup article>* {
   margin-top: 1rem;
+}
+
+.popup article h2 {
+  margin-top: 1.5rem;
 }
 
 .popup ul {

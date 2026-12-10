@@ -7,6 +7,12 @@ const hidePopup = _ => {
     visible.classList.add("hidden");
 };
 
+/** Maps a 0-10 rating to a color from red (low) through yellow to green (high). */
+const ratingColor = rating => {
+  const t = Math.max(0, Math.min(1, (rating - 4) / 4)); // 4 or below = 0, 8 or above = 1
+  return `hsl(${t * 120}, 70%, 65%)`;
+};
+
 /**
  * Shows the movie popup with information about the given movie.
  * @param movie {Movie} The movie to show information about.
@@ -25,7 +31,9 @@ const showMoviePopup = movie => {
   overview.textContent = movie.overview;
 
   const score = popup.querySelector("#score");
-  score.textContent = movie.score + " / 10";
+  score.textContent = movie.score.toFixed(2) + " / 10"; //round to 2 decimals
+  score.style.background = ratingColor(movie.score);
+  if (movie.votes === 0) score.style.background = "#858585";
 
   const genres = popup.querySelector("#genres");
   genres.replaceChildren(...movie.genres.map(genre => {
@@ -67,9 +75,12 @@ window.addEventListener("load", _ => {
   map.onClick(showPopup);
   map.init();
 
-  const closeButtons = document.querySelectorAll(".popup header button");
+  const closeButtons = document.querySelectorAll(".popup:not(#menu-popup) header button");
   for (const button of closeButtons) {
     button.addEventListener("click", hidePopup);
     button.addEventListener("click", map.deselect);
   }
+  const menuPopup = document.getElementById("menu-popup");
+  document.getElementById("menu-button").addEventListener("click", _ => menuPopup.classList.remove("hidden"));
+  menuPopup.querySelector("header button").addEventListener("click", _ => menuPopup.classList.add("hidden"));
 });
