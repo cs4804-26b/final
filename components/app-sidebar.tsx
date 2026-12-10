@@ -113,7 +113,7 @@ export function AppSidebar({ tweet }: {tweet: Point | null}) {
                             <SidebarGroupLabel>Message Topics</SidebarGroupLabel>
                             <SidebarGroupContent>
                                 <div>{tweet.topic ?? "Unknown"}</div>
-                                <div>{tweet.topic_alt ?? "Unknown"}</div>
+                                <div>{tweet.topic_alt ?? " "}</div>
                             </SidebarGroupContent>
                         </SidebarGroup> 
 
