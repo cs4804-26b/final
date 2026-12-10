@@ -187,7 +187,7 @@
             });
         });
 
-    
+
     }
 
     function renderGroups() {
@@ -518,7 +518,7 @@
     ${fmt(count.total)} matched listing records
     Yes: ${fmt(count.Yes)} · Maybe: ${fmt(count.Maybe)} · No: ${fmt(count.No)}`;
             });
-            
+
         const minZoom = 0.4;
 
         const zoom = d3.behavior.zoom()
