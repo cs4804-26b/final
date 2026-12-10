@@ -68,6 +68,8 @@ window.addEventListener("load", _ => {
   map.init();
 
   const closeButtons = document.querySelectorAll(".popup header button");
-  for (const button of closeButtons)
+  for (const button of closeButtons) {
     button.addEventListener("click", hidePopup);
+    button.addEventListener("click", map.deselect);
+  }
 });
