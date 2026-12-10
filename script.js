@@ -1,6 +1,6 @@
 /* Beyond the Listing — D3 3.5.6, no external network dependencies. */
 const votes = ['Yes','Maybe','No'];
-const colors = {Yes:'#297a65', Maybe:'#a76d18', No:'#68798d', Unknown:'#a6a9a6'};
+const colors = { Yes: '#287653', Maybe: '#8a5b00', No: '#687784', Unknown: '#a6a9a6' };
 const refs = ['I','II','III','I/II','Mixed reference','Unresolved name','No exact match','Missing name'];
 const refColors = {'I':'#a95343','II':'#c08a3d','III':'#557ea0','I/II':'#9574a2','Mixed reference':'#a098a5','Unresolved name':'#8d9c91','No exact match':'#b5bdb5','Missing name':'#d2d8d2'};
 const matched = new Set(['I','II','III','I/II','Mixed reference']);
@@ -173,7 +173,7 @@ function scoreCategory(score) {
 }
 
 function renderVoteComparison() {
-  const categories = ['No', 'Maybe', 'Yes'];
+  const categories = ['Yes', 'Maybe', 'No'];
 
   const rows = records.filter(record =>
     Array.isArray(record.scores) &&
@@ -263,9 +263,7 @@ function renderVoteComparison() {
       const n = subset.length;
       const rowPercent = rowTotal ? 100 * n / rowTotal : 0;
       const intensity = Math.sqrt(n / maxCount);
-      const agreementCell = actual === average;
-      const base = agreementCell ? '#277359' : '#b47822';
-      const fill = d3.interpolateRgb('#f2f4ef', base)(intensity);
+      const fill = d3.interpolateRgb('#f2f4ef', colors[average])(intensity);
       const x = left + column * cell;
       const y = top + row * cell;
 
@@ -276,7 +274,8 @@ function renderVoteComparison() {
         .attr('height', cell - 6)
         .attr('rx', 10)
         .attr('fill', fill)
-        .attr('stroke', '#d9e1d7');
+        .attr('stroke', actual === average ? '#203b32' : '#d9e1d7')
+        .attr('stroke-width', actual === average ? 2.5 : 1)
 
       const message =
         `Tertiary vote: ${actual}; average-score category: ${average}. ` +
@@ -308,7 +307,7 @@ function renderVoteComparison() {
     'vote-comparison-detail',
     `${fmt(mismatchCount)} of ${fmt(rows.length)} complete records ` +
     `(${mismatchPercent.toFixed(1)}%) received different categories from ` +
-    `the tertiary vote and average score. Green cells match; gold cells differ.`
+    `the tertiary vote and average score. Cell color shows the average-score category; darker cells contain more records. The outlined diagonal shows matching categories.`
   );
 }
 
