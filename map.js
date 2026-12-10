@@ -266,12 +266,6 @@ const drawLink = link => {
   context.strokeStyle = link.collection == null //set link color to white
     ? "rgba(255, 255, 255, .2)"
     : withAlpha(colorOf(link.collection), 0.5);
-  // context.lineWidth = Math.max(0.01, link.weight ** 1.3 * 10 - .3) * scale;
-  // context.lineWidth = (link.weight < .3
-  //   ? 0.01
-  //   : link.weight < 1
-  //     ? link.weight - .3
-  //     : link.weight * 4 - 3.3) * 5 * scale;
   context.lineWidth = link.weight ** 1.3 * 15 * scale;
   context.stroke();
 };
@@ -448,9 +442,8 @@ export const init = async _ => { //async to wait for CSV to finish loading
   fillScreenWithCanvas();
   window.addEventListener("resize", fillScreenWithCanvas);
 
-  const mp = loadMovies("tmdb_mega.csv");
+  await loadMovies("tmdb_mega.csv");
   await loadEdges("tmdb_precomputed_nodes.csv");
-  await mp; // load both at once and ensure that everyting is actually loaded before continuing
 
   //scales calculated/built after loading, since they depend on the largest weight in the file
   maxWeight = d3.max(links, link => link.weight); //returns largest weight in thr array
@@ -461,8 +454,7 @@ export const init = async _ => { //async to wait for CSV to finish loading
     .force("link", d3.forceLink(links) //springs between connected nodes
       .id(node => node.id) //match numbers in source/target to nodes
       .distance(100) //resting length
-      .strength(link => link.weight > .8 ? 1 : link.weight * .3)
-    ) //how hard it pulls to the length
+      .strength(link => link.weight > .8 ? 1 : link.weight * .3)) //how hard it pulls to the length
     .force("charge", d3.forceManyBody().strength(-400)) //force that makes every node repel every other node
     .force("collide", d3.forceCollide(node => node.r + 5)) //circles of radius r+5 can't overlap
     .force("center", d3.forceCenter()) //keep whole graph centered at (0,0)
