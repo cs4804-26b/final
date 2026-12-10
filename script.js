@@ -18,6 +18,13 @@ const text = (id,v) => {$(id).textContent=v;};
 const count = (rows,key,val) => rows.filter(r=>r[key]===val).length;
 let records=[], meta={}, flow={vote:'All',ref:'All'}, trail=[], revealed=false, unitVote='All';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const storyHeader = document.querySelector('.top');
+const storyMain = $('top');
+function sizeStorySections() {
+  storyMain.style.setProperty('--story-header-height', storyHeader.getBoundingClientRect().height + 'px');
+}
+sizeStorySections();
+if ('ResizeObserver' in window) new ResizeObserver(sizeStorySections).observe(storyHeader);
 const tooltip = document.createElement('div');tooltip.className='tooltip';tooltip.hidden=true;document.body.appendChild(tooltip);
 function tip(s){tooltip.textContent=s;tooltip.hidden=false;moveTip();}
 function moveTip(){if(!d3.event || !('clientX' in d3.event)) return;tooltip.style.left=Math.min(d3.event.clientX+12,window.innerWidth-tooltip.offsetWidth-8)+'px';tooltip.style.top=Math.max(6,Math.min(d3.event.clientY+15,window.innerHeight-tooltip.offsetHeight-8))+'px';}
@@ -31,7 +38,9 @@ function init(data){records=data.records;meta=data.meta;
   const named = records.filter(record => record.species);
   const speciesCount = new Set(named.map(record => record.species)).size;
   const namesAvailable = records.some(record => Object.hasOwn(record, 'species'));
-  text('species-count', namesAvailable ? fmt(speciesCount) : 'Unavailable');
+  text('species-count-accessible', namesAvailable ? fmt(speciesCount) + ' ' : 'Count unavailable. ');
+  if (namesAvailable) animateStoryCount($('species-count'), speciesCount);
+  else text('species-count', 'Unavailable');
   text('species-scope', namesAvailable
     ? `Based on ${fmt(named.length)} of ${fmt(records.length)} collected records with an assigned species-level name.`
     : 'Scientific names are unavailable in this export.');
@@ -47,6 +56,72 @@ function init(data){records=data.records;meta=data.meta;
   renderFlow();
   renderTax();
   renderFeatures();
+  const onlineCount = $('online-ad-count');
+  animateStoryCount(onlineCount, Number(onlineCount.dataset.count));
+  animatePlatformChart();
+  initFloatingStoryLink();
+}
+
+function animateStoryCount(counter, total) {
+  counter.textContent = fmt(total);
+  if (reduceMotion || !('IntersectionObserver' in window) || !total) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / 900));
+      counter.textContent = fmt(Math.round(total * progress * (2 - progress)));
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    counter.textContent = '0';
+    requestAnimationFrame(frame);
+  }, {threshold: 0.35});
+  observer.observe(counter);
+}
+
+function animatePlatformChart() {
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const chart = $('online-platform-chart');
+  chart.classList.add('bars-pending');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    chart.classList.remove('bars-pending');
+  }, {threshold: 0.2});
+  observer.observe(chart);
+}
+
+function initFloatingStoryLink() {
+  const bubble = $('story-float-next');
+  const previousBubble = $('story-float-prev');
+  const sections = [...storyMain.querySelectorAll(':scope > section')];
+  storyMain.classList.add('story-floating');
+  let scheduled = false;
+  function update() {
+    scheduled = false;
+    const threshold = storyHeader.getBoundingClientRect().bottom + 12;
+    const currentIndex = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold));
+    const current = sections[currentIndex];
+    const previous = sections[currentIndex - 1];
+    const next = current.querySelector('.story-next');
+    previousBubble.hidden = !previous;
+    if (previous) previousBubble.setAttribute('href', '#' + previous.id);
+    bubble.hidden = !next;
+    if (next) {
+      bubble.setAttribute('href', next.getAttribute('href'));
+      bubble.setAttribute('aria-label', next.getAttribute('aria-label'));
+    }
+  }
+  function scheduleUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', scheduleUpdate, {passive: true});
+  window.addEventListener('resize', scheduleUpdate);
+  update();
 }
 
 const liveStatuses = [
