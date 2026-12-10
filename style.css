@@ -12,9 +12,9 @@
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
   gap:16px;max-width:830px;margin-bottom:20px
 }
-.story-facts article,.story-sample{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.story-facts strong,.story-sample strong{display:block;color:var(--green);font:normal clamp(42px,7vw,72px)/1 Georgia,serif}
-.story-facts article>p:first-of-type{margin:10px 0}
+.story-facts article,.story-facts-card,.story-sample{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.story-facts strong,.story-facts-card strong,.story-sample strong{display:block;color:var(--green);font:normal clamp(42px,7vw,72px)/1 Georgia,serif}
+.story-facts article>p:first-of-type,.story-facts-card>p:first-of-type{margin:12px 0}
 .story-facts .story-source{margin:0}
 .story-sample{max-width:830px;margin:20px 0}
 #species-count{font-variant-numeric:tabular-nums}
@@ -510,11 +510,8 @@ footer {
   mask-image: linear-gradient(to right, transparent 22%, #000 56%);
   pointer-events: none;
 }
-.globe-screen::after { display: none; }
 .online-story-layout { display: grid; grid-template-columns: minmax(220px,.8fr) minmax(0,1.65fr); gap: 24px; align-items: center; }
-.story-facts-card { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
-.story-facts-card strong { display: block; color: var(--green); font: normal clamp(42px,7vw,72px)/1 Georgia,serif; font-variant-numeric: tabular-nums; }
-.story-facts-card > p:first-of-type { margin-top: 12px; }
+.story-facts-card strong { font-variant-numeric: tabular-nums; }
 .platform-figure { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .platform-parts { --plot-height: clamp(126px,24vh,230px); display: flex; gap: 6px; margin: 16px 0 8px; }
 .platform-axis { display: flex; height: var(--plot-height); flex-direction: column; justify-content: space-between; color: var(--muted); font-size: .68rem; line-height: 1; text-align: right; }

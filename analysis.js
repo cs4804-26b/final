@@ -74,17 +74,18 @@
             .attr('aria-label', title);
     }
 
-    function addLegend(containerId) {
-        const container = $(containerId);
-        container.replaceChildren();
+    function makeLegend() {
+        const legend = document.createElement('div');
+        legend.className = 'analysis-legend';
         votes.forEach(vote => {
             const item = document.createElement('span');
             item.className = 'analysis-legend-item';
             const swatch = document.createElement('i');
             swatch.style.backgroundColor = colors[vote];
             item.append(swatch, document.createTextNode(vote));
-            container.append(item);
+            legend.append(item);
         });
+        return legend;
     }
 
     function stackedBars(id, data, title) {
@@ -143,16 +144,7 @@
             });
         });
 
-        const legend = document.createElement('div');
-        legend.className = 'analysis-legend';
-        votes.forEach(vote => {
-            const item = document.createElement('span');
-            item.className = 'analysis-legend-item';
-            const swatch = document.createElement('i');
-            swatch.style.backgroundColor = colors[vote];
-            item.append(swatch, document.createTextNode(vote));
-            legend.append(item);
-        });
+        const legend = makeLegend();
         $(`${id}-legend`)?.remove();
         legend.id = `${id}-legend`;
         $(id).append(legend);
@@ -234,17 +226,7 @@
             );
         });
 
-        const legend = document.createElement('div');
-        legend.className = 'analysis-legend';
-        votes.forEach(vote => {
-            const item = document.createElement('span');
-            item.className = 'analysis-legend-item';
-            const swatch = document.createElement('i');
-            swatch.style.backgroundColor = colors[vote];
-            item.append(swatch, document.createTextNode(vote));
-            legend.append(item);
-        });
-        $('price-sales-chart').append(legend);
+        $('price-sales-chart').append(makeLegend());
     }
 
     function renderLocations() {
