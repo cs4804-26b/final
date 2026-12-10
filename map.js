@@ -293,6 +293,11 @@ const drawCollections = _ => {
     }
   }
 
+  const values = [...map.values()];
+  d3.forceSimulation(values)
+    .force("charge", d3.forceManyBody().strength(-80).distanceMax(400))
+    .stop().tick(5);
+
   const alpha = scale < .5 ? scale * 4 - 1 : 1;
   context.font = `${scale * 20}px "Hanken Grotesk", sans-serif`;
   context.lineWidth = scale * 3;
