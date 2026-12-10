@@ -164,7 +164,6 @@
     <script src="charts/ratings.js"></script>
     <script src="charts/oneSeasonRatings.js"></script>
     <script src="charts/streaming.js"></script>
-    <script src="charts/genreBar.js"></script>
     <div id="intro">
         <svg viewBox="0 0 1000 400" width="100%">
             <g transform="translate(100, 120)">
@@ -296,19 +295,18 @@
 
         let current = 0;
 
-        function show(i) {
-            current = i;
-            document.getElementById("prev").disabled = i === 0;
-            const nextButton = document.getElementById("next");
-            nextButton.disabled = false;
-            nextButton.textContent = i === slides.length - 1 ? "Finish" : "Next";
-            document.getElementById("sidebar-title").textContent = slides[i].title;
-            const chartArea = d3.select("#chart-area");
-            chartArea.selectAll("*").remove();
-            document.getElementById("step-label").textContent = slides[i].title;
-            document.getElementById("sidebar-content").innerHTML = "";
-            slides[i].draw(chartArea);
-        }
+    function show(i) {
+        current = i;
+        document.getElementById("prev").disabled = i === 0;
+        const nextButton = document.getElementById("next");
+        nextButton.disabled = false;
+        nextButton.textContent = i === slides.length - 1 ? "Finish" : "Next";
+        document.getElementById("sidebar-title").textContent = slides[i].title;
+        const chartArea = d3.select("#chart-area");
+        chartArea.selectAll("*").remove();
+        document.getElementById("sidebar-content").innerHTML = "";
+        slides[i].draw(chartArea);
+    }
 
         document.getElementById("prev").onclick = () => show(current - 1);
         document.getElementById("next").onclick = () => {
