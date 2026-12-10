@@ -84,7 +84,7 @@ class Movie {
     this.collection = object.collection_id
       ? this.collection = { id: object.collection_id, name: object.collection_name }
       : null;
-    this.r = NODE_RADIUS;
+    this.r = 5 + 2 * Math.sqrt(this.popularity);
   }
 
   addData(object) {
