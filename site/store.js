@@ -2,6 +2,11 @@ import m from "mithril"
 
 export const store = {
   filters: { year: 2024 },
+  view: {
+    order: ["age", "education", "income", "employment"],
+    where: {},
+    sort: "label",
+  },
   cache: new Map(),
 }
 

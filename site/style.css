@@ -6,38 +6,47 @@ a:hover {
     color: blue;
 }
 
-a:disabled {
+a[aria-disabled="true"] {
     text-decoration: underline;
+}
+
+svg {
+    min-width: 0px;
 }
 
 #layout {
     margin: 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    align-items: stretch;
 }
 
 #nav {
     flex: 0 0 100%;
     display: flex;
+    flex: 0;
     gap: 4rem;
     align-items: end;
     border-bottom: black solid 2px;
 }
 
+#primary {
+    flex: 1;
+    display: flex;
+    gap: 2rem;
+}
+
 #main {
-    flex: 5;
+    flex: 5 5;
+    min-width: 0;
 }
 
 #sidebar {
-    flex: 1;
+    flex: 1 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 #overview {
     margin-right: auto;
     font-size: 2rem;
-    font: black;
+    color: black;
 }

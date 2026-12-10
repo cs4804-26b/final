@@ -1,0 +1,46 @@
+{
+  "age": {
+    "title": "Age",
+    "variable": "CATAG6",
+    "categories": [
+      { "code": 1, "label": "12-17" },
+      { "code": 2, "label": "18-25" },
+      { "code": 3, "label": "26-34" },
+      { "code": 4, "label": "35-49" },
+      { "code": 5, "label": "50-64" },
+      { "code": 6, "label": "65+" }
+    ]
+  },
+  "education": {
+    "title": "Education (18+)",
+    "variable": "EDUHIGHCAT",
+    "categories": [
+      { "code": 1, "label": "Less than HS" },
+      { "code": 2, "label": "HS graduate" },
+      { "code": 3, "label": "Some college / Assoc." },
+      { "code": 4, "label": "College graduate" },
+      { "code": 5, "label": "Age 12-17 (n/a)" }
+    ]
+  },
+  "income": {
+    "title": "Total family income",
+    "variable": "INCOME",
+    "categories": [
+      { "code": 1, "label": "< $20k" },
+      { "code": 2, "label": "$20k-$50k" },
+      { "code": 3, "label": "$50k-$75k" },
+      { "code": 4, "label": "$75k+" }
+    ]
+  },
+  "employment": {
+    "title": "Employment (18+)",
+    "variable": "IRWRKSTAT18",
+    "categories": [
+      { "code": 1, "label": "Full time" },
+      { "code": 2, "label": "Part time" },
+      { "code": 3, "label": "Unemployed" },
+      { "code": 4, "label": "Other / not in labor force" },
+      { "code": 99, "label": "Age 12-17 (n/a)" }
+    ]
+  }
+}
