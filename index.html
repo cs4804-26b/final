@@ -119,11 +119,44 @@
         }
 
         #chart-area {
+            display: flex;
+            justify-content: center;
             width: 80%;
             height: 100%;
             min-height: 0;
             padding: 30px;
             overflow-y: auto;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        .slide-content > div {
+            width: 100%;
+        }
+
+        .slide-graph {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chart-title {
+            width: 100%;
+            margin: 0 0 20px;
+            color: var(--text);
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-align: center;
         }
 
         #sidebar {
@@ -303,7 +336,11 @@
             document.getElementById("sidebar-title").textContent = slides[i].title;
             const chartArea = d3.select("#chart-area");
             chartArea.selectAll("*").remove();
-            slides[i].draw(chartArea);
+            const chartContent = chartArea.append("div").attr("class", "slide-content");
+            chartContent.append("h2")
+                .attr("class", "chart-title")
+                .text(slides[i].title);
+            slides[i].draw(chartContent.append("div").attr("class", "slide-graph"));
         }
 
         document.getElementById("prev").onclick = () => show(current - 1);
