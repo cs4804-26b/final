@@ -6,12 +6,24 @@ import { MapView } from "@/components/map-view"
 import { useState } from "react"
 import * as d3 from "d3"
 import { DAY, start } from "@/lib/days"
+import { SidebarProvider } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+import type { Point } from "@/components/tweet-coordinates"
 
 const format = d3.utcFormat("%a, %b %d")
 
 export default function Home() {
+  // for slider
   const [range, setRange] = useState <{ startDate: number; numDays: number } | null>(null)
   const [day, setDay] = useState(0)
+
+  //side panel
+  const [selected, setSelected] = useState<Point | null> (null)
+
+    const handleSelectTweet = (p: Point) => {
+    setSelected(p)
+  }
+ 
 
   //setting the date range 
   const handleDateRange = (min: number, max: number) => {
@@ -93,7 +105,7 @@ export default function Home() {
         </header>
 
         <main className="relative min-h-0 w-full flex-1">
-          <MapView day={day} start={range?.startDate ?? null} onExtent={handleDateRange}/>
+          <MapView day={day} start={range?.startDate ?? null} onExtent={handleDateRange} onSelect={handleSelectTweet}/>
 
           <div className="absolute bottom-8 left-1/2 z-[1000] w-3/7 -translate-x-1/2 flex items-center justify-end md:justify-between bg-gray-100 py-5 rounded-md px-3">
             <div className={"mb-2 text-center text-sm font-medium text-gray-600"}>
@@ -117,11 +129,7 @@ export default function Home() {
             </div>
           </div>
         </main>
-
-
-
-
-
+        <AppSidebar tweet = {selected} />
 
       </>
   );

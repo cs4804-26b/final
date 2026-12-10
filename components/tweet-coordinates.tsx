@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useMemo, useState } from "react"
+import { useEffect, useRef, useMemo, useState, useContext } from "react"
 import { useMap } from "react-leaflet"
 import L from "leaflet"
 import * as d3 from "d3"
 import { DAY } from "@/lib/days"
+import { SelectTweetContext } from "./map-view"
 
 const TWEETS_URL = "/data/disasterloc_tweet_content_fixed.jsonl"
 
@@ -145,12 +146,13 @@ export default function PlotTweets({ onSelect, day, start, onExtent }: Props) {
     const map = useMap()
     const gRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null)
     const [points, setPoints] = useState<Point[]>([])
+    const selectFromContext = useContext(SelectTweetContext)
 
-    const onSelectRef = useRef(onSelect)
+    const onSelectRef = useRef(onSelect ?? selectFromContext)
     const onExtentRef = useRef(onExtent)
 
     useEffect(() => {
-        onSelectRef.current = onSelect
+        onSelectRef.current = onSelect ?? selectFromContext
         onExtentRef.current = onExtent
     }, [onSelect, onExtent])
 
@@ -228,6 +230,7 @@ export default function PlotTweets({ onSelect, day, start, onExtent }: Props) {
                         .attr("r", 0)
                         .style("cursor", "pointer")
                         .on("click", (_, p) => onSelectRef.current?.(p))
+                        .style("pointer-events", "auto")
 
                     c.append("title").text((p) => `${p.location}: ${p.text}`)
                     c.attr("r", 5)
