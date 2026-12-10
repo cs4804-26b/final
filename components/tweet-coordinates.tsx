@@ -176,9 +176,9 @@ export default function PlotTweets({ onSelect }: Props) {
 
         return () => {
             cancelled = true
-            map.off("zoomed viewreset", update)
+            map.off("zoomend viewreset", update)
             g.remove()
-            renderer.remove
+            renderer.remove()
         }
 
     }, [map])
