@@ -260,14 +260,10 @@
             nextButton.disabled = false;
             nextButton.textContent = i === slides.length - 1 ? "Finish" : "Next";
             document.getElementById("sidebar-title").textContent = slides[i].title;
-            // const chartArea = d3.select("#chart-area");
+            const chartArea = d3.select("#chart-area");
             chartArea.selectAll("*").remove();
             document.getElementById("step-label").textContent = slides[i].title;
             slides[i].draw(chartArea);
-
-            const area = d3.select("#chart-area");
-            area.selectAll("*").remove(); // reset so that the chart is redrawn each time
-            slides[i].draw(area);
         }
 
         document.getElementById("prev").onclick = () => show(current - 1);
