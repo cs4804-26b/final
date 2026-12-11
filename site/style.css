@@ -74,4 +74,76 @@ fieldset {
 /* info page */
 #info {
     margin: 2rem;
+    align-items: center;
+}
+
+#project-statement {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#project-statement p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background-color: #f1f6f7;
+    border-color: #223a54;
+    border-radius: 5px;
+    border-width: 1px;
+    border-style: solid;
+
+    width: 50%;
+    padding: 1%;
+}
+
+.question {
+    display:flex;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+
+    padding: 1%;
+
+    background-color: #fff;
+    border-color: #223a54;
+    border-radius: 5px;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.question:hover{
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2) ;
+}
+
+.question i {
+    border-right: solid #000 1px;
+    padding-right: 1%;
+    font-size: 1.5rem;
+}
+
+.question span {
+    padding-left: 1%;
+}
+
+.question-details a {
+    background-color: #f5ecd7;
+    color: #2e1e0d;
+
+    border-color: #2e1e0d;
+    border-radius: 5px;
+    border-width: 1px;
+    border-style: solid;
+
+    margin-right: 5px;
+    padding: 5px;
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.question-details a:hover {
+    background-color: #2e1e0d;
+    color: #f5ecd7;
 }

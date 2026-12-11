@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>CS4804 Final - About</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <script type="importmap">
     { "imports": {
       "mithril": "https://esm.unpkg.com/mithril@2.3.8/mithril.js",
@@ -22,26 +23,59 @@
     </script>
     <div id="info">
         <div id="about">
-        <p> Our project includes several interactive visualizations that allow the user to explore different aspects of the NSDUH datasets from 2024 and 2025.</p>
-        <p>Specifically, we explore the questions of: </p>
-        <ul>
-            <li>How does substance use prevalence differ between individuals with and without mental health conditions?</li>
-            <li>Which demographic groups experience higher rates of substance use disorders?</li>
-            <li>What proportion of individuals with substance use disorders receive treatment?</li>
-            <li>What are the most commonly reported barriers to receiving treatment?</li>
-        </ul>
+        <div id="project-statement"> 
+            <p>
+                Our project includes several interactive visualizations that allow the user to explore different aspects of the NSDUH datasets from 2024 and 2025.
+            </p>
+        </div>
+        <h3>Exploratory questions</h3>
+        <div id="questions-list">
+            <div class="question">
+                <i class="bi bi-1-circle"></i>
+                <span class="question-details">
+                    <span>How does substance use prevalence differ between individuals with and without mental health conditions?</span>
+                    <br><br>
+                    <a href="../#/gap"> Gap by substance </a>
+                    <a href="../#/severity"> Use by severity </a>
+                </span>
+            </div>
+            <div class="question">
+                <i class="bi bi-2-circle"></i>
+                <span class="question-details">
+                    <span>Which demographic groups experience higher rates of substance use disorders?</span>
+                    <br><br>
+                    <a href="../#/groups"> Rates by group </a>
+                </span>
+            </div>
+            <div class="question">
+                <i class="bi bi-3-circle"></i>
+                <span class="question-details">
+                    <span>What proportion of individuals with substance use disorders receive treatment?</span>
+                    <br><br>
+                    <a href="../#/q3"> Treatment for those with disorders </a>
+                </pan>
+            </div>
+            <div class="question">
+                <i class="bi bi-4-circle"></i>
+                <span class="question-details">
+                    <span>What are the most commonly reported barriers to receiving treatment?</span>
+                    <br><br>
+                    <a href="../#/q4"> Barriers to receiving treatment </a>
+                </span>
+            </div>
+        </div>
         </div>
         <div id="links">
-            <h4>Project Output</h4>
+            <h3>Project Output</h3>
             <a id="screencast" href="">Video will be embedded here</a>
-            <h4>Our Processed Data</h4>
+            <h3>Our Processed Data</h3>
             <ul>
             <li><a id="site-data" href="https://github.com/grey-crane/final/tree/main/site/data"
                  target="_blank" rel="noreferrer nofollow">Data Used in the Site</a></li>
             <li><a id="site-data" target="_blank" href="https://github.com/grey-crane/final/tree/main/raw-data">
                 Data Artifacts from Cleaning and Processing the Data</a></li>
             </ul>
-            <h4>Data Sources</h4>
+            <h3>Data Sources</h3>
             <ul>
                 <li><a id="2024-data" href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024"
                     target="_blank" rel="noreferrer nofollow">2024 NSDUH Data</a></li>
