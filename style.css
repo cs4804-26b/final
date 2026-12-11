@@ -8,3 +8,8 @@
 #comparison{margin-top:16px}
 #sourcePage a{color:#225d91}
 @media(max-width:550px){section{padding:10px}#map{gap:2px}.tile{font-size:9px;gap:1px}.tile-value{font-size:7px}.barrow{grid-template-columns:92px 1fr 56px;gap:6px}}
+
+.age-heading{font-size:13px;font-weight:bold;margin:14px 0 2px;color:#17252d}
+.age-heading~.barrow{margin:4px 0}.age-heading~.barrow .track{height:20px}
+
+#scatterSection,.resources{margin:24px 0}#scatter{max-width:900px;margin:auto}#scatter svg{display:block;width:100%;height:auto;font:12px Arial,sans-serif;fill:#53616a}#scatter circle{cursor:pointer}#scatter circle:hover,#scatter circle:focus{stroke:#17252d;stroke-width:3;outline:none} .data-links a{color:#225d91;line-height:2} .resources h2:not(:first-child){margin-top:22px}

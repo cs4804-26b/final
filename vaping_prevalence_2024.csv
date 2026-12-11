@@ -1,0 +1,53 @@
+state,state_name,year,adult_vaping_percent,source
+AK,Alaska,2024,8.4,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+AL,Alabama,2024,9.9,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+AR,Arkansas,2024,10.7,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+AZ,Arizona,2024,8.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+CA,California,2024,6.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+CO,Colorado,2024,8.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+CT,Connecticut,2024,5.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+DC,District of Columbia,2024,4.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+DE,Delaware,2024,6.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+FL,Florida,2024,6.4,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+GA,Georgia,2024,7.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+HI,Hawaii,2024,9.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+IA,Iowa,2024,8.9,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+ID,Idaho,2024,8.0,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+IL,Illinois,2024,6.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+IN,Indiana,2024,9.2,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+KS,Kansas,2024,9.4,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+KY,Kentucky,2024,10.7,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+LA,Louisiana,2024,9.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MA,Massachusetts,2024,5.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MD,Maryland,2024,5.1,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+ME,Maine,2024,6.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MI,Michigan,2024,9.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MN,Minnesota,2024,7.1,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MO,Missouri,2024,8.2,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MS,Mississippi,2024,8.2,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+MT,Montana,2024,9.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NC,North Carolina,2024,7.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+ND,North Dakota,2024,7.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NE,Nebraska,2024,8.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NH,New Hampshire,2024,5.7,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NJ,New Jersey,2024,6.1,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NM,New Mexico,2024,8.2,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NV,Nevada,2024,9.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+NY,New York,2024,6.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+OH,Ohio,2024,9.0,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+OK,Oklahoma,2024,10.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+OR,Oregon,2024,7.8,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+PA,Pennsylvania,2024,7.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+RI,Rhode Island,2024,7.0,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+SC,South Carolina,2024,8.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+SD,South Dakota,2024,8.0,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+TN,Tennessee,2024,,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+TX,Texas,2024,7.9,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+US,United States,2024,8.0,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+UT,Utah,2024,6.9,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+VA,Virginia,2024,7.2,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+VT,Vermont,2024,5.9,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+WA,Washington,2024,7.6,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+WI,Wisconsin,2024,8.3,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+WV,West Virginia,2024,10.5,https://www.americashealthrankings.org/explore/measures/eciguse/CA
+WY,Wyoming,2024,10.7,https://www.americashealthrankings.org/explore/measures/eciguse/CA

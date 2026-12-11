@@ -9,9 +9,13 @@
 <body>
 <main>
   <h1>U.S. Vaping Trends by State</h1>
-  <p>Explore adult vaping prevalence and retail e-cigarette flavor sales. Click a state to update the linked chart.</p>
+  <p>Explore how reported nicotine use varies across states, age groups and survey periods. Compare vaping with cigarette smoking and examine the limited retail sales data.</p>
   <div id="filters">
-    <label>Map view <select id="view"><option value="prevalence">Adult vaping prevalence (2025)</option><option value="sales">Flavor sales (2026)</option></select></label>
+    <label>Map view <select id="view"><option value="prevalence">Adult vaping prevalence</option><option value="age">Nicotine vaping by age</option><option value="compare">Smoking vs. vaping</option><option value="change">Adult vaping change (2024–25)</option><option value="sales">Flavor sales (2026)</option></select></label>
+    <label id="yearFilter">Year <select id="year"><option value="recent">Latest available (2024–25)</option><option value="2025">2025</option><option value="2024">2024</option></select></label>
+    <label id="agePeriodFilter" hidden>Survey period <select id="agePeriod"><option value="2023-2024">2023–2024</option><option value="2022-2023">2022–2023</option></select></label>
+    <label id="ageFilter" hidden>Age group <select id="age"><option value="18+">18+</option><option value="12+">12+</option><option value="12-17">12–17</option><option value="18-25">18–25</option><option value="26+">26+</option></select></label>
+    <label id="compareFilter" hidden>Map measure <select id="compareMetric"><option value="vaping">Nicotine vaping (%)</option><option value="smoking">Cigarette use (%)</option><option value="gap">Vaping minus cigarette use (pp)</option></select></label>
     <label id="flavorFilter">Flavor <select id="flavor"><option>Menthol</option><option>Mint</option><option>Tobacco</option><option value="All Other">All Other Flavors</option><option>Clear/Other Cooling</option><option value="dominant">Largest reported flavor share</option></select></label>
     <label id="periodFilter">Period <select id="period"><option value="latest">June 14, 2026</option><option value="earlier">Earlier baseline (varies by state)</option></select></label>
     <label id="metricFilter">Measure <select id="mode"><option value="share">Share of unit sales (%)</option><option value="units_thousands">Units sold (thousands)</option></select></label>
@@ -33,9 +37,23 @@
       <p id="sourcePage" class="small"></p>
     </section>
   </div>
+  <section id="scatterSection" hidden>
+    <h2>How do cigarette use and nicotine vaping vary together?</h2>
+    <p class="small" id="scatterSummary"></p>
+    <div id="scatter" aria-label="Scatterplot comparing state cigarette and nicotine vaping prevalence"></div>
+    <p class="small">Select a point to highlight the corresponding state on the map and update its age breakdown. The diagonal marks equal prevalence; the two behaviors may overlap within individuals.</p>
+  </section>
   <p id="note"></p>
   <p id="extraNote" class="small"></p>
-  <p class="small">The two datasets measure different things and use different time periods. Flavor sales shares cannot be inferred from overall vaping prevalence.</p>
+  <p class="small">The datasets measure different things and use different time periods. Flavor sales shares cannot be inferred from overall vaping prevalence.</p>
+  <section class="resources">
+    <h2>What the data shows</h2>
+    <p>National survey estimates for 2023–2024 show a different age pattern for nicotine vaping and cigarette use: among adults aged 18–25, reported past-month vaping was 23.92% and cigarette use was 10.10%. Among adults aged 26 and older, the estimates were 7.64% and 15.27%, respectively. These are population estimates, not evidence that individual people switched between products.</p>
+    <p>Explore the smoking vs. vaping view to see whether these age patterns also appear within individual states. Use the change view to examine where adult vaping prevalence changed between 2024 and 2025, keeping missing years visible.</p>
+    <h2>Data and documentation</h2>
+    <p class="data-links"><a href="vaping_prevalence_2024.csv">2024 adult prevalence</a> · <a href="vaping_prevalence_2025.csv">2025 adult prevalence</a> · <a href="vaping_by_age.csv">Nicotine vaping by age</a> · <a href="smoking_by_age.csv">Cigarette use by age</a> · <a href="data.csv">Retail sales</a> · <a href="README.md">Documentation</a></p>
+    <!-- Add the final process book PDF link and narrated screencast embed here before submission. -->
+  </section>
 </main>
 <script src="data.js"></script>
 <script src="script.js"></script>
