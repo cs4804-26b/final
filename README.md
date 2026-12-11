@@ -7,7 +7,7 @@ Our project aims to analyze how people tweet before, during, and after disasters
 
 ### Project Links:
 - Website link: https://data-vis-final-weld.vercel.app/ 
-- Process Book: [Process Book](CS4804-Team-Name-Not-Found-Process-Book.pdf)
+- Process Book: [Process Book](https://github.com/sugie244/data-vis-final/blob/9c72a6553def81c11586524fca4abf2fa6e9c9a3/CS4804-Team-Name-Not-Foun-%20Process-Book.pdf)
 - Project Screencast: https://www.youtube.com/watch?v=ZqxPJMpAcDk 
 
 ### References:
