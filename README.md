@@ -7,7 +7,7 @@ http://127.0.0.1:5500/index.html
 
 Project Video Link
 ---
-https://wetransfer.com/downloads/3a7cb84893d55f0717b4f646ec1bd8ae20261211010201/0ff70f?t_exp=1797210122&t_lsid=09d11d2e-eac7-46af-b881-0452c4371b0e&t_network=link&t_rid=ZW1haWx8NjdhZmZmNzk2ZTQ3YzczOTVlNjFiNmVk&t_s=download_link&t_ts=1796950922
+https://youtu.be/8KTPctEUHVk
 
 
 Process Book Link
