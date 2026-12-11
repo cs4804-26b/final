@@ -73,6 +73,11 @@ function Dashboard() {
                       Information
                     </a>
                   </li>
+                  <li>
+                    <a className="text-gray-500 transition hover:text-gray-500/75" href="https://github.com/geoai-lab/DisasterLocDesc">
+                      Dataset
+                    </a>
+                  </li>
                 </ul>
               </nav>
 
