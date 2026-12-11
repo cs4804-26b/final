@@ -23,6 +23,6 @@ Mithril js handles the reactivity and routing within the SPA, using the route ch
 All charts are rendered with [d3](d3js.org).
 
 ### LLM Usage
-LLMs were used to speed up the process of cleaning and splitting the data using Python scripts. This kept our data processing reproducable without requring us to manually look through very large amounts of data with unknown shapes. Please see [scripts/](scripts/) for the various scripts that were generated and used by to process the data.
+LLMs were used to speed up the process of cleaning and splitting the data using Python scripts. This kept our data processing reproducable without requring us to manually look through large amounts of data with unknown structure. Please see [scripts/](scripts/) for the various scripts that were generated and used to process the data.
 
  They were also used to help brainstorm the site's structure, and providing code debugging and documentation lookup assistance.
