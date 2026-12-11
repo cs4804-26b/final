@@ -13,7 +13,7 @@ Interactive Website: https://covid19seirmodel.vercel.app/
 
 Project Screencast: https://www.youtube.com/watch?v=8cwIrVEf4dE
 
-Process Book: 
+Process Book: https://docs.google.com/document/d/1UtqZGvoKxSoW_SWoFGC2EL2f2-87VsUegQJmwnLkx5w/edit?usp=sharing 
 
 GitHub Repository: https://github.com/jimMC06/final-Creative-Team-Name
 
