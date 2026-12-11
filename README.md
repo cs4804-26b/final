@@ -12,7 +12,7 @@ https://youtu.be/8KTPctEUHVk
 
 Process Book Link
 ---
-file:///C:/Users/mikay/Downloads/College%20Majors%20and%20Potential%20Earnings.pdf 
+[file:///C:/Users/mikay/Downloads/College%20Majors%20and%20Potential%20Earnings.pdf ](https://docs.google.com/document/d/1bMgSdq3_4-5DW3Cxzp1A9x5SyM9PdQIaCT8Y2sxd_rM/edit?usp=sharing)
 
 Overview
 ---
