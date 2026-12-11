@@ -14,11 +14,11 @@ import sys
 
 import pandas as pd
 
-# ---------------- settings you can change ----------------
+
 MOVIES_FILE = "tmdb_movies.csv"
 COLLECTIONS_FILE = "tmdb_collections.csv"
 OUTPUT_FILE = "tmdb_mega.csv"
-# ---------------------------------------------------------
+
 
 
 def ensure_file(csv_path, script_path):
@@ -47,7 +47,7 @@ mega = mega.drop(columns=["movie_id"])  # same as id, so drop the duplicate
 mega["collection_id"] = mega["collection_id"].astype("Int64")
 mega["in_collection"] = mega["collection_id"].notna()
 
-# Sanity checks
+
 movies_with_collection = mega.loc[mega["in_collection"], "id"].nunique()
 unmatched = ~collections["movie_id"].isin(movies["id"])
 print(f"Movies file:       {movies['id'].nunique()} movies, {len(movies)} rows")
