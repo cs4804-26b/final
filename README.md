@@ -11,6 +11,7 @@ These functions and files were created by us.
 
 ---
 ### Process Book
+[Process Book (PDF)](process-book.pdf)
 
 ### Project Website (Github Pages)
 https://madison-shaw0.github.io/final-Towne-Rajkumar-Shaw-Trudel/
