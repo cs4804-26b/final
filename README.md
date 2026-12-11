@@ -13,7 +13,7 @@ Interactive Website: https://covid19seirmodel.vercel.app/
 
 Project Screencast: https://www.youtube.com/watch?v=8cwIrVEf4dE
 
-Process Book: https://docs.google.com/document/d/1UtqZGvoKxSoW_SWoFGC2EL2f2-87VsUegQJmwnLkx5w/edit?usp=sharing 
+Process Book: [View Process Book (PDF)](./process-book.pdf)
 
 GitHub Repository: https://github.com/jimMC06/final-Creative-Team-Name
 
@@ -68,7 +68,7 @@ These libraries provide the visualization and geographic functionality, while th
 References
 -
 
-d3 and Web Documentation:
+### d3 and Web Documentation:
 - https://d3js.org/
 - https://d3js.org/d3-geo/conic#geoAlbersUsa 
 - https://d3js.org/d3-scale 
@@ -76,12 +76,34 @@ d3 and Web Documentation:
 - https://d3js.org/d3-shape/line 
 - https://developer.mozilla.org/en-US/docs/Web/SVG/Element/marker 
 
-SEIR Model:
+### SEIR Model:
 - https://www.science.org/doi/10.1126/science.abb5793
 - https://medium.com/pythoneers/mastering-the-seir-model-a-comprehensive-guide-with-python-code-and-real-world-applications-da7584a4fb23 
 
-Parameter Tuning and Geographic Structure:
+### Parameter Tuning and Geographic Structure:
 - https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/hcp/planning-scenarios.html 
 - https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/cases-updates/burden.html 
 - https://www.acpjournals.org/doi/10.7326/M20-0504
 - https://www.goodrx.com/conditions/covid-19/how-long-do-covid-19-antibodies-stay-in-your-system?srsltid=AY6E962YrEFX_bLjKeZc92rWa63Xb2-l3g2vFpjEK6ubehmKZGGv0SoI 
+
+### Original Dataset
+The original datasets are stored in `rawData/`
+
+| Dataset | File | Source |
+|---|---|---|
+| Historical COVID-19 cases and deaths | `us-states.csv` | [The New York Times](https://github.com/nytimes/covid-19-data) |
+| Population | `NST-EST2025-ALLDATA.csv` | [U.S. Census Bureau](https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html) |
+| Geographic boundaries | `states-10m.json` | [U.S. Atlas (TopoJSON)](https://github.com/topojson/us-atlas) |
+| COVID-19 vaccinations | `vaccinations.csv` | [CDC Vaccination Data](https://data.cdc.gov/d/unsk-b7fc) |
+| State health characteristics | `brfss.csv` | [CDC BRFSS Prevalence Data](https://data.cdc.gov/d/dttw-5yxu) |
+| State behavioral characteristics | `health-behavior.csv` | [COVID States Project](https://github.com/kateto/covidstates) |
+
+### Rust libraries used:
+
+| Library | Documentation | Purpose |
+|---|---|---|
+| `csv` | [csv](https://github.com/BurntSushi/rust-csv) | Reading and writing CSV files |
+| `serde` | [serde](https://serde.rs/) | Serialization and deserialization |
+| `serde_json` | [serde_json](https://docs.rs/serde_json/) | Exporting JSON files |
+| `chrono` | [chrono](https://docs.rs/chrono/) | Date parsing and manipulation |
+| `anyhow` | [anyhow](https://docs.rs/anyhow/) | Error handling |
