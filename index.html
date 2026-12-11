@@ -546,17 +546,22 @@
             introTimeline.progress(1);
         };
 
+        // HARD CODE GRAPH DESCRIPTIONS HERE!!!
+
+        avg_rating_by_genre= "The distribution of genres for shows that were and were not cut short was relatively the same, with comedy and drama shows being the most common and kids shows having relatively lower ratings. We noticed that sci-fi and fantasy shows were more likely to be cut.";
+        cancellations_by_season_num = "Example text";
+        cancellations_by_streaming_service = "Netflix was the most common direct-streaming platform for both groups, but appeared much more often among canceled shows (82 vs. 20). Hulu and Prime video were also popular, with Hulu one cancellation ahead.";
 
 
         // ADD GRAPHS HERE !!!
         const slides = [
             {title: "Shows Cut Short", draw: cancellationOverview},
             {title: "Genre Popularity in Cancelled Shows", draw: barChartGenres, explanation: "Hover over the bars to learn more."},
-            {title: "Average Ratings of Cancelled Shows by Genre", draw: barChartGenreRatings, explanation: `Example Text`},
-            {title: "Cancellations by Number of Seasons", draw: seasonsChart, explanation: `Example Text`},
+            {title: "Average Ratings of Cancelled Shows by Genre", draw: barChartGenreRatings, explanation: avg_rating_by_genre},
+            {title: "Cancellations by Number of Seasons", draw: seasonsChart, explanation: cancellations_by_season_num},
             {title: "Ratings Before Cancellation (2+ Seasons)", draw: ratingsChart},
             {title: "Ratings Before Cancellation (1 Season)", draw: oneSeasonRatingsChart},
-            {title: "Cancellations by Streaming Service", draw: barChartStreamingServices, explanation: `Example Text`}
+            {title: "Cancellations by Streaming Service", draw: barChartStreamingServices, explanation: cancellations_by_streaming_service}
         ];
 
         let current = 0;
