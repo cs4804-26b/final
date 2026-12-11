@@ -24,6 +24,12 @@ https://madison-shaw0.github.io/final-Towne-Rajkumar-Shaw-Trudel/
 * Used GSAP for animations: 
     * https://github.com/greensock/GSAP 
     * https://gsap.com/resources/get-started
+ 
+ * Inspiration was pulled from the following visual essays:
+    * https://brooklyn-nine-nine-duos.vercel.app/
+    * https://pudding.cool/2024/11/sitters-standers/
 
 * Sources and References for charts
     * Bar Charts: https://observablehq.com/@d3/bar-chart/2
+    * Slope Chart: https://observablehq.com/@d3/slope-chart/3
+    * Box & Whisker Chart: https://observablehq.com/@spren9er/raincloud-plots-with-observable-plot
