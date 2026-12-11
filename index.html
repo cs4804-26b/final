@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            background: #f3f0ff;
+            color: #3c2f9d;
+            font-family: system-ui, sans-serif; 
+        }
+        header{
+            padding: clamp(2.5rem, 7vw, 5rem) 1.25rem; 
+            background:  #8789d6;
+            color: black; 
+            text-align: center; 
+        }
+        h1{
+            max-width: 22ch;
+            margin: 0 auto; 
+            font-size: clamp(2rem, 5vw, 3.75rem);
+            line-height: 1.1; 
+        }
+        header p {
+            max-width: 58ch; 
+            margin: 1rem auto 0; 
+            color: black; 
+            font-size: 1.125rem; 
+        }
+        main{
+            max-width: 1160px; 
+            margin: 0 auto; 
+            padding: 1.5rem 1rem 3rem; 
+        }
+        main section{
+            margin-bottom: 1.25rem; 
+            padding: clamp(1rem, 3vw, 2rem); 
+            background: white; 
+            border: 1px solid #8789d6; 
+            border-radius: 1.25rem; 
+            box-shadow: 0 8px 22px #f1eff4; 
+        }
+        h2{
+            margin: 0 0 1rem; 
+            color: black; 
+            text-align: center; 
+
+        }
+        #charts > p {
+            min-height: 3rem; 
+            margin: 0 0 1rem; 
+            padding: 0.75rem 1rem; 
+            background: #8789d6; 
+            border-radius: 0.75rem; 
+            color: black; 
+            font-weight: 600; 
+            text-align: center;
+        }
+        
+        #charts circle {
+            cursor: pointer;
+        }
+        #charts circle:hover,
+        #charts circle:focus-visible{
+            stroke-width: 2.5; 
+        }
+    </style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="Viewport" content="width=device-width, initial-scale=1.0">
+        <title> College Majors and Potential Earnings</title>
+    </head>
+    <body>
+        <header>
+            <h1> College Majors and Potential Earnings</h1>
+            <p> Which field of study had the highest median potential earnings?</p>
+            </header>
+
+            <main>
+                <section>
+                    <h2>What we found: </h2>
+                    <p>
+                    During the time this study was conducted, Engineering had the widest gap in median earnings between specific majors.
+                    This data is slightly outdated, as it is over 10 years old, but it is still interesting to see that Architecture
+                    had median earnings of $40,000, while Petroleum Engineering had median earnings of $110,000. This is a $70,000 gap!
+                    The next closest gap is in the Business category, at $29,000. This visualization shows the earning potential
+                    in different categories and how much pay can range between specific majors in the same category.
+                    </p>
+                </section>
+                <section>
+                    <h2> How to use:</h2>
+                    <p>
+                    In this visualization, each horizontal line represents a different category of college majors,
+                    and each dot represents a specific major. Each category has a different color for its dots.
+                    Within each category, the dots are on a gradient from light, representing lower pay,
+                    to dark, representing higher pay. Hover over or click on one of the dots to see the
+                    specific major it represents and the median earnings for that major.
+                </p>
+                </section>
+                <section>
+                    <h2> Explore potential earnings by field of study</h2>
+                    <div id="charts"></div>
+                </section>
+                <section>
+                    <h2>Project resource links</h2>
+                    <p><a href="recent-grads.csv" download>Download the data</a></p>
+                    <p> <a href="https://docs.google.com/document/d/1bMgSdq3_4-5DW3Cxzp1A9x5SyM9PdQIaCT8Y2sxd_rM/edit?usp=sharing">Read our process book</a></p>
+                    <p><a href="https://youtu.be/8KTPctEUHVk"> View our Screen Cast</p>
+                </section>
+            </main>
+            <script src="Https://cdn.jsdelivr.net/npm/d3@7"></script>
+            <script>
+                d3.csv("recent-grads.csv", function (row){
+                    return{
+                        major: row.Major,
+                        category: row.Major_category,
+                        earnings: Number(row.Median)
+                    };
+                })
+                .then(function (majors){
+                    const majorsBycategory = d3.group(majors, d => d.category)
+                    console.log("Majors loaded:", majors.length); 
+                    console.log("Categories", majorsBycategory.size); 
+                    console.log(majorsBycategory); 
+                    const width = 1000; 
+                    const left = 280; 
+                    const right = 35; 
+                    const top = 58; 
+                    const rowheight = 60; 
+                    const height = top + majorsBycategory.size * rowheight + 20;
+                    const categorycolors = [
+                        "#176a99", "#b53d38", "#257343", "#77449a","#a85812", "#087b7b", "#994766", "#515aa2","#626c1d", "#875335", "#2676b5", "#ad3857","#306e61", "#694992", "#955c19", "#536477"
+                    ]; 
+                    const formatearnings = d3.format("$,.0f"); 
+                    const x = d3.scaleLinear()
+                    .domain([0, d3.max(majors, d => d.earnings)])
+                    .nice()
+                    .range([left, width - right]); 
+                    const categories = Array.from(majorsBycategory, ([name, rows]) => {
+                        const [min, max] = d3.extent(rows, d => d.earnings); 
+                        return {name, rows, min, max, spread: max - min}; 
+                    }).sort((a, b) => b.spread - a.spread); 
+
+                    const chart = d3.select("#charts").style("overflow-x", "auto"); 
+                    const details = chart.append("p").text("Hover over a dot to see the major and median earning"); 
+                    const svg = chart.append("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").style("min-width", "820px").style("font", "14px system-ui, sans-serif").attr("aria-label", "median earnings by college major and field of study");
+                    svg.append("text").attr("x", left).attr("y", 17).attr("font-weight", "bold").text("Median earnings"); 
+                    svg.append("g").attr("transform", `translate(0, ${top - 8})`).call(d3.axisTop(x).ticks(6).tickFormat(d => `$${d / 1000}k`));
+
+                    categories.forEach((category, index) => {
+                        const y = top + index * rowheight + rowheight /2; 
+                        const color = categorycolors[index]; 
+                        const row = svg.append("g"); 
+                        row.append("text").attr("x", left - 15).attr("y", y).attr("text-anchor", "end").attr("dominant-baseline", "middle").text(category.name); 
+                        row.append("line").attr("x1", left).attr("x2", width - right).attr("y1", y).attr("y2", y).attr("stroke", "#e2e8f0"); 
+
+                        const lanes = [0, -10, 10, -20, 20]; 
+                        const lastxbylane = lanes.map(() => -Infinity); 
+                        const sortedmajors = [...category.rows].sort((a, b) => a.earnings - b.earnings); 
+
+                        sortedmajors.forEach(major => {
+                            const dotx = x(major.earnings); 
+                            let lane = lastxbylane.findIndex(lastx => dotx - lastx >= 10); 
+                            if (lane === -1){
+                                lane = d3.minIndex(lastxbylane); 
+                            }
+                            lastxbylane[lane] = dotx; 
+                            const realitiveearning = category.max === category.min ? 1 : (major.earnings - category.min) / category.spread; 
+                            const shade = d3.interpolateLab("#ffffff", color)(0.4 + realitiveearning *0.6); 
+                            const label = `${major.major} - ${formatearnings(major.earnings)}`; 
+                            const showdetails = () => details.text(label); 
+
+                            row.append("circle").attr("cx", dotx).attr("cy", y + lanes[lane]).attr("r", 4.5).attr("fill", shade).attr("stroke", color).attr("tabindex", 0).attr("aria-label", label).on("pointerenter", showdetails).on("click", showdetails).on("focus", showdetails).append("title").text(label);
+                        });
+                    }); 
+                })
+                .catch(function (error){
+                    console.error("could not load csv:", error)
+                })
+            </script>
+    </body>
+</html>
