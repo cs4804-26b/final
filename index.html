@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>U.S. Vaping Trends by State</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>U.S. Vaping Trends by State</h1>
+  <p>Explore adult vaping prevalence and retail e-cigarette flavor sales. Click a state to update the linked chart.</p>
+  <div id="filters">
+    <label>Map view <select id="view"><option value="prevalence">Adult vaping prevalence (2025)</option><option value="sales">Flavor sales (2026)</option></select></label>
+    <label id="flavorFilter">Flavor <select id="flavor"><option>Menthol</option><option>Mint</option><option>Tobacco</option><option value="All Other">All Other Flavors</option><option>Clear/Other Cooling</option><option value="dominant">Largest reported flavor share</option></select></label>
+    <label id="periodFilter">Period <select id="period"><option value="latest">June 14, 2026</option><option value="earlier">Earlier baseline (varies by state)</option></select></label>
+    <label id="metricFilter">Measure <select id="mode"><option value="share">Share of unit sales (%)</option><option value="units_thousands">Units sold (thousands)</option></select></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div id="visualizations">
+    <section>
+      <h2 id="mapTitle"></h2>
+      <p id="coverage" class="small"></p>
+      <div id="map" aria-label="United States state tile map"></div>
+      <div id="legend"></div>
+    </section>
+    <section>
+      <h2 id="chartTitle"></h2>
+      <p id="detail"></p>
+      <div id="chart"></div>
+      <p id="comparison" class="small"></p>
+      <button id="switchView" class="switch-view"></button>
+      <p id="sourcePage" class="small"></p>
+    </section>
+  </div>
+  <p id="note"></p>
+  <p id="extraNote" class="small"></p>
+  <p class="small">The two datasets measure different things and use different time periods. Flavor sales shares cannot be inferred from overall vaping prevalence.</p>
+</main>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
