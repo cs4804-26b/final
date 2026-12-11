@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useMemo, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useMap } from "react-leaflet"
 import L from "leaflet"
 import * as d3 from "d3"
 import { DAY } from "@/lib/days"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { DISTANCE_RINGS, EARTH_RADIUS_MI } from "@/lib/hospitals"
+import { normalizeTopic, topicColor } from "@/lib/topics"
 
 const TWEETS_URL = "/data/disasterloc_tweet_content_fixed.jsonl"
 
@@ -216,12 +217,6 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
         onHoverRef.current = onHover
     }, [onSelect, onExtent, onHover])
 
-    //one color per topic
-    const color = useMemo(() => {
-        const topics = Array.from(new Set(points.map((p) => p.topic ?? "Unknown")))
-        return d3.scaleOrdinal<string, string>(d3.schemeSet1).domain(topics)
-    }, [points])
-
     useEffect(() => {
         const pane = map.getPane("tweets") ?? map.createPane("tweets")
         pane.style.zIndex = "450"
@@ -300,7 +295,7 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
                 pane: "tweets",
                 radius: RADIUS,
                 ...OUTLINE,
-                fillColor: color(p.topic ?? "Unknown"),
+                fillColor: topicColor(normalizeTopic(p.topic)),
                 fillOpacity: 1,
                 // keep clicks/double-clicks off the map so they don't zoom or pan
                 bubblingMouseEvents: false,
@@ -329,7 +324,7 @@ export default function PlotTweets({ onSelect, onHover, day, start, onExtent }: 
                 })
                 .addTo(group)
         }
-    }, [points, day, start, color, map])
+    }, [points, day, start, map])
     return null
 }
 

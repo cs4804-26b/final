@@ -7,6 +7,7 @@ import type { Feature, FeatureCollection } from "geojson"
 import "leaflet/dist/leaflet.css"
 import PlotTweets, { TweetTooltip, type HoveredTweet, type Point } from "@/components/tweet-coordinates"
 import HospitalsLayer from "@/components/hospitals-layer"
+import TopicLegend from "@/components/topic-legend"
 
 const DATA_URL = "/data/houston_data.geojson"
 
@@ -176,6 +177,10 @@ export default function HoustonMap({
       {hospitalCount !== null && ` (${hospitalCount})`}
     </button>
 
+    </div>
+
+    <div className="absolute bottom-3 left-3 z-[1000]">
+      <TopicLegend />
     </div>
     </div>
   )
