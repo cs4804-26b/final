@@ -40,9 +40,9 @@ Technical Achievements
 Design achievments
 ---
 ~ Each of the categories arranges the dots in a color gradient so that the lowest earning potential is the lightest color and the highest is the darkest color 
-~ Majors that have the same earning potential are stacked on top of each other so that they are easier to read
+~ Majors that have the same earning potential are stacked on top of each other so that they are easier to read.
 
-conclusion
+Conclusion
 ----
 We decided to make one dot plot with different categories on it so that it was not only easy to compare different majors in the same category but also compare categories. Through this we learned that petroleum engineering has the highest earning potential while library science has the lowest earning potential. We also learned that earning can vary a lot across categories, such as engineering where the highest earning major earns a median earning of $110,000 while the lowest earns a median of $40,000. 
 
