@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useMap } from "react-leaflet"
 import L from "leaflet"
 import * as d3 from "d3"
-import { DAY } from "@/lib/days"
+import { DAY, RANGE_END } from "@/lib/days"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { DISTANCE_RINGS, EARTH_RADIUS_MI } from "@/lib/hospitals"
 import { normalizeTopic, topicColor } from "@/lib/topics"
@@ -128,7 +128,11 @@ function loadPoints() {
     if (!pointsPromise) {
         pointsPromise = d3
             .text(TWEETS_URL)
-            .then((text) => spreadPoints(toPoints(parseJson(text))))
+            .then((text) =>
+                spreadPoints(
+                    toPoints(parseJson(text)).filter((p) => p.time.getTime() < RANGE_END)
+                )
+            )
             .catch((err) => {
                 pointsPromise = null
                 throw err
