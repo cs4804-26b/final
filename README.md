@@ -6,6 +6,13 @@ Project overview
 
 This project is an interactive data visualization that explores how COVID-19 can spread across the United States over time. Using a geographic SEIRS (Susceptible, Exposed, Infectious, Recovered, Susceptible) model, the application simulates the spread of infections between states and allows users to explore how different factors can influence an outbreak. Our visualization makes use of an interactive map of the U.S. to display infection patterns across each state. Users are able to move through the simulation over a two-year period, view state-level information, and adjust model parameters to experiment with different scenarios. The goal of this project is to make disease transmission easier to understand and investigate through an interactive geographic visualization.
 
+## Team Members:
+John Porter - https://github.com/johnp958
+
+Jake Dorick - https://github.com/jdorick
+
+Jim Murcia Calderon - https://github.com/jimMC06
+
 Project Links
 -
 
