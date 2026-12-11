@@ -2,7 +2,7 @@
 
 CS 4804 Final Project (B Term 2026)
 
-Team: Russel Hertel, Jennifer Yuan, Charles Davis
+Team: Russell Hertel, Jennifer Yuan, Charles Davis
 
 - Website: https://hert22.github.io/final/
 - Screencast: https://youtu.be/_HI4h2DpEoA
