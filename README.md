@@ -2,7 +2,7 @@ Final Project - Interactive Data Visualization
 ===
 
 ## About our Code
-Our code uses Javascript functions to create each chart seen on the visualization website. These functions are called in the main index.html file, where they are stepped through using the 'Next' and 'Back' buttons. GSAP was used to make the introductory animation, then... @Ghav811 - something about ur intro part
+Our code uses Javascript functions to create each chart seen on the visualization website. These functions are called in the main index.html file, where they are stepped through using the 'Next' and 'Back' buttons. GSAP was used to make the introductory animation, then, a title slide was made in d3, as was the rest of the presentation. Each visualization has its own javascript file in charts, and follow similar implimentation structure in index.html.
 
 At the end of the visualization website, the viewer has the opportunity to go through all shows in the database individually to see metrics that we were looking at.
 
