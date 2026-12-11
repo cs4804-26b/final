@@ -52,7 +52,7 @@ async function cancellationOverview(chartArea) {
     const description = chartArea.append("p")
         .style("color", "#ada5bf")
         .style("margin-top", "0")
-        .text(`${cutShortCount} television shows were canceled`);
+        // .text(`${cutShortCount} television shows were canceled`);
 
     const svg = chartArea.append("svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
@@ -92,9 +92,7 @@ async function cancellationOverview(chartArea) {
 
     heading.text("Which Shows Were Cut Short?");
 
-    description.text(
-        "Shows that were cut short gradually fade away."
-    );
+    // description.text("Shows that were cut short gradually fade away.");
 
     await posters.transition()
         .duration(1600)
@@ -136,7 +134,7 @@ async function cancellationOverview(chartArea) {
 
     heading.text("Shows Cut Short");
 
-    description.text(`${cutShortCount} of ${totalCount} shows were cut short (${percentage}%).`);
+    // description.text(`${cutShortCount} of ${totalCount} shows were cut short (${percentage}%).`);
 
     d3.select("#sidebar-content")
         .html(`
