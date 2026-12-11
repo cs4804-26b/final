@@ -1,33 +1,26 @@
 # Final Project - CS4804
+### **Team**: Param Amre, Victoria Pan, Alexa Saur, Garrett Campbell
 
 [Github Pages Link](https://grey-crane.github.io/final/)
 
-### Viewing the Site
-Run python3 dev_server.py, and go to [localhost:8000/](http://localhost:8000/)
+[Overview Video](https://www.youtube.com/watch?v=cbUw6etij0k)
 
-### Chart format and setup
-    export default function someChart(elemId, data, { width, height, options, labels }) { ... }
-Chart should go in site/charts/ with the above format. See site/charts/exampleBar.js for an example
+### Submission Directory
 
-- elemId: the id of the <div> the chart will be in
-- data: from the data file, in the exact format in the drive (as a JS Object)
-  - the reason the overview charts is called 'tree' because it gets converted a bit more before being passed to the function (see 'transform' below)
-- width/height: the width and height of the chart, height is set to 600px by default right now
-- labels: label info with the exact format in the labels.json file in the drive ( as JS Object)
-- options: anything else you want passed in to the chart that you might want to be easy to change
-  - for example, the order of the rows in the overview chart is set in the options since it made testing it easier
+The code and data for the site deployed to Github pages is at [site/](site/), and includes the chart code at [site/charts/](site/charts/), and the processed data at [site/data](site/data).
 
-Once the chart exists, add it to site/charts/index.js to the exported charts file. This is just to have one place to lookup everything
+The unprocssed data, including both the raw data and the data generated while cleaning and processing, is contained in [raw-data/](raw-data/). Please see the README in that folder for more information, including on what data is compressed or stored in Google Drive.
 
-To get a link to the chart, add it to the 'panels' object in site/app.js, with the options below. OPTIONAL values can be left out if not relevant
-- title: the heading of the chart
-- link: what the link should be named
-- url: the link to the data, starting from the site folder (i.e. the overview chart loads data/demographics.json)
-- labels: same as 'url' but for the labels file
-- (OPTIONAL) options: same as the chart's 'options'. It gets directly passed into the chart without any changes
-  - it's also entirely optional
-- (OPTIONAL) transform: lets you convert the data bit more after it's filtered but before it's passed to the chart function
-  - the transform function (see filter.js partitionTree) should have the shape below, if you want to use it
+Our process book is in this repo at [process-book.pdf](FILL IN WHEN COMPLETE)
 
-          transformFunc(data, labels, options)
-  - For example, I was testing letting the user change the order of the rows in the overview chart. the transform function I was using let me change the shape of the data so the rows would show up in order the user chose. I dropped it but another chart could have something like that
+### Code References
+Most of the code is a Single Page Application created using the [Mithril](https://mithril.js.org/) framework. We chose this framework due to both time constraints and because it didn't require any additional installs of something like Node.js, and could be used as a ES module from a link, similar to d3. Our group had a wide varying of levels of experience with Javascript and web development in general, so our goal was to make setting up a development environment as easy as possible for everyone.
+
+Mithril js handles the reactivity and routing within the SPA, using the route changes as rendering triggers.
+
+All charts are rendered with [d3](d3js.org). (The following code examples were used as references)
+
+### LLM Usage
+LLMs were used to speed up the process of cleaning and splitting the data using Python scripts. This kept our data processing reproducable without requring us to manually look through very large amounts of data with unknown shapes. Please see [scripts/](scripts/) for the various scripts that were generated and used by to process the data.
+
+ They were also used to help brainstorm the site's structure, and providing code debugging and documentation lookup assistance.
