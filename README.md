@@ -24,3 +24,5 @@ These functions and files were created by us.
     * https://github.com/greensock/GSAP 
     * https://gsap.com/resources/get-started
 
+* Sources and References for charts
+    * Bar Charts: https://observablehq.com/@d3/bar-chart/2
