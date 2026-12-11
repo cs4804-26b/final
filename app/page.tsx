@@ -69,7 +69,12 @@ function Dashboard() {
                     </a>
                   </li>
                   <li>
-                    <a className="text-gray-500 transition hover:text-gray-500/75" href="/Information">
+                    <a
+                      className="text-gray-500 transition hover:text-gray-500/75"
+                      href="/CS4804 Team Name Not Found Process Book.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       Information
                     </a>
                   </li>
