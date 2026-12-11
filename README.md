@@ -1,52 +1,70 @@
 # U.S. Vaping Trends by State
 
-Open `index.html` in a browser. No server, installation, or external libraries are required. The default map displays the latest available adult prevalence (2024–2025). Switch Map view to Flavor sales to see the 2026 retail data. Click a state to update the chart; click a flavor bar in the sales view to change the map. The selected state stays selected when switching views.
+Emilio Burgos, Randy Gomez, Christopher McGowen
 
-## Data sources
+CS4804 - Data Visualization
 
-- **Adult vaping prevalence, 2025:** America's Health Rankings analysis of CDC Behavioral Risk Factor Surveillance System, United Health Foundation, https://www.americashealthrankings.org/explore/measures/eciguse (accessed 2026). Uses the previously extracted CSV supplied in the conversation: 47 states and DC have numerical values; CA, MS and NV are missing. The U.S. estimate is 8.1%. Measures adults who report using e-cigarettes or other electronic vaping products daily or some days. The expanded view uses fixed bins across years.
-- **Retail flavor sales, June 2026:** CDC Foundation, Monitoring E-Cigarette Sales: State Trends, Issue #34 (June 2026; produced October 2026), PDF pages 3, 6, 9, …, 51. Four-week standardized retail unit sales and published unit shares, excluding vape shops and online sellers. Standardized unit = five prefilled cartridges, one disposable, or one e-liquid bottle.
+## Links
+
+- [Website](https://emilioburgos947.github.io/final/)
+- [Screencast](https://www.youtube.com/watch?v=PCXBIZMjoDY)
+- [Process Book](Data%20Visualization%20Final_%20Proccess%20Book.pdf)
+
+## Overview
+
+Our project was originally focused on how e-cigarette flavor sales differed from state to state. Due to the limited amount of sales data available, we expanded the project to also look at overall vaping prevalence, differences between age groups, and how vaping compares to cigarette use.
+
+## Using the Website
+
+The website can be accessed through the link above or by opening `index.html` in a browser. Nothing needs to be installed.
+
+There are five options in the Map view dropdown:
+
+- Adult vaping prevalence: Displays adult vaping prevalence by state for 2024, 2025, or the latest available year.
+- Nicotine vaping by age: Allows users to compare vaping prevalence across different age groups and survey periods.
+- Smoking vs. vaping: Compares cigarette use and nicotine vaping through the map, bar charts, and scatterplot.
+- Adult vaping prevalence change: Shows how reported prevalence changed between 2024 and 2025.
+- Flavor sales: Displays retail sales by flavor, with options to change the time period and switch between sales share and number of units sold.
+
+Clicking on a state updates the bar chart with information for that state. Depending on the view, clicking on a bar will also update what is being displayed on the map. In the smoking vs. vaping view, states can also be selected through the scatterplot.
+
+The selected state stays the same when switching between views. The reset button returns the website to its default view.
 
 ## Files
 
-- index.html: page and filter layout.
-- style.css: responsive state tile map and chart styling.
-- script.js: linked map and chart logic; view switching and comparison to the national prevalence estimate.
-- data.js: embedded sales and prevalence values used by the offline website.
-- data.csv: original 2026 sales endpoints, unchanged.
-- vaping_prevalence_2025.csv: state and DC prevalence dataset, unchanged.
-- README.md: this documentation.
+### Code
 
-## Limitations
+- `index.html`: Main website.
+- `style.css`: Styling and layout of the website and visualizations.
+- `script.js`: Handles the visualizations, filters, and interactions.
+- `data.js`: Contains the data used to populate the visualizations.
 
-The three views measure different things in different periods. Prevalence does not fill in missing flavor sales and should not be used to estimate them. Prevalence is not the share of e-cigarette sales. The sales view covers 17 states, with 85 latest and 69 earlier observations. Five named categories; unknown flavor is omitted because the summaries do not separately quantify it. Shares are not normalized. Approximately zero cooling values are flagged approximate; Rhode Island baseline menthol share calculated from rounded units (12.1/97.3). Baseline dates differ by state; earlier cooling values are unavailable at the baseline except CA. No monthly chart digitization or extrapolation. The map is a schematic tile map, not exact geographical boundaries. Missing values are not zeros.
+The website was made using HTML, CSS, SVG, and JavaScript.
 
-## Expanded version
+### Data
 
-- Adult prevalence now includes 2024 and 2025 plus a latest-available map. Asterisks indicate 2024 fallback values. California, Mississippi and Nevada use 2024 in the latest map; Tennessee has 2025 only. All 50 states and DC have a value in the latest-available view. The 2024 source is the all-state table at https://www.americashealthrankings.org/explore/measures/eciguse/CA. The 2025 values are inherited from the supplied files, not independently audited.
-- Age-group view: 510 estimates for all 50 states and DC, plus 10 national estimates, extracted from SAMHSA NSDUH Table 18: https://www.samhsa.gov/data/sites/default/files/reports/rpt56962/2024-nsduh-sae-change-meth-tabs/2024-nsduh-sae-change-tables.htm. Includes age groups 12+, 12–17, 18–25, 26+, and 18+, for 2022–2023 and 2023–2024. The two periods overlap and the measures differ from BRFSS. No inference of significance from the point estimates.
-- New files: `vaping_prevalence_2024.csv`, `vaping_by_age.csv`. The corresponding values are embedded in `data.js` for offline access. The original sales data and 2025 prevalence data are retained.
-- Fixed map color bins support comparison within a view. The sales view is unchanged; the age and adult-prevalence charts use fixed scales.
+- `data.csv`: E-cigarette flavor sales data for 17 states.
+- `vaping_prevalence_2024.csv`: Adult vaping prevalence in 2024.
+- `vaping_prevalence_2025.csv`: Adult vaping prevalence in 2025.
+- `vaping_by_age.csv`: Nicotine vaping prevalence by age group for 2022–2023 and 2023–2024.
+- `smoking_by_age.csv`: Cigarette use prevalence for the same age groups and time periods.
 
-## Final project additions
+The data is also stored in `data.js` so that the website can run without having to retrieve data from an external source.
+All data is downloadable from the website.
 
-- `smoking_by_age.csv`: 520 published past-month cigarette-use estimates (510 state/DC and 10 national), transcribed from SAMHSA NSDUH Table 17. The same survey periods and age categories as the existing nicotine-vaping estimates permit matched descriptive comparisons. Values are embedded in `data.js`.
-- Smoking vs. vaping: select age, period and map measure (vaping, cigarette use, or percentage-point difference). The scatterplot and tile map share the same selected state; clicking a bar changes the age group. The equal-prevalence diagonal is a reference, not a fitted trend.
-- Adult prevalence change: compare 2025 minus 2024 using a diverging color scale centered at zero. States lacking either year remain missing.
-- The website includes a short results narrative and direct links to all five CSV datasets. No libraries are required; the charts use HTML, CSS, SVG and vanilla JavaScript.
+## Data Limitations
 
-### Before submitting
+One of the main issues we ran into was the lack of publicly available flavor sales data. The 2026 CDC Foundation report only covers 17 states and does not account for online sales or specialty vape shops.
 
-- Add the public GitHub Pages URL and two-minute screencast URL to this README.
-- Add your actual process book PDF and link it from index.html; embed the published narrated screencast in index.html. Do not claim these deliverables are finished until the team has created them.
-- Document actual design decisions and screenshots, including the original 14-state sales map, expanded prevalence coverage, and linked comparison views. Include evaluation and limitations.
-- Publish the fork using GitHub Pages, submit a pull request to the original repository, and post the site/video links in the class team sheet by December 11, 2026, 2:00 p.m.
+California, Mississippi, and Nevada are missing data for adult vaping prevalence in 2025, while Tennessee is missing data for 2024. We added a latest-available option that uses data from both years to cover all 50 states. States using 2024 data in this view are marked with an asterisk.
+
+We kept sales and prevalence separate since the number of products sold does not necessarily reflect how many people vape. Missing data is displayed in gray rather than being treated as zero.
+
+The two NSDUH survey periods overlap in 2023, and differences between estimates are not necessarily statistically significant. The 2025 prevalence and 2026 sales figures have not been independently checked against every value in the original sources.
 
 ## References
 
-- [SAMHSA NSDUH state estimates, Tables 17 and 18](https://www.samhsa.gov/data/sites/default/files/reports/rpt56962/2024-nsduh-sae-change-meth-tabs/2024-nsduh-sae-change-tables.htm)
-- [America's Health Rankings, e-cigarette use](https://www.americashealthrankings.org/explore/measures/eciguse)
-- [America's Health Rankings, 2024 state table](https://www.americashealthrankings.org/explore/measures/eciguse/CA)
-- [CDC Foundation Tobacco Monitoring](https://tobaccomonitoring.org/)
-
-The inherited 2025 prevalence and 2026 retail figures have not been independently audited against the original publications. Survey estimates are descriptive, not individual-level evidence or proof of causation. The two NSDUH periods overlap, and these data reflect the published state tables rather than any future revisions.
+- [America's Health Rankings - E-Cigarette Use](https://www.americashealthrankings.org/explore/measures/eciguse)
+- [America's Health Rankings - 2024 State Data](https://www.americashealthrankings.org/explore/measures/eciguse/CA)
+- [CDC Foundation - Tobacco Monitoring](https://tobaccomonitoring.org/)
+- [SAMHSA NSDUH State Estimates - Tables 17 and 18](https://www.samhsa.gov/data/sites/default/files/reports/rpt56962/2024-nsduh-sae-change-meth-tabs/2024-nsduh-sae-change-tables.htm)
