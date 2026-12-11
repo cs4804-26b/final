@@ -14,7 +14,7 @@ The unprocssed data, including both the raw data and the data generated while cl
 Our process book is in this repo at [process-book.pdf](FILL IN WHEN COMPLETE)
 
 ### Code References
-Most of the our site is a Single Page Application (SPA) created using the [Mithril](https://mithril.js.org/) framework. We chose this framework due to both time constraints and because it didn't require any additional installs of something like Node.js, and could be used as a ES module from a link, similar to d3. Our group had a varying levels of experience with Javascript and web development in general, so our goal was to make setting up a development environment as easy as possible for everyone.
+Most of the our site is a Single Page Application (SPA) created using the [Mithril](https://mithril.js.org/) framework. We chose this framework because it didn't require any additional installs of something like Node.js, and could be used as a ES module from a CDN link, similar to d3. Our group has a varying levels of experience with Javascript and web development in general, so our goal was to make setting up a development environment as easy as possible for everyone.
 
 Mithril js handles the reactivity and routing within the SPA, using the route changes as rendering triggers.
 
