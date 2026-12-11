@@ -1,0 +1,52 @@
+state,state_name,year,adult_vaping_percent,source
+AK,Alaska,2025,9.5,https://www.americashealthrankings.org/explore/measures/eciguse
+AL,Alabama,2025,9.2,https://www.americashealthrankings.org/explore/measures/eciguse
+AR,Arkansas,2025,10.5,https://www.americashealthrankings.org/explore/measures/eciguse
+AZ,Arizona,2025,8.3,https://www.americashealthrankings.org/explore/measures/eciguse
+CA,California,2025,,https://www.americashealthrankings.org/explore/measures/eciguse
+CO,Colorado,2025,8.3,https://www.americashealthrankings.org/explore/measures/eciguse
+CT,Connecticut,2025,6.5,https://www.americashealthrankings.org/explore/measures/eciguse
+DC,District of Columbia,2025,5.2,https://www.americashealthrankings.org/explore/measures/eciguse
+DE,Delaware,2025,7.1,https://www.americashealthrankings.org/explore/measures/eciguse
+FL,Florida,2025,7.9,https://www.americashealthrankings.org/explore/measures/eciguse
+GA,Georgia,2025,7.7,https://www.americashealthrankings.org/explore/measures/eciguse
+HI,Hawaii,2025,10.2,https://www.americashealthrankings.org/explore/measures/eciguse
+IA,Iowa,2025,8.9,https://www.americashealthrankings.org/explore/measures/eciguse
+ID,Idaho,2025,7.3,https://www.americashealthrankings.org/explore/measures/eciguse
+IL,Illinois,2025,6.6,https://www.americashealthrankings.org/explore/measures/eciguse
+IN,Indiana,2025,8.3,https://www.americashealthrankings.org/explore/measures/eciguse
+KS,Kansas,2025,8.9,https://www.americashealthrankings.org/explore/measures/eciguse
+KY,Kentucky,2025,10.4,https://www.americashealthrankings.org/explore/measures/eciguse
+LA,Louisiana,2025,10.4,https://www.americashealthrankings.org/explore/measures/eciguse
+MA,Massachusetts,2025,5.3,https://www.americashealthrankings.org/explore/measures/eciguse
+MD,Maryland,2025,5.9,https://www.americashealthrankings.org/explore/measures/eciguse
+ME,Maine,2025,6.4,https://www.americashealthrankings.org/explore/measures/eciguse
+MI,Michigan,2025,9.6,https://www.americashealthrankings.org/explore/measures/eciguse
+MN,Minnesota,2025,7.3,https://www.americashealthrankings.org/explore/measures/eciguse
+MO,Missouri,2025,8.7,https://www.americashealthrankings.org/explore/measures/eciguse
+MS,Mississippi,2025,,https://www.americashealthrankings.org/explore/measures/eciguse
+MT,Montana,2025,8.9,https://www.americashealthrankings.org/explore/measures/eciguse
+NC,North Carolina,2025,6.1,https://www.americashealthrankings.org/explore/measures/eciguse
+ND,North Dakota,2025,7.8,https://www.americashealthrankings.org/explore/measures/eciguse
+NE,Nebraska,2025,8.4,https://www.americashealthrankings.org/explore/measures/eciguse
+NH,New Hampshire,2025,6.9,https://www.americashealthrankings.org/explore/measures/eciguse
+NJ,New Jersey,2025,5.9,https://www.americashealthrankings.org/explore/measures/eciguse
+NM,New Mexico,2025,7.8,https://www.americashealthrankings.org/explore/measures/eciguse
+NV,Nevada,2025,,https://www.americashealthrankings.org/explore/measures/eciguse
+NY,New York,2025,6.1,https://www.americashealthrankings.org/explore/measures/eciguse
+OH,Ohio,2025,8.8,https://www.americashealthrankings.org/explore/measures/eciguse
+OK,Oklahoma,2025,10.1,https://www.americashealthrankings.org/explore/measures/eciguse
+OR,Oregon,2025,8.2,https://www.americashealthrankings.org/explore/measures/eciguse
+PA,Pennsylvania,2025,7.6,https://www.americashealthrankings.org/explore/measures/eciguse
+RI,Rhode Island,2025,6.0,https://www.americashealthrankings.org/explore/measures/eciguse
+SC,South Carolina,2025,10.4,https://www.americashealthrankings.org/explore/measures/eciguse
+SD,South Dakota,2025,8.7,https://www.americashealthrankings.org/explore/measures/eciguse
+TN,Tennessee,2025,8.8,https://www.americashealthrankings.org/explore/measures/eciguse
+TX,Texas,2025,8.0,https://www.americashealthrankings.org/explore/measures/eciguse
+UT,Utah,2025,6.4,https://www.americashealthrankings.org/explore/measures/eciguse
+VA,Virginia,2025,6.8,https://www.americashealthrankings.org/explore/measures/eciguse
+VT,Vermont,2025,6.5,https://www.americashealthrankings.org/explore/measures/eciguse
+WA,Washington,2025,7.1,https://www.americashealthrankings.org/explore/measures/eciguse
+WI,Wisconsin,2025,8.6,https://www.americashealthrankings.org/explore/measures/eciguse
+WV,West Virginia,2025,10.9,https://www.americashealthrankings.org/explore/measures/eciguse
+WY,Wyoming,2025,9.2,https://www.americashealthrankings.org/explore/measures/eciguse
