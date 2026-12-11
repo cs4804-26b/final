@@ -101,10 +101,16 @@ function barChartGenres(area) {
             bars.on("mouseover", (event, d) => {
                     wrap.selectAll("rect.bar").attr("opacity", b => b.genre === d.genre ? 1 : 0.3);
                     wrap.selectAll(".value").attr("opacity", b => b.genre === d.genre ? 1 : 0.3);
+                    const cutShortPercent = counts[0].get(d.genre) / allRows[0].length * 100;
+                    const otherShowsPercent = counts[1].get(d.genre) / allRows[1].length * 100;
+                    document.getElementById("sidebar-explanation").textContent =
+                        `${d.genre} made up ${cutShortPercent.toFixed(1)}% of cut short shows and ${otherShowsPercent.toFixed(1)}% of shows not cut short.`;
                 })
                 .on("mouseout", () => {
                     wrap.selectAll("rect.bar").attr("opacity", 1);
                     wrap.selectAll(".value").attr("opacity", 1);
+                    document.getElementById("sidebar-explanation").textContent =
+                        "Hover over bars to learn more.";
                 });
  
             // x axis lables
